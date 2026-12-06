@@ -61,12 +61,26 @@ namespace Maestro.Editors.MapDefinition
             }
             else if (method == ScaleGenerationMethod.Exponential)
             {
-                double b = Math.Pow((double)(maxScale - minScale), 1 / (double)(scaleCount));
-                double cur = (double)minScale;
-                for (int i = 0; i < scaleCount; i++)
+                if (scaleCount == 1)
                 {
-                    vals.Add(cur);
-                    cur = ((double)maxScale) / Math.Pow(b, (int)scaleCount - i - 1) + (double)minScale;
+                    vals.Add(maxScale);
+                }
+                else if (minScale > 0)
+                {
+                    double ratio = maxScale / minScale;
+                    for (int i = 0; i < scaleCount; i++)
+                    {
+                        double position = (double)i / (scaleCount - 1);
+                        vals.Add(minScale * Math.Pow(ratio, position));
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < scaleCount; i++)
+                    {
+                        double position = (double)i / (scaleCount - 1);
+                        vals.Add(minScale + (maxScale - minScale) * position);
+                    }
                 }
             }
             else
@@ -93,11 +107,20 @@ namespace Maestro.Editors.MapDefinition
             {
                 for (int i = 0; i < vals.Count; i++)
                 {
+                    if (vals[i] <= 0)
+                        continue;
+
                     int group = (int)Math.Floor(Math.Log10(vals[i]));
                     group--;
 
                     vals[i] = Math.Round(Math.Round((vals[i] / Math.Pow(10, group))) * Math.Pow(10, group));
                 }
+            }
+
+            if (vals.Count > 0)
+            {
+                vals[0] = minScale;
+                vals[vals.Count - 1] = maxScale;
             }
 
             //Sort and weed out dupes
