@@ -364,6 +364,11 @@ namespace OSGeo.MapGuide.MaestroAPI.Resource.Validation
         Error_Fusion_BingMapsHybridBaseLayerNoLongerAvailable,
 
         /// <summary>
+        /// Two or more map groups use the same Map ID
+        /// </summary>
+        Error_Fusion_DuplicateMapId = 5307,
+
+        /// <summary>
         /// Unclassifed validation error
         /// </summary>
         Error_LayerDefinition_Generic = 5401,

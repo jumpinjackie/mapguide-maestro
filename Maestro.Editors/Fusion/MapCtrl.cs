@@ -41,6 +41,7 @@ namespace Maestro.Editors.Fusion
         private readonly IMapGroup _group;
         private IApplicationDefinition _appDef;
         private IEditorService _edSvc;
+        private bool _updatingMapId;
 
         private class MapModel
         {
@@ -163,10 +164,26 @@ namespace Maestro.Editors.Fusion
 
         private void txtMapId_TextChanged(object sender, EventArgs e)
         {
-            _group.id = txtMapId.Text;
-            if (_widget != null && txtMapId.Text != _widget.MapId)
+            if (_updatingMapId)
+                return;
+
+            string mapId = txtMapId.Text;
+            bool duplicate = _appDef.MapSet.MapGroups.Any(g =>
+                !object.ReferenceEquals(g, _group) &&
+                string.Equals(g.id, mapId, StringComparison.Ordinal));
+
+            if (duplicate)
             {
-                _widget.MapId = txtMapId.Text;
+                _updatingMapId = true;
+                txtMapId.Text = _group.id;
+                _updatingMapId = false;
+                return;
+            }
+
+            _group.id = mapId;
+            if (_widget != null && mapId != _widget.MapId)
+            {
+                _widget.MapId = mapId;
             }
         }
 

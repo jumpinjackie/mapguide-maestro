@@ -126,6 +126,9 @@
   <data name="ADF_MapMissingError" xml:space="preserve">
     <value>Fusion application does not specify a map</value>
   </data>
+  <data name="ADF_DuplicateMapId" xml:space="preserve">
+    <value>Map ID {0} is used by more than one map group</value>
+  </data>
   <data name="ADF_MapValidationError" xml:space="preserve">
     <value>Error validating MapDefinition {0}, message: {1}</value>
   </data>

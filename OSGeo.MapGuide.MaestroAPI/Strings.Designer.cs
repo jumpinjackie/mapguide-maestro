@@ -104,6 +104,15 @@ namespace OSGeo.MapGuide.MaestroAPI {
                 return ResourceManager.GetString("ADF_MapMissingError", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Map ID {0} is used by more than one map group.
+        /// </summary>
+        public static string ADF_DuplicateMapId {
+            get {
+                return ResourceManager.GetString("ADF_DuplicateMapId", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Error validating MapDefinition {0}, message: {1}.

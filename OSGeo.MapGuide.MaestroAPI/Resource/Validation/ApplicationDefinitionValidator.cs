@@ -69,6 +69,16 @@ namespace OSGeo.MapGuide.MaestroAPI.Resource.Validation
                 issues.Add(new ValidationIssue(fusionApp, ValidationStatus.Error, ValidationStatusCode.Error_Fusion_MissingMap, string.Format(Strings.ADF_MapMissingError)));
             else
             {
+                var mapIds = new HashSet<string>(StringComparer.Ordinal);
+                var duplicateMapIds = new HashSet<string>(StringComparer.Ordinal);
+                foreach (IMapGroup mapGroup in fusionApp.MapSet.MapGroups)
+                {
+                    if (!mapIds.Add(mapGroup.id) && duplicateMapIds.Add(mapGroup.id))
+                    {
+                        issues.Add(new ValidationIssue(fusionApp, ValidationStatus.Error, ValidationStatusCode.Error_Fusion_DuplicateMapId, string.Format(Strings.ADF_DuplicateMapId, mapGroup.id)));
+                    }
+                }
+
                 foreach (IMapGroup mapGroup in fusionApp.MapSet.MapGroups)
                 {
                     bool checkCmsProjection = false;

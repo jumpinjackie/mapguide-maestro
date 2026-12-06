@@ -1561,6 +1561,24 @@ namespace OSGeo.MapGuide.MaestroAPI.Tests
         }
 
         [Fact]
+        public void TestCase_AppDefValidator_DuplicateMapId()
+        {
+            var appDef = CreateTestFlexLayout();
+            appDef.AddMapGroup("MainMap");
+            appDef.AddMapGroup("MainMap");
+
+            var mockConn = new Mock<IServerConnection>();
+
+            var context = new ResourceValidationContext(mockConn.Object);
+            var validator = new ApplicationDefinitionValidator();
+            validator.Connection = mockConn.Object;
+            var issues = validator.Validate(context, appDef, false);
+
+            Assert.Single(issues);
+            Assert.Equal(1, issues.Count(i => i.StatusCode == ValidationStatusCode.Error_Fusion_DuplicateMapId));
+        }
+
+        [Fact]
         public void TestCase_AppDefValidator_NonWebMercatorMdfWithExternalBaseLayer()
         {
             var mdf = ObjectFactory.CreateMapDefinition(new Version(1, 0, 0), "Test");
