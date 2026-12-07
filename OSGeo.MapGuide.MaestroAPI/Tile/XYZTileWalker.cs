@@ -76,6 +76,11 @@ namespace OSGeo.MapGuide.MaestroAPI.Tile
         public const int DEFAULT_MAX_ZOOM_LEVEL = 19;
 
         /// <summary>
+        /// The maximum latitude supported by the Web Mercator tiling scheme
+        /// </summary>
+        public const double MAX_MERCATOR_LATITUDE = 85.0511287798066;
+
+        /// <summary>
         /// Sets the specific zoom levels to walk. If not called, it will walk from 0 to 19 (or whatever the custom max zoom level is)
         /// </summary>
         /// <param name="levels"></param>
@@ -83,9 +88,11 @@ namespace OSGeo.MapGuide.MaestroAPI.Tile
 
         static Point<int> WorldToTilePos(double lon, double lat, int zoom)
         {
-            var x = (int)((lon + 180.0) / 360.0 * (1 << zoom));
-            var y = (int)((1.0 - Math.Log(Math.Tan(lat * Math.PI / 180.0) +
-                1.0 / Math.Cos(lat * Math.PI / 180.0)) / Math.PI) / 2.0 * (1 << zoom));
+            lat = Math.Max(-MAX_MERCATOR_LATITUDE, Math.Min(lat, MAX_MERCATOR_LATITUDE));
+            var tileCount = 1 << zoom;
+            var x = Math.Max(0, Math.Min((int)((lon + 180.0) / 360.0 * tileCount), tileCount - 1));
+            var y = Math.Max(0, Math.Min((int)((1.0 - Math.Log(Math.Tan(lat * Math.PI / 180.0) +
+                1.0 / Math.Cos(lat * Math.PI / 180.0)) / Math.PI) / 2.0 * tileCount), tileCount - 1));
             return new Point<int>(x, y);
         }
 

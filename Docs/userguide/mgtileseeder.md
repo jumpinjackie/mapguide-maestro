@@ -33,6 +33,24 @@ The basic command syntax for xyz tiling is as follows:
 
     MgTileSeeder.exe xyz --url <url> --minx <BBOX minx> --miny <BBOX miny> --maxx <BBOX maxx> --maxy <BBOX maxy>
 
+For 6.0m12 release onwards, in xyz tiling mode you may optionally specify the following:
+
+1. Download the requested tiles to a specific directory:
+
+```
+MgTileSeeder.exe xyz --url <url> --minx <BBOX minx> --miny <BBOX miny> --maxx <BBOX maxx> --maxy <BBOX maxy> --output-path path/to/directory --output-type Directory
+```
+
+2. Or you may choose to download tiles into a MBTiles database
+
+```
+MgTileSeeder.exe xyz --url <url> --minx <BBOX minx> --miny <BBOX miny> --maxx <BBOX maxx> --maxy <BBOX maxy> --output-path path/to/tileset.mbtiles --output-type MBTiles
+```
+
+MBTiles output stores XYZ tiles using the TMS row convention. Its metadata includes the output filename as the tileset name, the detected tile format, the tileset bounds and center, and its minimum and maximum zoom levels. Existing MBTiles files can be reused; tiles at matching coordinates are replaced, and bounds and zoom metadata expand to cover the existing and new tiles. All tiles in one MBTiles database must use the same format.
+
+XYZ coordinates use the Web Mercator projection. Longitudes are clamped to `[-180, 180]` and latitudes to approximately `[-85.051129, 85.051129]` before tiling.
+
 ## Examples
 
 The following example starts a tiling run for a tiled map `Library://Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition`
@@ -41,6 +59,6 @@ The following example starts a tiling run for a tiled map `Library://Samples/She
 
 The following example starts a tiling run for a XYZ tileset `Library://Samples/Sheboygan/TileSets/Sheboygan.TileSetDefinition`
 
-    MgTileSeeder xyz --url "http://localhost/mapguide/mapagent/mapagent.fcgi?OPERATION=GETTILEIMAGE&VERSION=1.2.0&CLIENTAGENT=OpenLayers&USERNAME=Anonymous&MAPDEFINITION=Library://Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition&BASEMAPLAYERGROUPNAME=Base+Layer+Group&TILECOL=${y}&TILEROW=${x}&SCALEINDEX=${z}" --minx -87.797866013832 --miny 43.6868578621819 --maxx -87.6645277718692 --maxy 43.8037962206133
+    MgTileSeeder xyz --url "http://localhost/mapguide/mapagent/mapagent.fcgi?OPERATION=GETTILEIMAGE&VERSION=1.2.0&CLIENTAGENT=OpenLayers&USERNAME=Anonymous&MAPDEFINITION=Library://Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition&BASEMAPLAYERGROUPNAME=Base+Layer+Group&TILECOL={y}&TILEROW={x}&SCALEINDEX={z}" --minx -87.797866013832 --miny 43.6868578621819 --maxx -87.6645277718692 --maxy 43.8037962206133
 
 Note the `{x}`, `{y}` and `{z}` placeholders in the above example. MgTileSeeder's `xyz` mode can work with any XYZ tile set (not just ones served by MapGuide).
