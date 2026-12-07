@@ -34,19 +34,23 @@ before_build:
   - echo APPVEYOR_REPO_TAG_NAME         %APPVEYOR_REPO_TAG_NAME%
   - echo APPVEYOR_REPO_COMMIT           %APPVEYOR_REPO_COMMIT%
   - echo APPVEYOR_REPO_COMMIT_TIMESTAMP %APPVEYOR_REPO_COMMIT_TIMESTAMP%
-  - echo XUNIT_VERSION                  %XUNIT_VERSION%
-  - echo OPENCOVER_VERSION              %OPENCOVER_VERSION%
   - dotnet tool install --global coveralls.net --version 1.0.0
   - nuget update -self
   - nuget restore Maestro.sln
-  - cinst -y docfx
+  - ps: |
+      $docfx = dotnet tool list -g | Select-String "^docfx\s"
+      if ($docfx) {
+          dotnet tool update -g docfx --version 2.78.5
+      } else {
+          dotnet tool install -g docfx --version 2.78.5
+      }
+      if ($LASTEXITCODE -ne 0) {
+          exit $LASTEXITCODE
+      }
   - echo Does (%APPVEYOR_BUILD_FOLDER%) a .git subdir (ie. Is a clone)?
   - dir /a:hd %APPVEYOR_BUILD_FOLDER%
 
 environment:
-  XUNIT_MONIKER: 'net472'
-  XUNIT_VERSION: '2.4.1'
-  OPENCOVER_VERSION: '4.7.1221'
   COVERALLS_REPO_TOKEN:
     secure: brg0Fy+w8aO/4JhYrsjvumIqAMCi26QNT3nJGUQNaKvLXSoXgywWn/WPCEnUJEEK
 
@@ -94,16 +98,6 @@ artifacts:
 #    type: zip
 
 deploy:
-  - provider: NuGet
-    server:                  # remove to push to NuGet.org
-    api_key:
-      secure: l8b7XGygFzm/xtfnRCSbO3HfmI3BbGrqxN5dSfbulluUmwZEAmzXyaKCmNf2pf3n
-    skip_symbols: false
-    symbol_server:           # remove to push symbols to SymbolSource.org
-    artifact: /.*(\.|\.s)nupkg/
-    on:
-      branch: master                 # release from master branch only
-      appveyor_repo_tag: true        # deploy on tag push only
   - provider: GitHub
     release: $(appveyor_repo_tag_name)
     description: 'Release $(appveyor_repo_tag_name) ($(appveyor_build_version))'
@@ -113,6 +107,16 @@ deploy:
     artifact: installer_windows,portable_package,nuget_packages,seeder_windows,seeder_linux
     draft: true
     prerelease: true
+    on:
+      branch: master                 # release from master branch only
+      appveyor_repo_tag: true        # deploy on tag push only
+  - provider: NuGet
+    server:                  # remove to push to NuGet.org
+    api_key:
+      secure: rdu4ZWGKQFndZZ8QfRH0UI7mHiR4DHG9pa9oKRRR1yMJJ7uIu0U3VhsftXOEA1YY
+    skip_symbols: false
+    symbol_server:           # remove to push symbols to SymbolSource.org
+    artifact: /.*(\.|\.s)nupkg/
     on:
       branch: master                 # release from master branch only
       appveyor_repo_tag: true        # deploy on tag push only

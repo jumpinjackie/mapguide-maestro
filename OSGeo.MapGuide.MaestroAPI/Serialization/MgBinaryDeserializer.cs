@@ -114,6 +114,9 @@ namespace OSGeo.MapGuide.MaestroAPI.Serialization
         public string ReadInternalString()
         {
             int charwidth = m_stream.ReadByte();
+            if (charwidth == -1)
+                throw new Exception(string.Format(Strings.ErrorBinarySerializerStreamExhausted, 1));
+
             System.Text.Encoding ec;
             switch (charwidth)
             {
@@ -125,12 +128,21 @@ namespace OSGeo.MapGuide.MaestroAPI.Serialization
                     ec = System.Text.Encoding.GetEncoding("UTF-16"); //NOXLATE
                     break;
 
+                case 4:
+                    ec = new System.Text.UTF32Encoding(false, false);
+                    break;
+
                 default:
                     throw new Exception(Strings.ErrorBinarySerializerGetCharWidth);
             }
 
             byte[] t = ReadStreamRepeat(MgBinarySerializer.UInt32Len);
             int len = BitConverter.ToInt32(t, 0);
+            if (len == 0)
+                return string.Empty;
+            if (len < 0)
+                throw new Exception(Strings.ErrorBinarySerializerGetCharWidth);
+
             string b = ec.GetString(ReadStreamRepeat(len * charwidth));
             //Chop of C zero terminator... Why store it, when the length is also present?
             return b.Substring(0, b.Length - 1);

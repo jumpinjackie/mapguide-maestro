@@ -75,6 +75,7 @@
             // 
             // btnGenerateScales
             // 
+            this.btnGenerateScales.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             resources.ApplyResources(this.btnGenerateScales, "btnGenerateScales");
             this.btnGenerateScales.Name = "btnGenerateScales";
             this.btnGenerateScales.UseVisualStyleBackColor = true;

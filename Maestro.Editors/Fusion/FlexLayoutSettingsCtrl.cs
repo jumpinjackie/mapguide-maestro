@@ -214,11 +214,47 @@ namespace Maestro.Editors.Fusion
                     }
                     else
                     {
+                        if (_flexLayout.Extension.Content == null)
+                        {
+                            _flexLayout.Extension.Content = new XmlElement[0];
+                        }
                         var el = _flexLayout.Extension.GetOrAdd("CustomProjections");
                         var sb = new StringBuilder();
                         foreach (var ent in diag.ProjectionSet.Projection)
                         {
                             sb.Append($"<Projection epsg=\"{ent.epsg}\">{ent.Value}</Projection>");
+                        }
+                        el.InnerXml = sb.ToString();
+                        OnResourceChanged();
+                    }
+                }
+            }
+        }
+
+        private void btnManageSettings_Click(object sender, EventArgs e)
+        {
+            using (var diag = new ManageSettingsDialog(_edsvc.CurrentConnection, _flexLayout))
+            {
+                if (diag.ShowDialog() == DialogResult.OK)
+                {
+                    if (diag.Settings.Setting.Count == 0)
+                    {
+                        if (_flexLayout.Extension.Remove("ViewerSettings"))
+                        {
+                            OnResourceChanged();
+                        }
+                    }
+                    else
+                    {
+                        if (_flexLayout.Extension.Content == null)
+                        {
+                            _flexLayout.Extension.Content = new XmlElement[0];
+                        }
+                        var el = _flexLayout.Extension.GetOrAdd("ViewerSettings");
+                        var sb = new StringBuilder();
+                        foreach (var ent in diag.Settings.Setting)
+                        {
+                            sb.Append($"<Setting name=\"{ent.Name}\" value=\"{ent.Value}\" />");
                         }
                         el.InnerXml = sb.ToString();
                         OnResourceChanged();

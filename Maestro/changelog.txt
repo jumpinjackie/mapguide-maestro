@@ -1,4 +1,43 @@
-﻿6.0m11
+﻿6.0m13
+======
+
+ - Support clipboard copy of content from IronPython console
+ - WMS Feature Source Editor: 
+    - Improved resposiveness of advanced configuration dialog
+    - Restored ability to remove feature classes and enable multi-selection
+ - Support PIA version 3 extents in newer DWF files (thanks ljuha)
+ - Fusion editor changes/fixes:
+    - Reworked Stamen tile layer support
+       - Can add as a specialized tile layer (for mapguide-react-layout)
+       - Or as a XYZ layer (for Fusion or mapguide-react-layout)
+       - Both methods require a Stadia Maps API key
+    - Added support for Stadia Maps tile layers
+       - Can add as a specialized tile layer (for mapguide-react-layout)
+       - Or as a XYZ layer (for Fusion or mapguide-react-layout)
+       - Both methods require a Stadia Maps API key
+    - Custom projections dialog:
+       - Can now do a proj4 lookup on an edited epsg cell without needing to commit the cell edit first (thanks pcardinal)
+       - proj4 lookups now use spatialreference.org instead of epsg.io
+       - Fix apply and close button not applying in certain cases
+
+6.0m12
+======
+
+ - Expanded MapGuide Open Source 4.0 authoring support:
+   - UI support for the new label justification setting in basic stylization mode
+   - Bundled LayerDefinition-4.0.0 XML schema
+ - Impropved mapguide-react-layout integration in Fusion editor:
+   - Support managing custom projections
+   - Support managing custom app settings
+ - Improve layer editor UI thread responsiveness when layer points to a feature source with a really large schema
+ - Schema walk timeout increased to 5 minutes, with option for a higher timeout override via a new MAESTRO_HTTP_MAX_REQUEST_TIMEOUT environment variable. Units for this env var is in milliseconds.
+ - Fix: Connection error dialog buttons are no longer cut off
+ - Fix: Transactional package drag-and-drop loading works again
+ - Fix: Broken rest addin due to missing RestSharp dependency
+ - Fix: Fill/line pattern dropdowns in layer editor are working again
+ - Fix: Out-of-domain bboxes pased to MgTileSeeder will now clamp them down to the valid [-180, 90, 180, 90] lon/lat domain instead of throwing an error
+
+6.0m11
 ======
 
  - *** MapGuide Maestro is now a .net 6.0 self-contained application ***

@@ -17,3 +17,5 @@ using System.Runtime.InteropServices;
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("298ab7aa-21f0-4540-a89c-75dc26598063")]
+
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("OSGeo.MapGuide.MaestroAPI.Tests")]

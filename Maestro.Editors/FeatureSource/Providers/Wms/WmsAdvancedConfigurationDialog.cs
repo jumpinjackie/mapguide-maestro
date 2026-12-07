@@ -20,12 +20,15 @@
 
 #endregion Disclaimer / License
 
+using Maestro.Editors.Preview;
 using Maestro.Shared.UI;
 using OSGeo.MapGuide.MaestroAPI.Schema;
 using OSGeo.MapGuide.MaestroAPI.SchemaOverrides;
 using OSGeo.MapGuide.ObjectModels.Common;
 using OSGeo.MapGuide.ObjectModels.FeatureSource;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -36,12 +39,13 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
         private IEditorService _service;
         private WmsConfigurationDocument _config;
         private IFeatureSource _fs;
-
+        readonly BindingList<RasterWmsItem> _items;
         public WmsConfigurationDocument Document { get { return _config; } }
 
         public WmsAdvancedConfigurationDialog(IEditorService service)
         {
             InitializeComponent();
+            _items = new BindingList<RasterWmsItem>();
             grdSpatialContexts.AutoGenerateColumns = false;
             _service = service;
             _fs = (IFeatureSource)_service.GetEditedResource();
@@ -64,7 +68,12 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
                 MakeDefaultDocument();
             }
 
-            lstFeatureClasses.DataSource = _config.RasterOverrides;
+            foreach (var klass in _config.RasterOverrides)
+            {
+                _items.Add(klass);
+            }
+
+            lstFeatureClasses.DataSource = _items;
             grdSpatialContexts.DataSource = _config.SpatialContexts;
         }
 
@@ -148,16 +157,30 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
 
         private void lstFeatureClasses_SelectedIndexChanged(object sender, EventArgs e)
         {
-            var item = (RasterWmsItem)lstFeatureClasses.SelectedItem;
-            grpRaster.Controls.Clear();
+            if (_isUpdating)
+                return;
+
             _updatingLogicalClassUI = true;
             try
             {
-                if (item != null)
+                var item = (RasterWmsItem)lstFeatureClasses.SelectedItem;
+                if (item != null && lstFeatureClasses.SelectedItems.Count == 1)
                 {
-                    var ctrl = new RasterDefinitionCtrl(_config, item, _service);
-                    ctrl.Dock = DockStyle.Fill;
-                    grpRaster.Controls.Add(ctrl);
+                    RasterDefinitionCtrl ctrl = null;
+                    if (grpRaster.Controls.Count == 1)
+                        ctrl = grpRaster.Controls[0] as RasterDefinitionCtrl;
+
+                    if (ctrl == null)
+                    {
+                        grpRaster.Controls.Clear();
+                        ctrl = new RasterDefinitionCtrl(_config, item, _service);
+                        ctrl.Dock = DockStyle.Fill;
+                        grpRaster.Controls.Add(ctrl);
+                    }
+                    else
+                    {
+                        ctrl.BindItem(item);
+                    }
 
                     btnRemove.Enabled = true;
 
@@ -188,6 +211,7 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
                 }
                 else
                 {
+                    grpRaster.Controls.Clear();
                     _logicalClass = null;
                     txtClassName.Text = string.Empty;
                     txtClassDescription.Text = string.Empty;
@@ -202,17 +226,32 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            /*
-            var item = (RasterWmsItem)lstFeatureClasses.SelectedItem;
-            _items.Remove(item);
+            var selected = new List<RasterWmsItem>();
+            foreach (var selItem in lstFeatureClasses.SelectedItems)
+            {
+                if (selItem is RasterWmsItem item)
+                    selected.Add(item);
+            }
+            try
+            {
+                this.BeginUpdate();
+                foreach (var item in selected)
+                {
+                    if (_items.Remove(item))
+                    {
+                        //Remove schema mapping item
+                        _config.RemoveRasterItem(item);
 
-            //Remove schema mapping item
-            _config.RemoveRasterItem(item);
-
-            //Remove mapped class from logical schema
-            var schema = _config.Schemas[0];
-            schema.RemoveClass(item.FeatureClass);
-             */
+                        //Remove mapped class from logical schema
+                        var schema = _config.Schemas[0];
+                        schema.RemoveClass(item.FeatureClass);
+                    }
+                }
+            }
+            finally
+            {
+                this.EndUpdate();
+            }
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -245,11 +284,50 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
              */
         }
 
+        private bool _isUpdating = false;
+
+        private void BeginUpdate()
+        {
+            lstFeatureClasses.BeginUpdate();
+            _isUpdating = true;
+        }
+
+        private void EndUpdate()
+        {
+            lstFeatureClasses.EndUpdate();
+            _isUpdating = false;
+        }
+
         private void btnReset_Click(object sender, EventArgs e)
         {
-            MakeDefaultDocument();
-            lstFeatureClasses.DataSource = _config.RasterOverrides;
-            grdSpatialContexts.DataSource = _config.SpatialContexts;
+            BusyWaitDialog.Run(Strings.PrgBuildingDefaultWmsDocument, () =>
+            {
+                MakeDefaultDocument();
+                return _config;
+            }, (res, ex) =>
+            {
+                if (ex != null)
+                {
+                    ErrorDialog.Show(ex);
+                }
+                else
+                {
+                    try
+                    {
+                        this.BeginUpdate();
+                        _items.Clear();
+                        foreach (var item in _config.RasterOverrides)
+                        {
+                            _items.Add(item);
+                        }
+                    }
+                    finally
+                    {
+                        this.EndUpdate();
+                    }
+                    grdSpatialContexts.DataSource = _config.SpatialContexts;
+                }
+            });
         }
 
         private void MakeDefaultDocument()
@@ -346,23 +424,31 @@ namespace Maestro.Editors.FeatureSource.Providers.Wms
         {
             if (MessageBox.Show(Strings.ConfirmWmsLogicalClassSwap, string.Empty, MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes)
             {
-                using (new WaitCursor(this))
+                btnSwapAll.Enabled = false;
+                try
                 {
-                    _logicalClass = null;
-                    lstFeatureClasses.SelectedItem = null;
-                    foreach (var item in _config.RasterOverrides)
+                    using (new WaitCursor(this))
                     {
-                        var cls = _config.GetClass(item.SchemaName, item.FeatureClass);
-                        if (cls == null)
-                            continue;
+                        _logicalClass = null;
+                        lstFeatureClasses.SelectedItem = null;
+                        foreach (var item in _config.RasterOverrides)
+                        {
+                            var cls = _config.GetClass(item.SchemaName, item.FeatureClass);
+                            if (cls == null)
+                                continue;
 
-                        var tmp = cls.Name;
-                        cls.Name = cls.Description;
-                        cls.Description = tmp;
+                            var tmp = cls.Name;
+                            cls.Name = cls.Description;
+                            cls.Description = tmp;
 
-                        item.FeatureClass = cls.Name;
+                            item.FeatureClass = cls.Name;
+                        }
+                        lstFeatureClasses.DataSource = _config.RasterOverrides; //rebind
                     }
-                    lstFeatureClasses.DataSource = _config.RasterOverrides; //rebind
+                }
+                finally
+                {
+                    btnSwapAll.Enabled = true;
                 }
             }
         }
