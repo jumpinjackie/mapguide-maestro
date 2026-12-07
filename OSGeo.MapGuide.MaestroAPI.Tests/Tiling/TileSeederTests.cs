@@ -113,5 +113,21 @@ namespace OSGeo.MapGuide.MaestroAPI.Tests.Tiling
 
             mockTileSvc.Verify(t => t.GetTile(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()), Times.Exactly(stats.TilesRendered));
         }
+
+        [Fact]
+        public void XYZTileWalker_ClampsWorldBoundaryTileCoordinates()
+        {
+            var walker = new XYZTileWalker(-180, -90, 180, 90, 2);
+            walker.SetSpecificZoomLevels(new[] { 2 });
+
+            var tiles = walker.GetTileList();
+
+            Assert.Equal(16, tiles.Length);
+            foreach (var tile in tiles)
+            {
+                Assert.InRange(tile.Row, 0, 3);
+                Assert.InRange(tile.Col, 0, 3);
+            }
+        }
     }
 }

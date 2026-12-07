@@ -32,8 +32,10 @@ using OSGeo.MapGuide.ObjectModels.MapDefinition;
 using OSGeo.MapGuide.ObjectModels.TileSetDefinition;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace MgTileSeeder
@@ -127,28 +129,33 @@ namespace MgTileSeeder
         [Option("max-zoom-level", HelpText = "The custom maximum zoom level. The default is 19")]
         public int? MaxZoomLevel { get; set; }
 
-        [Option("output-path", HelpText = "The path to output generated tiles to. Can be either a directory or a path to a MBTiles database to be created")]
+        [Option("output-path", HelpText = "The path to output generated tiles to. Can be either a directory or an MBTiles database to create or update")]
         public string OutputPath { get; set; }
 
-        [Option("output-type", HelpText = "The type of the output path")]
+        [Option("output-type", HelpText = "The output type: Directory or MBTiles")]
         public XYZOutputType OutputType { get; set; }
 
         public override void Validate()
         {
             // Snap to within domain
-            if (!Utility.InRange(this.MinX, -180, 180))
-                this.MinX = Math.Max(this.MinX, -180);
-            if (!Utility.InRange(this.MaxX, -180, 180))
-                this.MaxX = Math.Min(this.MaxX, 180);
-            if (!Utility.InRange(this.MinY, -90, 90))
-                this.MinY = Math.Max(this.MinY, -90);
-            if (!Utility.InRange(this.MaxY, -90, 90))
-                this.MaxY = Math.Min(this.MaxY, 90);
+            this.MinX = Math.Clamp(this.MinX, -180, 180);
+            this.MaxX = Math.Clamp(this.MaxX, -180, 180);
+            this.MinY = Math.Clamp(this.MinY, -XYZTileWalker.MAX_MERCATOR_LATITUDE, XYZTileWalker.MAX_MERCATOR_LATITUDE);
+            this.MaxY = Math.Clamp(this.MaxY, -XYZTileWalker.MAX_MERCATOR_LATITUDE, XYZTileWalker.MAX_MERCATOR_LATITUDE);
 
             if (this.MinX > this.MaxX)
                 throw new Exception("Invalid BBOX: minx > maxx");
             if (this.MinY > this.MaxY)
                 throw new Exception("Invalid BBOX: miny > maxy");
+
+            if (this.OutputType == XYZOutputType.MBTiles && string.IsNullOrWhiteSpace(this.OutputPath))
+                throw new Exception("The --output-path option is required when --output-type is MBTiles.");
+
+            var maxZoomLevel = this.MaxZoomLevel ?? XYZTileWalker.DEFAULT_MAX_ZOOM_LEVEL;
+            if (maxZoomLevel < 0 || maxZoomLevel > 30)
+                throw new Exception("Invalid maximum zoom level: must be between 0 and 30");
+            if (this.SpecificZoomLevels != null && this.SpecificZoomLevels.Any(z => z < 0 || z > maxZoomLevel))
+                throw new Exception($"Invalid specific zoom level: values must be between 0 and {maxZoomLevel}");
         }
     }
 
@@ -239,11 +246,16 @@ namespace MgTileSeeder
         }
 
         static readonly object _errorLoggerLock = new object();
+        static readonly object _mbTilesWriteLock = new object();
+        static string _mbTilesFormat;
+        static int _mbTilesFailedWrites;
 
         static StreamWriter _output;
 
         static void ErrorLogger(TileRef tile, Exception ex)
         {
+            if (ex != null)
+                Interlocked.Increment(ref _mbTilesFailedWrites);
             if (_output != null)
             {
                 lock (_errorLoggerLock)
@@ -344,12 +356,15 @@ namespace MgTileSeeder
             try
             {
                 options.Validate();
+                _mbTilesFormat = null;
+                _mbTilesFailedWrites = 0;
 
                 var xyz = new XYZTileService(options.UrlTemplate);
                 var walker = new XYZTileWalker(options.MinX, options.MinY, options.MaxX, options.MaxY, options.MaxZoomLevel ?? XYZTileWalker.DEFAULT_MAX_ZOOM_LEVEL);
 
-                if (options.SpecificZoomLevels != null)
-                    walker.SetSpecificZoomLevels(options.SpecificZoomLevels);
+                var zoomLevels = options.SpecificZoomLevels?.Distinct().OrderBy(z => z).ToArray();
+                if (zoomLevels != null && zoomLevels.Length > 0)
+                    walker.SetSpecificZoomLevels(zoomLevels);
 
                 var seederOptions = new TileSeederOptions();
                 seederOptions.MaxDegreeOfParallelism = options.MaxDegreeOfParallelism;
@@ -388,7 +403,13 @@ namespace MgTileSeeder
                                 };
                             }
                             break;
+                        default:
+                            throw new ArgumentException($"Unsupported output type: {options.OutputType}");
                     }
+                }
+                else if (options.OutputType == XYZOutputType.MBTiles)
+                {
+                    throw new ArgumentException("The --output-path option is required when --output-type is MBTiles.");
                 }
 
                 var seeder = new TileSeeder(xyz, walker, seederOptions);
@@ -397,6 +418,14 @@ namespace MgTileSeeder
                 var stats = await seeder.RunAsync(progress);
 
                 Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}");
+                if (options.OutputType == XYZOutputType.MBTiles)
+                {
+                    if (stats.TilesRendered == 0 || _mbTilesFormat == null)
+                        throw new InvalidOperationException("No tiles were saved, so an MBTiles format could not be determined.");
+                    if (_mbTilesFailedWrites > 0)
+                        throw new InvalidOperationException($"{_mbTilesFailedWrites} tile request(s) failed; MBTiles metadata was not updated.");
+                    await UpdateMBTilesMetadataAsync(options, zoomLevels);
+                }
             }
             catch (Exception ex)
             {
@@ -432,11 +461,7 @@ namespace MgTileSeeder
 
         static void WriteMBTile(XYZSeederOptions options, TileRef tr, Stream stream)
         {
-            var conn = smConnectionPool.Get();
-            conn.ConnectionString = $"Data Source={options.OutputPath}";
-            conn.Open();
-
-            try
+            lock (_mbTilesWriteLock)
             {
                 using var ms = MemoryStreamPool.GetStream();
                 ms.Position = 0L;
@@ -444,24 +469,33 @@ namespace MgTileSeeder
                 ms.Position = 0L;
 
                 var msBuf = ms.GetBuffer();
+                var format = DetectMBTilesFormat(msBuf, (int)ms.Length);
+                if (_mbTilesFormat != null && !string.Equals(_mbTilesFormat, format, StringComparison.Ordinal))
+                    throw new InvalidDataException($"MBTiles cannot contain mixed tile formats: expected {_mbTilesFormat}, received {format}.");
 
                 // Must write tile coordinates in TMS scheme
                 var tmsTr = XYZToTMS(tr);
 
-                using var cmd = conn.CreateCommand();
-                cmd.CommandText = $"INSERT OR REPLACE INTO tiles (zoom_level, tile_column, tile_row, tile_data) VALUES (@z, @y, @x, @img)";
-                cmd.Parameters.AddWithValue("@z", tmsTr.Scale);
-                cmd.Parameters.AddWithValue("@x", tmsTr.Row);
-                cmd.Parameters.AddWithValue("@y", tmsTr.Col);
-                // Set size to avoid writing a PNG buffer with trailing 0s due to using a pooled byte
-                // array under the hood
-                cmd.Parameters.AddWithValue("@img", msBuf).Size = (int)ms.Length;
+                var conn = smConnectionPool.Get();
+                conn.ConnectionString = $"Data Source={options.OutputPath}";
+                conn.Open();
+                try
+                {
+                    using var cmd = conn.CreateCommand();
+                    cmd.CommandText = "INSERT OR REPLACE INTO tiles (zoom_level, tile_column, tile_row, tile_data) VALUES (@z, @x, @y, @img)";
+                    cmd.Parameters.AddWithValue("@z", tmsTr.Scale);
+                    cmd.Parameters.AddWithValue("@x", tmsTr.Row);
+                    cmd.Parameters.AddWithValue("@y", tmsTr.Col);
+                    // Set size to avoid writing a pooled byte array's trailing zeros.
+                    cmd.Parameters.AddWithValue("@img", msBuf).Size = (int)ms.Length;
 
-                var res = cmd.ExecuteNonQuery();
-            }
-            finally
-            {
-                smConnectionPool.Return(conn);
+                    cmd.ExecuteNonQuery();
+                    _mbTilesFormat = format;
+                }
+                finally
+                {
+                    smConnectionPool.Return(conn);
+                }
             }
         }
 
@@ -483,51 +517,112 @@ namespace MgTileSeeder
 
         static async Task SetupMBTilesAsync(XYZSeederOptions options)
         {
-            var tsName = Path.GetFileNameWithoutExtension(options.OutputPath);
-            var imgFormat = "png";
-            using (var conn = new SqliteConnection())
+            var directory = Path.GetDirectoryName(Path.GetFullPath(options.OutputPath));
+            if (!Directory.Exists(directory))
+                Directory.CreateDirectory(directory);
+
+            using (var conn = new SqliteConnection($"Data Source={options.OutputPath}"))
             {
-                conn.ConnectionString = $"Data Source={options.OutputPath}";
                 conn.Open();
-                /*
-                https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md#schema
+                await ConnExecuteAsync(conn, "CREATE TABLE IF NOT EXISTS metadata (name text, value text);");
+                await ConnExecuteAsync(conn, "CREATE TABLE IF NOT EXISTS tiles (zoom_level integer, tile_column integer, tile_row integer, tile_data blob);");
+                await ConnExecuteAsync(conn, "CREATE UNIQUE INDEX IF NOT EXISTS tile_index on tiles (zoom_level, tile_column, tile_row);");
 
-                The database MUST contain a table or view named metadata.
-
-                This table or view MUST yield exactly two columns of type text, named name and value. A typical create statement for the metadata table:
-                 */
-                await ConnExecuteAsync(conn, "CREATE TABLE metadata (name text, value text);");
-                /*
-                https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md#content
-
-                The metadata table is used as a key/value store for settings. It MUST contain these two rows:
-
-                name (string): The human-readable name of the tileset.
-                format (string): The file format of the tile data: pbf, jpg, png, webp, or an IETF media type for other formats.
-                 */
-                await ConnExecuteAsync(conn, $"INSERT INTO metadata (name, value) VALUES ('name', '{tsName}');");
-                await ConnExecuteAsync(conn, $"INSERT INTO metadata (name, value) VALUES ('format', '{imgFormat}');");
-                /*
-                The metadata table SHOULD contain these four rows:
-
-                bounds (string of comma-separated numbers): The maximum extent of the rendered map area. Bounds must define an area covered by all zoom levels. The bounds are represented as WGS 84 latitude and longitude values, in the OpenLayers Bounds format (left, bottom, right, top). For example, the bounds of the full Earth, minus the poles, would be: -180.0,-85,180,85.
-                center (string of comma-separated numbers): The longitude, latitude, and zoom level of the default view of the map. Example: -122.1906,37.7599,11
-                minzoom (number): The lowest zoom level for which the tileset provides data
-                maxzoom (number): The highest zoom level for which the tileset provides data
-                 */
-                await ConnExecuteAsync(conn, $"INSERT INTO metadata (name, value) VALUES ('bounds', '{options.MinX},{options.MinY},{options.MaxX},{options.MaxY}');");
-
-                /*
-                https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md#schema-1
-
-                The database MUST contain a table named tiles.
-
-                The table MUST contain three columns of type integer, named zoom_level, tile_column, tile_row, and one of type blob, named tile_data. A typical create statement for the tiles table:
-                 */
-                await ConnExecuteAsync(conn, $"CREATE TABLE tiles (zoom_level integer, tile_column integer, tile_row integer, tile_data blob);");
-                //The database MAY contain an index for efficient access to this table:
-                await ConnExecuteAsync(conn, $"CREATE UNIQUE INDEX tile_index on tiles (zoom_level, tile_column, tile_row);");
+                _mbTilesFormat = await GetMetadataAsync(conn, "format");
+                if (_mbTilesFormat != null && !new[] { "pbf", "jpg", "png", "webp" }.Contains(_mbTilesFormat, StringComparer.OrdinalIgnoreCase))
+                    throw new InvalidDataException($"Unsupported existing MBTiles format: {_mbTilesFormat}");
+                _mbTilesFormat = _mbTilesFormat?.ToLowerInvariant();
             }
+        }
+
+        static string DetectMBTilesFormat(byte[] data, int length)
+        {
+            if (length >= 8 && data[0] == 0x89 && data[1] == 0x50 && data[2] == 0x4E && data[3] == 0x47 &&
+                data[4] == 0x0D && data[5] == 0x0A && data[6] == 0x1A && data[7] == 0x0A)
+                return "png";
+            if (length >= 3 && data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF)
+                return "jpg";
+            if (length >= 12 && data[0] == 'R' && data[1] == 'I' && data[2] == 'F' && data[3] == 'F' &&
+                data[8] == 'W' && data[9] == 'E' && data[10] == 'B' && data[11] == 'P')
+                return "webp";
+            if (length >= 2 && data[0] == 0x1F && data[1] == 0x8B)
+                return "pbf";
+            throw new InvalidDataException("Unable to determine MBTiles tile format from tile data.");
+        }
+
+        static async Task<string> GetMetadataAsync(SqliteConnection conn, string name)
+        {
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT value FROM metadata WHERE name = @name ORDER BY rowid DESC LIMIT 1";
+            cmd.Parameters.AddWithValue("@name", name);
+            return await cmd.ExecuteScalarAsync() as string;
+        }
+
+        static async Task UpdateMBTilesMetadataAsync(XYZSeederOptions options, IEnumerable<int> zoomLevels)
+        {
+            var minX = options.MinX;
+            var minY = options.MinY;
+            var maxX = options.MaxX;
+            var maxY = options.MaxY;
+            var minZoom = zoomLevels != null && zoomLevels.Any() ? zoomLevels.Min() : 0;
+            var maxZoom = zoomLevels != null && zoomLevels.Any() ? zoomLevels.Max() : options.MaxZoomLevel ?? XYZTileWalker.DEFAULT_MAX_ZOOM_LEVEL;
+            var name = Path.GetFileNameWithoutExtension(options.OutputPath);
+
+            using (var conn = new SqliteConnection($"Data Source={options.OutputPath}"))
+            {
+                conn.Open();
+                var existingBounds = await GetMetadataAsync(conn, "bounds");
+                if (!string.IsNullOrWhiteSpace(existingBounds))
+                {
+                    var parts = existingBounds.Split(',').Select(p => double.Parse(p, CultureInfo.InvariantCulture)).ToArray();
+                    if (parts.Length == 4)
+                    {
+                        minX = Math.Min(minX, parts[0]);
+                        minY = Math.Min(minY, parts[1]);
+                        maxX = Math.Max(maxX, parts[2]);
+                        maxY = Math.Max(maxY, parts[3]);
+                    }
+                }
+
+                var existingMinZoom = await GetMetadataAsync(conn, "minzoom");
+                var existingMaxZoom = await GetMetadataAsync(conn, "maxzoom");
+                if (int.TryParse(existingMinZoom, NumberStyles.Integer, CultureInfo.InvariantCulture, out var oldMinZoom))
+                    minZoom = Math.Min(minZoom, oldMinZoom);
+                if (int.TryParse(existingMaxZoom, NumberStyles.Integer, CultureInfo.InvariantCulture, out var oldMaxZoom))
+                    maxZoom = Math.Max(maxZoom, oldMaxZoom);
+
+                var center = string.Join(",", new[]
+                {
+                    ((minX + maxX) / 2.0).ToString("R", CultureInfo.InvariantCulture),
+                    ((minY + maxY) / 2.0).ToString("R", CultureInfo.InvariantCulture),
+                    ((minZoom + maxZoom) / 2.0).ToString(CultureInfo.InvariantCulture)
+                });
+                var bounds = string.Join(",", new[] { minX, minY, maxX, maxY }.Select(v => v.ToString("R", CultureInfo.InvariantCulture)));
+
+                using var transaction = conn.BeginTransaction();
+                await SetMetadataAsync(conn, transaction, "name", name);
+                await SetMetadataAsync(conn, transaction, "format", _mbTilesFormat);
+                await SetMetadataAsync(conn, transaction, "bounds", bounds);
+                await SetMetadataAsync(conn, transaction, "center", center);
+                await SetMetadataAsync(conn, transaction, "minzoom", minZoom.ToString(CultureInfo.InvariantCulture));
+                await SetMetadataAsync(conn, transaction, "maxzoom", maxZoom.ToString(CultureInfo.InvariantCulture));
+                transaction.Commit();
+            }
+        }
+
+        static async Task SetMetadataAsync(SqliteConnection conn, SqliteTransaction transaction, string name, string value)
+        {
+            using var cmd = conn.CreateCommand();
+            cmd.Transaction = transaction;
+            cmd.CommandText = "DELETE FROM metadata WHERE name = @name";
+            cmd.Parameters.AddWithValue("@name", name);
+            await cmd.ExecuteNonQueryAsync();
+
+            cmd.Parameters.Clear();
+            cmd.CommandText = "INSERT INTO metadata (name, value) VALUES (@name, @value)";
+            cmd.Parameters.AddWithValue("@name", name);
+            cmd.Parameters.AddWithValue("@value", value);
+            await cmd.ExecuteNonQueryAsync();
         }
 
         static async Task<int> ReplayMapGuideAsync(MgReplayOptions options)

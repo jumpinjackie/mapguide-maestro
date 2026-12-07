@@ -47,7 +47,9 @@ MgTileSeeder.exe xyz --url <url> --minx <BBOX minx> --miny <BBOX miny> --maxx <B
 MgTileSeeder.exe xyz --url <url> --minx <BBOX minx> --miny <BBOX miny> --maxx <BBOX maxx> --maxy <BBOX maxy> --output-path path/to/tileset.mbtiles --output-type MBTiles
 ```
 
-> For releases of MgTileSeeder before 6.0m12, if you specify a lng/lat BBOX that exceeds the domain of [-180,-90,180,90], it would've thrown an error and terminated. The new behavior going forward is for the outlier ordinates to be clamped down to this domain before starting the tiling run
+MBTiles output stores XYZ tiles using the TMS row convention. Its metadata includes the output filename as the tileset name, the detected tile format, the tileset bounds and center, and its minimum and maximum zoom levels. Existing MBTiles files can be reused; tiles at matching coordinates are replaced, and bounds and zoom metadata expand to cover the existing and new tiles. All tiles in one MBTiles database must use the same format.
+
+XYZ coordinates use the Web Mercator projection. Longitudes are clamped to `[-180, 180]` and latitudes to approximately `[-85.051129, 85.051129]` before tiling.
 
 ## Examples
 
