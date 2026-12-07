@@ -37,12 +37,15 @@ before_build:
   - dotnet tool install --global coveralls.net --version 1.0.0
   - nuget update -self
   - nuget restore Maestro.sln
-  - ps: >-
+  - ps: |
       $docfx = dotnet tool list -g | Select-String "^docfx\s"
       if ($docfx) {
           dotnet tool update -g docfx --version 2.78.5
       } else {
           dotnet tool install -g docfx --version 2.78.5
+      }
+      if ($LASTEXITCODE -ne 0) {
+          exit $LASTEXITCODE
       }
   - echo Does (%APPVEYOR_BUILD_FOLDER%) a .git subdir (ie. Is a clone)?
   - dir /a:hd %APPVEYOR_BUILD_FOLDER%
