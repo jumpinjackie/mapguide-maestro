@@ -100,7 +100,7 @@ namespace Maestro.Editors.MapDefinition
                         count++;
                 }
             }
-            System.Diagnostics.Debug.WriteLine($"{count} groups with the name: {name}");
+            System.Diagnostics.Debug.WriteLine($"{count} groups with the name: {name}"); //NOXLATE
             return count;
         }
 
@@ -117,7 +117,7 @@ namespace Maestro.Editors.MapDefinition
                 string currentName = _el.Name;
                 _el.Name = newName;
                 _mdf.UpdateDynamicGroupName(currentName, newName);
-                System.Diagnostics.Debug.WriteLine($"Updated group name {currentName} -> {newName}");
+                System.Diagnostics.Debug.WriteLine($"Updated group name {currentName} -> {newName}"); //NOXLATE
             }
             else
             {

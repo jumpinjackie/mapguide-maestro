@@ -322,7 +322,7 @@ namespace MaestroAPITests
             double metersPerUnit = 111319.490793274;
             var cs = conn.CoordinateSystemCatalog.CreateCoordinateSystem(mdf.CoordinateSystem);
             metersPerUnit = cs.MetersPerUnit;
-            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit);
+            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit); //NOXLATE
 
             var mid = "Session:" + conn.SessionID + "//" + TestPrefix + "TestRender75k.Map";
             var map = mapSvc.CreateMap(mid, mdf, metersPerUnit);
@@ -561,7 +561,7 @@ namespace MaestroAPITests
             double metersPerUnit = 111319.490793274;
             var cs = conn.CoordinateSystemCatalog.CreateCoordinateSystem(mdf.CoordinateSystem);
             metersPerUnit = cs.MetersPerUnit;
-            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit);
+            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit); //NOXLATE
 
             var mid = "Session:" + conn.SessionID + "//" + TestPrefix + "TestLegendIconRendering.Map";
             var map = mapSvc.CreateMap(mid, mdf, metersPerUnit);
@@ -642,7 +642,7 @@ namespace MaestroAPITests
             double metersPerUnit = 111319.490793274;
             var cs = conn.CoordinateSystemCatalog.CreateCoordinateSystem(mdf.CoordinateSystem);
             metersPerUnit = cs.MetersPerUnit;
-            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit);
+            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit); //NOXLATE
 
             var mid = "Session:" + conn.SessionID + "//" + TestPrefix + "TestRender12k.Map";
             var map = mapSvc.CreateMap(mid, mdf, metersPerUnit);
@@ -771,7 +771,7 @@ namespace MaestroAPITests
             double metersPerUnit = 111319.490793274;
             var cs = conn.CoordinateSystemCatalog.CreateCoordinateSystem(mdf.CoordinateSystem);
             metersPerUnit = cs.MetersPerUnit;
-            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit);
+            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit); //NOXLATE
 
             var mid = "Session:" + conn.SessionID + "//" + TestPrefix + "TestMapManipulation.Map";
             var map = mapSvc.CreateMap(mid, mdf, metersPerUnit);
@@ -866,7 +866,7 @@ namespace MaestroAPITests
             double metersPerUnit = 111319.490793274;
             var cs = conn.CoordinateSystemCatalog.CreateCoordinateSystem(mdf.CoordinateSystem);
             metersPerUnit = cs.MetersPerUnit;
-            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit);
+            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit); //NOXLATE
 
             //Empty the layer/group list because we will add them individually
             var removeLayers = new List<IMapLayer>(mdf.MapLayer);
@@ -997,7 +997,7 @@ namespace MaestroAPITests
             double metersPerUnit = 111319.490793274;
             var cs = conn.CoordinateSystemCatalog.CreateCoordinateSystem(mdf.CoordinateSystem);
             metersPerUnit = cs.MetersPerUnit;
-            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit);
+            Trace.TraceInformation("Using MPU of: {0}", metersPerUnit); //NOXLATE
 
             //Empty the layer/group list because we will add them individually
             var removeLayers = new List<IMapLayer>(mdf.MapLayer);

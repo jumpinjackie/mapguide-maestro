@@ -86,13 +86,13 @@ namespace Maestro.LiveMapEditor
 
                             CsHelper.DefaultCalculator = calc;
                             CsHelper.DefaultCatalog = csCatalog;
-                            Debug.WriteLine("Using mg-desktop coordinate system services where possible");
+                            Debug.WriteLine("Using mg-desktop coordinate system services where possible"); //NOXLATE
                         }
                     }
                 }
                 else
                 {
-                    Debug.WriteLine("No mg-desktop coordinate system services to tap into. Using default services");
+                    Debug.WriteLine("No mg-desktop coordinate system services to tap into. Using default services"); //NOXLATE
                 }
             }
             catch (Exception ex)

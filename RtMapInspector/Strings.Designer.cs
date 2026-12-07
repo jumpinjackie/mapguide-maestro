@@ -86,5 +86,23 @@ namespace RtMapInspector {
                 return ResourceManager.GetString("LayerDialogTitle", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1} objects selected).
+        /// </summary>
+        internal static string NodeSelectionLabel {
+            get {
+                return ResourceManager.GetString("NodeSelectionLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} : {1}.
+        /// </summary>
+        internal static string ScaleRangeFormat {
+            get {
+                return ResourceManager.GetString("ScaleRangeFormat", resourceCulture);
+            }
+        }
     }
 }

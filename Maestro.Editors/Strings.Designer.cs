@@ -961,6 +961,24 @@ namespace Maestro.Editors {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to [{0} {1}] [{2} {3}].
+        /// </summary>
+        internal static string ExtentsFormat {
+            get {
+                return ResourceManager.GetString("ExtentsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} - {1}.
+        /// </summary>
+        internal static string PreviewUrlDisplayFormat {
+            get {
+                return ResourceManager.GetString("PreviewUrlDisplayFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not calculate the extents of the Feature Source. Preview is not possible.
         /// </summary>
         internal static string FailedToCalculateFeatureSourceExtents {
@@ -2370,6 +2388,15 @@ namespace Maestro.Editors {
         internal static string OdbcConnStrMissingMgPlaceholders {
             get {
                 return ResourceManager.GetString("OdbcConnStrMissingMgPlaceholders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Credentials applied.
+        /// </summary>
+        internal static string OdbcCredentialsApplied {
+            get {
+                return ResourceManager.GetString("OdbcCredentialsApplied", resourceCulture);
             }
         }
         

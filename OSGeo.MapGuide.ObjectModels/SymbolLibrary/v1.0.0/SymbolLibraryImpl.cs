@@ -48,11 +48,11 @@ namespace OSGeo.MapGuide.ObjectModels.SymbolLibrary.v1_0_0
             set
             {
                 if (!ResourceIdentifier.Validate(value))
-                    throw new InvalidOperationException("Not a valid resource identifier"); //LOCALIZE
+                    throw new InvalidOperationException(Strings.ErrorInvalidResourceIdentifier);
 
                 var res = new ResourceIdentifier(value);
                 if (res.Extension != ResourceTypes.SymbolLibrary.ToString())
-                    throw new InvalidOperationException("Invalid resource identifier for this type of object: " + res.Extension); //LOCALIZE
+                    throw new InvalidOperationException(string.Format(Strings.ErrorInvalidResourceIdentifierForType, res.Extension));
 
                 _resId = value;
                 this.OnPropertyChanged(nameof(ResourceID));

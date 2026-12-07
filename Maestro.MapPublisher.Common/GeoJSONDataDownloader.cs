@@ -72,7 +72,7 @@ namespace Maestro.MapPublisher.Common
                 case GeoJSONFromMapGuideOrigin.LayerDefinition:
                     return DownloadFromLayerDefinitionAsync(layerNumber, layer.Name, _options.ViewerOptions.Type, (GeoJSONFromLayerDefinition)layer.Source);
             }
-            throw new ArgumentOutOfRangeException("Unknown origin");
+            throw new ArgumentOutOfRangeException("Unknown origin"); //NOXLATE
         }
 
         public static string GetFileName(int layerNumber)
@@ -338,14 +338,14 @@ var {GetVariableName(layerNumber)}_vtindex = geojsonvt({GetVariableName(layerNum
 
             var ldf = ObjectFactory.Deserialize(nameof(ResourceTypes.LayerDefinition), grcStream) as ILayerDefinition;
             if (ldf == null)
-                throw new Exception("Not a layer definition");
+                throw new Exception("Not a layer definition"); //NOXLATE
 
             if (ldf.SubLayer.LayerType != LayerType.Vector)
-                throw new Exception("Not a vector layer definition");
+                throw new Exception("Not a vector layer definition"); //NOXLATE
 
             var vl = ldf.SubLayer as IVectorLayerDefinition;
             if (vl == null)
-                throw new Exception("Not a vector layer definition");
+                throw new Exception("Not a vector layer definition"); //NOXLATE
 
             var url = BuildSelectFeaturesUrl(vl.ResourceId, vl.FeatureName, source.Precision, vl.Filter);
             resp = await httpClient.GetAsync(url);

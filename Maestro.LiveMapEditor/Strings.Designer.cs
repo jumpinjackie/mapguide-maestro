@@ -140,5 +140,32 @@ namespace Maestro.LiveMapEditor {
                 return ResourceManager.GetString("TitleTiledMap", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About {0}.
+        /// </summary>
+        internal static string AboutFormat {
+            get {
+                return ResourceManager.GetString("AboutFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0}.
+        /// </summary>
+        internal static string VersionFormat {
+            get {
+                return ResourceManager.GetString("VersionFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runtime Map.
+        /// </summary>
+        internal static string RuntimeMapTitle {
+            get {
+                return ResourceManager.GetString("RuntimeMapTitle", resourceCulture);
+            }
+        }
     }
 }

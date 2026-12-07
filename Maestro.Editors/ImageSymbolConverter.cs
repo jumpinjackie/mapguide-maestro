@@ -64,9 +64,9 @@ namespace Maestro.Editors
         {
             Check.ArgumentNotNull(conn, nameof(conn));
             Check.ArgumentNotEmpty(symbolLibId, nameof(symbolLibId));
-            Check.ThatPreconditionIsMet(ResourceIdentifier.GetResourceTypeAsString(symbolLibId) == ResourceTypes.SymbolLibrary.ToString(),
+            Check.ThatPreconditionIsMet(ResourceIdentifier.GetResourceTypeAsString(symbolLibId) == ResourceTypes.SymbolLibrary.ToString(), //NOXLATE
                 "ResourceIdentifier.GetResourceTypeAsString(symbolLibId) == ResourceTypes.SymbolLibrary.ToString()"); //NOXLATE
-            Check.ThatPreconditionIsMet(Array.IndexOf(conn.Capabilities.SupportedServices, (int)ServiceType.Drawing) >= 0, 
+            Check.ThatPreconditionIsMet(Array.IndexOf(conn.Capabilities.SupportedServices, (int)ServiceType.Drawing) >= 0,  //NOXLATE
                 "Array.IndexOf(conn.Capabilities.SupportedServices, (int)ServiceType.Drawing) >= 0"); //NOXLATE
             _symbolLibId = symbolLibId;
             _conn = conn;
@@ -126,7 +126,7 @@ namespace Maestro.Editors
         public void ExtractSymbols(string targetFolder)
         {
             Check.ArgumentNotEmpty(targetFolder, nameof(targetFolder));
-            Check.ThatPreconditionIsMet(ResourceIdentifier.IsFolderResource(targetFolder), $"{nameof(ResourceIdentifier)}.{nameof(ResourceIdentifier.IsFolderResource)}({nameof(targetFolder)})");
+            Check.ThatPreconditionIsMet(ResourceIdentifier.IsFolderResource(targetFolder), $"{nameof(ResourceIdentifier)}.{nameof(ResourceIdentifier.IsFolderResource)}({nameof(targetFolder)})"); //NOXLATE
 
             IDrawingService drawSvc = (IDrawingService)_conn.GetService((int)ServiceType.Drawing);
             IDrawingSource ds = PrepareSymbolDrawingSource(_conn, _symbolLibId);
@@ -191,7 +191,7 @@ namespace Maestro.Editors
                         _conn.ResourceService.SetResourceData(targetId, dataName, ObjCommon.ResourceDataType.File, ms);
                     }
 
-                    Trace.TraceInformation("Extracted symbol: " + targetId);
+                    Trace.TraceInformation("Extracted symbol: " + targetId); //NOXLATE
                 }
             }
         }

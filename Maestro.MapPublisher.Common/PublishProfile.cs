@@ -240,18 +240,18 @@ namespace Maestro.MapPublisher.Common
         {
             var bounds = this.Bounds;
             if (!Utility.InRange(bounds.MinX, -180, 180))
-                throw new Exception("minx not in range of [-180, 180]");
+                throw new Exception("minx not in range of [-180, 180]"); //NOXLATE
             if (!Utility.InRange(bounds.MaxX, -180, 180))
-                throw new Exception("maxx not in range of [-180, 180]");
+                throw new Exception("maxx not in range of [-180, 180]"); //NOXLATE
             if (!Utility.InRange(bounds.MinY, -90, 90))
-                throw new Exception("miny not in range of [-90, 90]");
+                throw new Exception("miny not in range of [-90, 90]"); //NOXLATE
             if (!Utility.InRange(bounds.MaxY, -90, 90))
-                throw new Exception("maxy not in range of [-90, 90]");
+                throw new Exception("maxy not in range of [-90, 90]"); //NOXLATE
 
             if (bounds.MinX > bounds.MaxX)
-                throw new Exception("Invalid BBOX: minx > maxx");
+                throw new Exception("Invalid BBOX: minx > maxx"); //NOXLATE
             if (bounds.MinY > bounds.MaxY)
-                throw new Exception("Invalid BBOX: miny > maxy");
+                throw new Exception("Invalid BBOX: miny > maxy"); //NOXLATE
 
             var builder = new System.Data.Common.DbConnectionStringBuilder();
             builder["Url"] = this.MapAgent.Endpoint; //NOXLATE
@@ -268,7 +268,7 @@ namespace Maestro.MapPublisher.Common
             // Must be MapGuide Open Source 4.0
             if (conn.SiteVersion < new Version(4, 0))
             {
-                throw new Exception($"This tool requires capabilities present in MapGuide Open Source 4.0 and newer. Version {conn.SiteVersion} is not supported");
+                throw new Exception($"This tool requires capabilities present in MapGuide Open Source 4.0 and newer. Version {conn.SiteVersion} is not supported"); //NOXLATE
             }
 
             if (!string.IsNullOrEmpty(this.ImageTileSetDefinition))
@@ -276,16 +276,16 @@ namespace Maestro.MapPublisher.Common
                 var resId = new ResourceIdentifier(this.ImageTileSetDefinition);
                 if (resId.ResourceType != nameof(ResourceTypes.TileSetDefinition))
                 {
-                    throw new Exception("Image tile set definiiton is not a tile set definition resource id");
+                    throw new Exception("Image tile set definiiton is not a tile set definition resource id"); //NOXLATE
                 }
 
                 var tsd = conn.ResourceService.GetResource(this.ImageTileSetDefinition) as ITileSetDefinition;
                 if (tsd == null)
-                    throw new Exception("Not an image tile set definition resource");
+                    throw new Exception("Not an image tile set definition resource"); //NOXLATE
 
                 if (tsd.TileStoreParameters.TileProvider != "XYZ")
                 {
-                    throw new Exception("Not a XYZ image tile set definition resource");
+                    throw new Exception("Not a XYZ image tile set definition resource"); //NOXLATE
                 }
 
                 if (string.IsNullOrEmpty(this.ImageTileSetGroup))
@@ -296,7 +296,7 @@ namespace Maestro.MapPublisher.Common
                 else
                 {
                     if (!tsd.GroupExists(this.ImageTileSetGroup))
-                        throw new Exception($"The specified group ({this.ImageTileSetGroup}) does not exist in the specified image tile set definition");
+                        throw new Exception($"The specified group ({this.ImageTileSetGroup}) does not exist in the specified image tile set definition"); //NOXLATE
                 }
             }
             if (!string.IsNullOrEmpty(this.UTFGridTileSetDefinition))
@@ -304,16 +304,16 @@ namespace Maestro.MapPublisher.Common
                 var resId = new ResourceIdentifier(this.UTFGridTileSetDefinition);
                 if (resId.ResourceType != nameof(ResourceTypes.TileSetDefinition))
                 {
-                    throw new Exception("UTFGrid tile set definiiton is not a tile set definition resource id");
+                    throw new Exception("UTFGrid tile set definiiton is not a tile set definition resource id"); //NOXLATE
                 }
 
                 var tsd = conn.ResourceService.GetResource(this.UTFGridTileSetDefinition) as ITileSetDefinition;
                 if (tsd == null)
-                    throw new Exception("Not an UTFGrid tile set definition resource");
+                    throw new Exception("Not an UTFGrid tile set definition resource"); //NOXLATE
 
                 if (tsd.TileStoreParameters.TileProvider != "XYZ")
                 {
-                    throw new Exception("Not a XYZ UTFGrid tile set definition resource");
+                    throw new Exception("Not a XYZ UTFGrid tile set definition resource"); //NOXLATE
                 }
 
                 if (string.IsNullOrEmpty(this.UTFGridTileSetGroup))
@@ -324,7 +324,7 @@ namespace Maestro.MapPublisher.Common
                 else
                 {
                     if (!tsd.GroupExists(this.UTFGridTileSetGroup))
-                        throw new Exception($"The specified group ({this.UTFGridTileSetGroup}) does not exist in the specified utfgrid tile set definition");
+                        throw new Exception($"The specified group ({this.UTFGridTileSetGroup}) does not exist in the specified utfgrid tile set definition"); //NOXLATE
                 }
             }
             Connection = conn;

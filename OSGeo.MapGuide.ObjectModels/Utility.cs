@@ -1,4 +1,4 @@
-﻿#region Disclaimer / License
+#region Disclaimer / License
 
 // Copyright (C) 2014, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
@@ -232,7 +232,7 @@ namespace OSGeo.MapGuide.ObjectModels
                 }
 
                 //if (!rewound)
-                //    throw new InvalidOperationException("Could not rewind the source stream. Most likely the source stream does not support seeking or rewinding"); //LOCALIZEME
+                //    throw new InvalidOperationException("Could not rewind the source stream. Most likely the source stream does not support seeking or rewinding"); //NOXLATE
             }
 
             do

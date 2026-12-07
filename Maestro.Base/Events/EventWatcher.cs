@@ -1,4 +1,4 @@
-﻿#region Disclaimer / License
+#region Disclaimer / License
 
 // Copyright (C) 2010, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
@@ -87,7 +87,7 @@ namespace Maestro.Base.Events
 
                 case ConfigProperties.XsdSchemaPath:
                     XmlEditorSettings.XsdPath = e.NewValue.ToString();
-                    LoggingService.Info($"XSD path is now: {XmlEditorSettings.XsdPath}"); //NOXLAT
+                    LoggingService.Info($"XSD path is now: {XmlEditorSettings.XsdPath}"); //NOXLATE
                     break;
             }
         }
@@ -158,7 +158,7 @@ namespace Maestro.Base.Events
                 var siteExp = wb.ActiveSiteExplorer;
 
                 var nav = new ResourceIdNavigator(connMgr, openMgr, viewMgr, siteExp, wb);
-                wb.AddToolbar("Resource ID Bar", nav.NavigatorToolStrip, ToolbarRegion.Top, true);
+                wb.AddToolbar(Strings.ToolbarResourceIdBar, nav.NavigatorToolStrip, ToolbarRegion.Top, true);
             }
 
             wb.ActiveSiteExplorer.RefreshModel(e.ConnectionName);

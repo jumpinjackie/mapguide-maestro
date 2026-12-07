@@ -1,4 +1,4 @@
-﻿#region Disclaimer / License
+#region Disclaimer / License
 
 // Copyright (C) 2012, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
@@ -87,7 +87,7 @@ namespace Maestro.MapViewer
 
             var map = this.Viewer.GetMap();
             if (this.ScaleLabel != null)
-                this.ScaleLabel.Text = string.Format("1:{0:0.00000}", map.ViewScale);
+                this.ScaleLabel.Text = string.Format(Strings.TextScaleFormat, map.ViewScale);
         }
 
         private void OnMapSelectionChanged(object sender, EventArgs e)
@@ -103,11 +103,11 @@ namespace Maestro.MapViewer
                 for (int i = 0; i < sel.Count; i++)
                     total += sel[i].Count;
 
-                this.SelectedLabel.Text = string.Format(Properties.Resources.TextSelectedFeatures, total);
+                this.SelectedLabel.Text = string.Format(Strings.TextSelectedFeatures, total);
             }
             else
             {
-                this.SelectedLabel.Text = string.Format(Properties.Resources.TextSelectedFeatures, 0);
+                this.SelectedLabel.Text = string.Format(Strings.TextSelectedFeatures, 0);
             }
         }
 
@@ -116,7 +116,7 @@ namespace Maestro.MapViewer
             if (this.CoordinatesLabel == null)
                 return;
 
-            this.CoordinatesLabel.Text = string.Format(Properties.Resources.TextCoordinatePosition, e.X, e.Y);
+            this.CoordinatesLabel.Text = string.Format(Strings.TextCoordinatePosition, e.X, e.Y);
         }
 
         private void OnMapScaleChanged(object sender, EventArgs e)
@@ -126,7 +126,7 @@ namespace Maestro.MapViewer
 
             var map = this.Viewer.GetMap();
             if (this.ScaleLabel != null)
-                this.ScaleLabel.Text = string.Format("1:{0:0.00000}", map.ViewScale);
+                this.ScaleLabel.Text = string.Format(Strings.TextScaleFormat, map.ViewScale);
         }
     }
 }

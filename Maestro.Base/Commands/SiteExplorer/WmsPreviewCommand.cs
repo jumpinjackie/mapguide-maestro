@@ -62,7 +62,7 @@ namespace Maestro.Base.Commands.SiteExplorer
                         var bbox = Uri.EscapeDataString(wmsLayer.BBOX.ConvertToString(wmsLayer.Crs, WmsVersion.v1_3_0));
                         var srs = Uri.EscapeDataString(wmsLayer.Crs);
                         var layerId = Uri.EscapeDataString(wmsLayer.LayerName);
-                        var previewUrl = $"{mapagent}mapagent/mapagent.fcgi?REQUEST=GETMAP&SERVICE=WMS&VERSION={wmsVer}&FORMAT=application%2Fopenlayers&LAYERS={layerId}&BBOX={bbox}&SRS={srs}&WIDTH={width}&HEIGHT={height}&BGCOLOR=0x0000FF&TRANSPARENT=FALSE";
+                        var previewUrl = $"{mapagent}mapagent/mapagent.fcgi?REQUEST=GETMAP&SERVICE=WMS&VERSION={wmsVer}&FORMAT=application%2Fopenlayers&LAYERS={layerId}&BBOX={bbox}&SRS={srs}&WIDTH={width}&HEIGHT={height}&BGCOLOR=0x0000FF&TRANSPARENT=FALSE"; //NOXLATE
 
                         var ps = new ProcessStartInfo(previewUrl) //NOXLATE
                         {

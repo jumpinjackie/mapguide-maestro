@@ -79,7 +79,7 @@ namespace OSGeo.FDO.Expressions
                     this.Operator = BinaryLogicalOperations.Or;
                     break;
                 default:
-                    throw new FdoParseException("Unknown operator: " + opName);
+                    throw new FdoParseException(string.Format(Strings.UnknownOperator, opName));
             }
             this.Right = FdoFilter.ParseNode(node.ChildNodes[2]);
         }

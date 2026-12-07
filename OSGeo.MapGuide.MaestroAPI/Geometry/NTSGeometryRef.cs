@@ -77,7 +77,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Geometry
                 var result = operation(thisRef._geom, impl._geom);
                 return new NTSGeometryRef(result);
             }
-            throw new ArgumentException("Incorrect IGeometryRef implementation");
+            throw new ArgumentException("Incorrect IGeometryRef implementation"); //NOXLATE
         }
 
         static bool BinaryPredicate(NTSGeometryRef thisRef, IGeometryRef otherRef, Func<NTSGeom, NTSGeom, bool> operation)
@@ -87,7 +87,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Geometry
             {
                 return operation(thisRef._geom, impl._geom);
             }
-            throw new ArgumentException("Incorrect IGeometryRef implementation");
+            throw new ArgumentException("Incorrect IGeometryRef implementation"); //NOXLATE
         }
 
         public IGeometryRef ConvexHull() => new NTSGeometryRef(_geom.ConvexHull());

@@ -382,7 +382,7 @@ namespace Maestro.Editors.LayerDefinition.Vector.GridEditor
                 foreach (var rule in visibleRules)
                 {
                     var img = mapSvc.GetLegendImage(scale, layerId, themeOffset + rule.Index, styleType.Value, 50, 16, "PNG");
-                    Debug.WriteLine("Requested theme icon (index: " + (themeOffset + rule.Index) + ", type: " + styleType.Value + ")");
+                    Debug.WriteLine("Requested theme icon (index: " + (themeOffset + rule.Index) + ", type: " + styleType.Value + ")"); //NOXLATE
                     icons[rule.Index] = img;
                 }
                 return icons;
@@ -407,7 +407,7 @@ namespace Maestro.Editors.LayerDefinition.Vector.GridEditor
                                 updated++;
                             }
                         }
-                        Debug.WriteLine("Updated style previews for " + updated + " rules");
+                        Debug.WriteLine("Updated style previews for " + updated + " rules"); //NOXLATE
                     }
                 }
             });

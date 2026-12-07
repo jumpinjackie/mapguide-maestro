@@ -120,7 +120,7 @@ namespace Maestro.Editors.SymbolDefinition
             }
             else
             {
-                throw new ArgumentException("Unknown symbol reference type");
+                throw new ArgumentException("Unknown symbol reference type"); //NOXLATE
             }
         }
 

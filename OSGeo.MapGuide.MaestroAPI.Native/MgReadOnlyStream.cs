@@ -75,7 +75,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
         public override void Rewind()
         {
             if (!CanRewind)
-                throw new InvalidOperationException("This stream is not rewindable"); //LOCALIZEME
+                throw new InvalidOperationException("This stream is not rewindable"); //NOXLATE
 
             _reader.Rewind();
         }

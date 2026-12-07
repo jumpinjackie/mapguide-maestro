@@ -36,7 +36,7 @@ namespace Maestro.Editors.Fusion
 
         public static EpsgLookupResult SyncFetch(this IHttpRequestor http, string epsgCode)
         {
-            using var s = http.Get($"https://spatialreference.org/ref/epsg/{epsgCode}/proj4.txt", _smOptions);
+            using var s = http.Get($"https://spatialreference.org/ref/epsg/{epsgCode}/proj4.txt", _smOptions); //NOXLATE
             string proj4 = new System.IO.StreamReader(s).ReadToEnd();
 
             return new EpsgLookupResult { Proj4 = proj4 };

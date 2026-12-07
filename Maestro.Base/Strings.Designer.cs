@@ -2814,5 +2814,23 @@ namespace Maestro.Base {
                 return ResourceManager.GetString("XYZUrlGen_UnsupportedConnection", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WMS metadata cleared.
+        /// </summary>
+        internal static string WmsMetadataCleared {
+            get {
+                return ResourceManager.GetString("WmsMetadataCleared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resource ID Bar.
+        /// </summary>
+        internal static string ToolbarResourceIdBar {
+            get {
+                return ResourceManager.GetString("ToolbarResourceIdBar", resourceCulture);
+            }
+        }
     }
 }

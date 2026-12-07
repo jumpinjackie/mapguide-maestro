@@ -35,7 +35,7 @@ namespace Maestro.AddIn.Scripting.UI
 
             if (PropertyService.Get(ScriptingConfigProperties.ShowIronPythonConsole, ScriptingConfigProperties.DefaultShowIronPythonConsole))
             {
-                Console.WriteLine("Run python host");
+                Console.WriteLine("Run python host"); //NOXLATE
                 host = new PythonConsoleHost(textEditor, new HostApplication());
                 host.Run();
             }
@@ -43,7 +43,7 @@ namespace Maestro.AddIn.Scripting.UI
 
         public void Shutdown()
         {
-            Console.WriteLine("Terminate python host");
+            Console.WriteLine("Terminate python host"); //NOXLATE
             host?.Terminate(0);
         }
 
@@ -56,7 +56,7 @@ namespace Maestro.AddIn.Scripting.UI
 
         private void OnDisposed(object sender, EventArgs e)
         {
-            Console.WriteLine("Dispose python host");
+            Console.WriteLine("Dispose python host"); //NOXLATE
             host?.Dispose();
             host = null;
 
@@ -87,7 +87,7 @@ namespace Maestro.AddIn.Scripting.UI
 
             using (var picker = DialogFactory.OpenFile())
             {
-                picker.Filter = "*.py|*.py"; //NOXLATE
+                picker.Filter = string.Format(Strings.GenericFilter, Strings.PickPython, "py"); //NOXLATE
                 if (picker.ShowDialog() == DialogResult.OK)
                 {
                     var con = host.Console;

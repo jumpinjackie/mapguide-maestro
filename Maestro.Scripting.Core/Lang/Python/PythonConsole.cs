@@ -107,12 +107,12 @@ namespace Maestro.Scripting.Core.Lang.Python
         {
             get
             {
-                Debug.WriteLine("PythonConsole.Output get");
+                Debug.WriteLine("PythonConsole.Output get"); //NOXLATE
                 return null;
             }
             set
             {
-                Debug.WriteLine("PythonConsole.Output set");
+                Debug.WriteLine("PythonConsole.Output set"); //NOXLATE
             }
         }
 
@@ -120,12 +120,12 @@ namespace Maestro.Scripting.Core.Lang.Python
         {
             get
             {
-                Debug.WriteLine("PythonConsole.ErrorOutput get");
+                Debug.WriteLine("PythonConsole.ErrorOutput get"); //NOXLATE
                 return null;
             }
             set
             {
-                Debug.WriteLine("PythonConsole.ErrorOutput get");
+                Debug.WriteLine("PythonConsole.ErrorOutput get"); //NOXLATE
             }
         }
 
@@ -209,7 +209,7 @@ namespace Maestro.Scripting.Core.Lang.Python
         /// </summary>
         string? IConsole.ReadLine(int autoIndentSize)
         {
-            Debug.WriteLine("PythonConsole.ReadLine(): autoIndentSize: " + autoIndentSize);
+            Debug.WriteLine("PythonConsole.ReadLine(): autoIndentSize: " + autoIndentSize); //NOXLATE
             string indent = String.Empty;
             if (autoIndentSize > 0)
             {
@@ -220,7 +220,7 @@ namespace Maestro.Scripting.Core.Lang.Python
             var line = ReadLineFromTextEditor();
             if (line != null)
             {
-                Debug.WriteLine("ReadLine: " + indent + line);
+                Debug.WriteLine("ReadLine: " + indent + line); //NOXLATE
                 return indent + line;
             }
             return null;
@@ -231,7 +231,7 @@ namespace Maestro.Scripting.Core.Lang.Python
         /// </summary>
         public void Write(string text, Style style)
         {
-            Debug.WriteLine("PythonConsole.Write(text, style): " + text);
+            Debug.WriteLine("PythonConsole.Write(text, style): " + text); //NOXLATE
             if (style == Style.Error)
                 _textEditor.Write(text, Color.Red, Color.White);
             else if (style == Style.Warning)
@@ -310,10 +310,10 @@ namespace Maestro.Scripting.Core.Lang.Python
                 lock (_syncInput)
                 {
                     _IsReadingInput = value;
-                    Debug.WriteLine("({0}): IsReadingInput: {1}", Thread.CurrentThread.ManagedThreadId, value);
+                    Debug.WriteLine("({0}): IsReadingInput: {1}", Thread.CurrentThread.ManagedThreadId, value); //NOXLATE
                     if (!value)
                     {
-                        Debug.WriteLine("({0}): IsReadingInput - Reset line received event", Thread.CurrentThread.ManagedThreadId);
+                        Debug.WriteLine("({0}): IsReadingInput - Reset line received event", Thread.CurrentThread.ManagedThreadId); //NOXLATE
                         _inputLineReceivedEvent.Reset();
                     }
                 }
@@ -322,9 +322,9 @@ namespace Maestro.Scripting.Core.Lang.Python
 
         internal string? GetLineForInput(string lastWrittenLine)
         {
-            Debug.WriteLine(string.Format("({0}): GetLineForInput() - BEGIN", Thread.CurrentThread.ManagedThreadId));
+            Debug.WriteLine(string.Format("({0}): GetLineForInput() - BEGIN", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
             _inputLineReceivedEvent.WaitOne();
-            Debug.WriteLine("({0}): GetLineForInput() - {1}", Thread.CurrentThread.ManagedThreadId, _inputLine);
+            Debug.WriteLine("({0}): GetLineForInput() - {1}", Thread.CurrentThread.ManagedThreadId, _inputLine); //NOXLATE
             string? lineInput = null;
             if (_inputLine != null)
             {
@@ -337,19 +337,19 @@ namespace Maestro.Scripting.Core.Lang.Python
         
         private string? ReadLineFromTextEditor()
         {
-            Debug.WriteLine(string.Format("({0}): ReadLineFromTextEditor()", Thread.CurrentThread.ManagedThreadId));
+            Debug.WriteLine(string.Format("({0}): ReadLineFromTextEditor()", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
             _hook.OnBeginWaitForNextLine();
             int result = WaitHandle.WaitAny(_waitHandles);
             if (result == lineReceivedEventIndex)
             {
-                Debug.WriteLine(string.Format("({0}): Received line", Thread.CurrentThread.ManagedThreadId));
+                Debug.WriteLine(string.Format("({0}): Received line", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
                 lock (_previousLines)
                 {
                     string line = _previousLines[0];
                     _previousLines.RemoveAt(0);
                     if (_previousLines.Count == 0)
                     {
-                        Debug.WriteLine(string.Format("({0}): ReadLineFromTextEditor - Reset line received event", Thread.CurrentThread.ManagedThreadId));
+                        Debug.WriteLine(string.Format("({0}): ReadLineFromTextEditor - Reset line received event", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
                         _lineReceivedEvent.Reset();
                     }
                     return line;
@@ -434,7 +434,7 @@ namespace Maestro.Scripting.Core.Lang.Python
         /// </summary>
         private void OnEnterKeyPressed()
         {
-            Debug.WriteLine(string.Format("({0}): OnEnterKeyPressed", Thread.CurrentThread.ManagedThreadId));
+            Debug.WriteLine(string.Format("({0}): OnEnterKeyPressed", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
             lock (_previousLines)
             {
                 // Move cursor to the end of the line.
@@ -446,7 +446,7 @@ namespace Maestro.Scripting.Core.Lang.Python
                 if (IsReadingInput)
                 {
                     _inputLine = currentLine;
-                    Debug.WriteLine(string.Format("({0}): Set input line received event", Thread.CurrentThread.ManagedThreadId));
+                    Debug.WriteLine(string.Format("({0}): Set input line received event", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
                     _inputLineReceivedEvent.Set();
                 }
                 else
@@ -454,7 +454,7 @@ namespace Maestro.Scripting.Core.Lang.Python
                     _previousLines.Add(currentLine);
                     _commandLineHistory.Add(currentLine);
 
-                    Debug.WriteLine(string.Format("({0}): Set line received event", Thread.CurrentThread.ManagedThreadId));
+                    Debug.WriteLine(string.Format("({0}): Set line received event", Thread.CurrentThread.ManagedThreadId)); //NOXLATE
                     _lineReceivedEvent.Set();
                 }
             }

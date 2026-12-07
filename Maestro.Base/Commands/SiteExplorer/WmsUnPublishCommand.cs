@@ -48,7 +48,7 @@ namespace Maestro.Base.Commands.SiteExplorer
 
             if (exp.SelectedItems.Length == 1 && exp.SelectedItems[0] is WmsLayerRepositoryItem wmsLayer)
             {
-                var ldfId = $"Library://{wmsLayer.LayerName}.LayerDefinition";
+                var ldfId = $"Library://{wmsLayer.LayerName}.LayerDefinition"; //NOXLATE
                 if (MessageBox.Show(String.Format(Strings.WmsUnpublishConfirm, ldfId), Strings.WmsUnpublishConfirmTitle, MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     var conn = connMgr.GetConnection(wmsLayer.ConnectionName);

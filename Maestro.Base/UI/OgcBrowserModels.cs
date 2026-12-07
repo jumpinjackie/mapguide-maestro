@@ -215,12 +215,12 @@ namespace Maestro.Base.UI
                 case WmsVersion.v1_0_0:
                 case WmsVersion.v1_1_0:
                 case WmsVersion.v1_1_1:
-                    return $"{MinX},{MinY},{MaxX},{MaxY}";
+                    return $"{MinX},{MinY},{MaxX},{MaxY}"; //NOXLATE
                 case WmsVersion.v1_3_0:
                     if (ShoudlFlipCoordAxes(crs))
                         return $"{MinY},{MinX},{MaxY},{MaxX}";
                     else
-                        return $"{MinX},{MinY},{MaxX},{MaxY}";
+                        return $"{MinX},{MinY},{MaxX},{MaxY}"; //NOXLATE
                 default:
                     throw new ArgumentOutOfRangeException(nameof(version));
             }

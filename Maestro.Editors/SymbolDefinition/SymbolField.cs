@@ -332,7 +332,7 @@ namespace Maestro.Editors.SymbolDefinition
                 _boundProperty = _boundObjectType.GetProperty(propertyName);
 
                 if (_boundProperty == null)
-                    throw new InvalidOperationException("Could not find property " + _boundProperty + " of databound object (" + _boundObjectType.Name + ")"); //LOCALIZEME
+                    throw new InvalidOperationException("Could not find property " + _boundProperty + " of databound object (" + _boundObjectType.Name + ")"); //NOXLATE
 
                 //Set initial value
                 var val = _boundProperty.GetValue(_boundObject, null);

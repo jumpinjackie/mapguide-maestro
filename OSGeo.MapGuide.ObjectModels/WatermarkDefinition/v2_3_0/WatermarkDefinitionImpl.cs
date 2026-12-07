@@ -66,7 +66,7 @@ namespace OSGeo.MapGuide.ObjectModels.WatermarkDefinition.v2_3_0
                 var sym = (ISimpleSymbolDefinition)wdf.Content.Item;
                 sym.PointUsage = sym.CreatePointUsage();
             }
-            wdf.Content.Item.Name = wdf.Content.Item.Description = "";
+            wdf.Content.Item.Name = wdf.Content.Item.Description = ""; //NOXLATE
             wdf.Content.Item.RemoveSchemaAttributes();
             return wdf;
         }
@@ -191,11 +191,11 @@ namespace OSGeo.MapGuide.ObjectModels.WatermarkDefinition.v2_3_0
             set
             {
                 if (!ResourceIdentifier.Validate(value))
-                    throw new InvalidOperationException("Not a valid resource identifier"); //LOCALIZE
+                    throw new InvalidOperationException(Strings.ErrorInvalidResourceIdentifier);
 
                 var res = new ResourceIdentifier(value);
                 if (res.Extension != ResourceTypes.WatermarkDefinition.ToString())
-                    throw new InvalidOperationException("Invalid resource identifier for this type of object: " + res.Extension); //LOCALIZE
+                    throw new InvalidOperationException(string.Format(Strings.ErrorInvalidResourceIdentifierForType, res.Extension));
 
                 _resId = value;
                 this.OnPropertyChanged(nameof(ResourceID));

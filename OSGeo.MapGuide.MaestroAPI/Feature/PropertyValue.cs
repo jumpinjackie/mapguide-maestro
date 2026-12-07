@@ -119,7 +119,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Feature
             get
             {
                 if (IsNull)
-                    throw new Exception(Strings.ErrorNullValue); //LOCALIZEME
+                    throw new Exception(Strings.ErrorNullValue);
 
                 return _value.Value;
             }

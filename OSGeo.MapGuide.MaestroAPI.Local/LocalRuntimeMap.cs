@@ -112,7 +112,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 {
                     return Utility.ParseHTMLColor(bgColor);
                 }
-                throw new InvalidOperationException("Unsure how to convert color: " + bgColor);
+                throw new InvalidOperationException("Unsure how to convert color: " + bgColor); //NOXLATE
             }
             set
             {
@@ -386,7 +386,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 }
                 else
                 {
-                    throw new ArgumentException("Group not found: " + value); //LOCALIZEME
+                    throw new ArgumentException("Group not found: " + value); //NOXLATE
                 }
             }
         }
@@ -558,7 +558,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 }
                 else
                 {
-                    throw new ArgumentException("Group not found: " + value); //LOCALIZEME
+                    throw new ArgumentException("Group not found: " + value); //NOXLATE
                 }
             }
         }

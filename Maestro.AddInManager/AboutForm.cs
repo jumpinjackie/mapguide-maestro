@@ -192,7 +192,7 @@ namespace ICSharpCode.AddInManager
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(75, 23);
             this.closeButton.TabIndex = 0;
-            this.closeButton.Text = "Close";
+            this.closeButton.Text = "Close"; //NOXLATE
             this.closeButton.UseCompatibleTextRendering = true;
             this.closeButton.UseVisualStyleBackColor = true;
             this.closeButton.Click += new System.EventHandler(this.CloseButtonClick);
@@ -225,7 +225,7 @@ namespace ICSharpCode.AddInManager
             this.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "AboutForm";
+            this.Text = "AboutForm"; //NOXLATE
             bottomPanel.ResumeLayout(false);
             this.ResumeLayout(false);
         }

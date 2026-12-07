@@ -141,4 +141,10 @@
   <data name="UnknownOperator" xml:space="preserve">
     <value>Unknown operator: {0}</value>
   </data>
+  <data name="UnknownTerminal" xml:space="preserve">
+    <value>Unknown terminal: {0}</value>
+  </data>
+  <data name="CouldNotParseBinaryExpression" xml:space="preserve">
+    <value>Could not parse as Binary Expression</value>
+  </data>
 </root>

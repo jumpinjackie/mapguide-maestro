@@ -82,7 +82,7 @@ namespace SignMapGuideApi
             if (Is64BitProcess())
             {
                 if (!ildasm64Paths.ContainsKey(frameworkVersion))
-                    throw new Exception("No registered ildasm.exe search paths for framework version: " + frameworkVersion);
+                    throw new Exception("No registered ildasm.exe search paths for framework version: " + frameworkVersion); //NOXLATE
 
                 foreach (string f in ildasm64Paths[frameworkVersion])
                     if (File.Exists(f))
@@ -91,7 +91,7 @@ namespace SignMapGuideApi
             else
             {
                 if (!ildasm32Paths.ContainsKey(frameworkVersion))
-                    throw new Exception("No registered ildasm.exe search paths for framework version: " + frameworkVersion);
+                    throw new Exception("No registered ildasm.exe search paths for framework version: " + frameworkVersion); //NOXLATE
 
                 foreach (string f in ildasm32Paths[frameworkVersion])
                     if (File.Exists(f))
@@ -105,7 +105,7 @@ namespace SignMapGuideApi
             if (Is64BitProcess())
             {
                 if (!ilasm64Paths.ContainsKey(frameworkVersion))
-                    throw new Exception("No registered ilasm.exe search paths for framework version: " + frameworkVersion);
+                    throw new Exception("No registered ilasm.exe search paths for framework version: " + frameworkVersion); //NOXLATE
 
                 foreach (string f in ilasm64Paths[frameworkVersion])
                     if (File.Exists(f))
@@ -114,7 +114,7 @@ namespace SignMapGuideApi
             else
             {
                 if (!ilasm32Paths.ContainsKey(frameworkVersion))
-                    throw new Exception("No registered ilasm.exe search paths for framework version: " + frameworkVersion);
+                    throw new Exception("No registered ilasm.exe search paths for framework version: " + frameworkVersion); //NOXLATE
 
                 foreach (string f in ilasm32Paths[frameworkVersion])
                     if (File.Exists(f))
@@ -125,21 +125,21 @@ namespace SignMapGuideApi
 
         private static void backup()
         {
-            Console.Write("Creating Backup folder...");
+            Console.Write("Creating Backup folder..."); //NOXLATE
             Directory.CreateDirectory("Backup");
-            Console.WriteLine("Done");
-            Console.WriteLine("Backing up original DLL files.");
+            Console.WriteLine("Done"); //NOXLATE
+            Console.WriteLine("Backing up original DLL files."); //NOXLATE
             foreach (string f in files)
             {
                 string file = f + ".dll";
                 if (!File.Exists(file))
                 {
-                    Console.WriteLine("[WARNING]: Could not find file to backup (" + file + ")");
+                    Console.WriteLine("[WARNING]: Could not find file to backup (" + file + ")"); //NOXLATE
                     continue;
                 }
-                Console.Write("Copying " + file + "...");
+                Console.Write("Copying " + file + "..."); //NOXLATE
                 File.Copy(file, "Backup\\" + file, true);
-                Console.WriteLine("Done");
+                Console.WriteLine("Done"); //NOXLATE
             }
         }
 
@@ -150,14 +150,14 @@ namespace SignMapGuideApi
                 string file = f + ".dll";
                 if (!File.Exists(file))
                 {
-                    Console.WriteLine("[WARNING]: Could not find file to decompilation (" + file + ")");
+                    Console.WriteLine("[WARNING]: Could not find file to decompilation (" + file + ")"); //NOXLATE
                     continue;
                 }
-                Console.Write("Decompiling: " + file + "...");
+                Console.Write("Decompiling: " + file + "..."); //NOXLATE
                 Process p = Process.Start(decompiler, "/all /out=" + f + ".il " + file);
                 p.WaitForExit();
                 p.Dispose();
-                Console.WriteLine("Done");
+                Console.WriteLine("Done"); //NOXLATE
             }
         }
 
@@ -166,9 +166,9 @@ namespace SignMapGuideApi
             foreach (string f in files)
             {
                 string file = f + ".dll";
-                Console.Write("Deleting " + file + "...");
+                Console.Write("Deleting " + file + "..."); //NOXLATE
                 File.Delete(file);
-                Console.WriteLine("done");
+                Console.WriteLine("done"); //NOXLATE
             }
         }
 
@@ -176,15 +176,15 @@ namespace SignMapGuideApi
         {
             if (!File.Exists(file + ".il"))
             {
-                Console.WriteLine("[WARNING]: No IL file to compile (" + file + ".il)");
+                Console.WriteLine("[WARNING]: No IL file to compile (" + file + ".il)"); //NOXLATE
                 return;
             }
 
-            Console.Write("Compiling: " + file + ".il...");
+            Console.Write("Compiling: " + file + ".il..."); //NOXLATE
             Process p = Process.Start(compiler, "/dll /key=" + _keyFile + " " + file + ".il");
             p.WaitForExit();
             p.Dispose();
-            Console.WriteLine("Done");
+            Console.WriteLine("Done"); //NOXLATE
         }
 
         private static bool assemblyLine(string line)
@@ -198,7 +198,7 @@ namespace SignMapGuideApi
                     if (l.EndsWith(f.ToLower()))
                     {
                         ends = true;
-                        Console.WriteLine("  Added key to section: " + l);
+                        Console.WriteLine("  Added key to section: " + l); //NOXLATE
                         break;
                     }
                 }
@@ -212,7 +212,7 @@ namespace SignMapGuideApi
             string ilfile = file + ".il";
             if (!File.Exists(ilfile))
             {
-                Console.WriteLine("[WARNING]: Cannot find IL file to fix (" + ilfile + ")");
+                Console.WriteLine("[WARNING]: Cannot find IL file to fix (" + ilfile + ")"); //NOXLATE
                 return;
             }
 
@@ -221,7 +221,7 @@ namespace SignMapGuideApi
             System.IO.StreamReader fin = new System.IO.StreamReader(tempfile); // open file for read
             System.IO.StreamWriter fout = new System.IO.StreamWriter(ilfile, false); // open file for write
             string line;
-            Console.WriteLine("Fixing: " + ilfile);
+            Console.WriteLine("Fixing: " + ilfile); //NOXLATE
             int count = 0;
             while ((line = fin.ReadLine()) != null) // read line by line
             {
@@ -240,7 +240,7 @@ namespace SignMapGuideApi
 
         private static void cleanup()
         {
-            Console.Write("Cleanup...");
+            Console.Write("Cleanup..."); //NOXLATE
             foreach (string f in files)
             {
                 if (File.Exists(f + ".temp"))
@@ -252,7 +252,7 @@ namespace SignMapGuideApi
                 if (File.Exists(f + ".res"))
                     File.Delete(f + ".res");
             }
-            Console.WriteLine("Done");
+            Console.WriteLine("Done"); //NOXLATE
         }
 
         private static void Main(string[] args)
@@ -266,17 +266,17 @@ namespace SignMapGuideApi
                     break;
                 }
             }
-            Console.WriteLine("Target Framework: " + fxVersion);
+            Console.WriteLine("Target Framework: " + fxVersion); //NOXLATE
             try
             {
                 if (File.Exists(_keyFile))
                 {
-                    Console.Write("Detecting tools...");
+                    Console.Write("Detecting tools..."); //NOXLATE
                     string ildasmexe = getILDASMEXE(fxVersion); // Detect 32 or 64 bit versions of decompiler and compiler
                     string ilasmexe = getILASMEXE(fxVersion);
-                    Console.WriteLine("Done");
-                    Console.WriteLine("Compiler: " + ilasmexe);
-                    Console.WriteLine("Decompiler: " + ildasmexe);
+                    Console.WriteLine("Done"); //NOXLATE
+                    Console.WriteLine("Compiler: " + ilasmexe); //NOXLATE
+                    Console.WriteLine("Decompiler: " + ildasmexe); //NOXLATE
                     backup(); // make backup copy of dll
                     decompile(ildasmexe); // decompile dll files
                     cleandll();
@@ -286,16 +286,16 @@ namespace SignMapGuideApi
                         compile(ilasmexe, files[i]);
                     }
                     cleanup();
-                    Console.WriteLine("All OSGeo files has been signed.");
+                    Console.WriteLine("All OSGeo files has been signed."); //NOXLATE
                 }
                 else
                 {
-                    Console.WriteLine("Error: The file '" + _keyFile + "' is missing. This is required to sign the DLL files.");
+                    Console.WriteLine("Error: The file '" + _keyFile + "' is missing. This is required to sign the DLL files."); //NOXLATE
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error:\r\n" + ex.ToString());
+                Console.WriteLine("Error:\r\n" + ex.ToString()); //NOXLATE
             }
         }
     }

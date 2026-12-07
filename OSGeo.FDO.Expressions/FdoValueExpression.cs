@@ -43,7 +43,7 @@ namespace OSGeo.FDO.Expressions
                     case FdoTerminalNames.Parameter:
                         return new FdoParameter(node);
                     default:
-                        throw new FdoParseException("Unknown terminal: " + node.Term.Name);
+                        throw new FdoParseException(string.Format(Strings.UnknownTerminal, node.Term.Name));
                 }
             }
         }

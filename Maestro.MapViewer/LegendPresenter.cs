@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2012, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
@@ -149,7 +149,7 @@ namespace Maestro.MapViewer
                     _layers[layer.ObjectId] = layerMeta;
                 }
                 node.Tag = layerMeta;
-                node.ToolTipText = string.Format(Properties.Resources.DrawingLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID);
+                node.ToolTipText = string.Format(Strings.DrawingLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID);
             }
             else //Vector or Grid layer
             {
@@ -196,7 +196,7 @@ namespace Maestro.MapViewer
                 string[] typeStyles = { "PointTypeStyle", "LineTypeStyle", "AreaTypeStyle", "CompositeTypeStyle" };
                 string[] ruleNames = { "PointRule", "LineRule", "AreaRule", "CompositeRule" };
 
-                node.ToolTipText = string.Format(Properties.Resources.DefaultLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName);
+                node.ToolTipText = string.Format(Strings.DefaultLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName);
                 //Do this if not cached already from a previous run
                 if (!layerMeta.HasTheme() || !layerMeta.HasDefaultIcons())
                 {
@@ -296,7 +296,7 @@ namespace Maestro.MapViewer
                                     continue;
 
                                 layerMeta.SetDefaultIcon(themeCat, Properties.Resources.lc_theme);
-                                node.ToolTipText = string.Format(Properties.Resources.ThemedLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName, nTotalRules);
+                                node.ToolTipText = string.Format(Strings.ThemedLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName, nTotalRules);
 
                                 if (_legend.ThemeCompressionLimit > 0 && theRule.RuleNodes.Count > _legend.ThemeCompressionLimit)
                                 {
@@ -347,7 +347,7 @@ namespace Maestro.MapViewer
                                                                                 -1);
                                         legendCallCount++;
                                         layerMeta.SetDefaultIcon(themeCat, img);
-                                        node.ToolTipText = string.Format(Properties.Resources.DefaultLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName);
+                                        node.ToolTipText = string.Format(Strings.DefaultLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName);
                                     }
                                     catch
                                     {
@@ -383,7 +383,7 @@ namespace Maestro.MapViewer
                         //        if (rules.Count > 1)
                         //        {
                         //            layerMeta.SetDefaultIcon(themeCat, Properties.Resources.lc_theme);
-                        //            node.ToolTipText = string.Format(Properties.Resources.ThemedLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName, rules.Count);
+                        //            node.ToolTipText = string.Format(Strings.ThemedLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName, rules.Count);
 
                         //            if (_legend.ThemeCompressionLimit > 0 && rules.Count > _legend.ThemeCompressionLimit)
                         //            {
@@ -416,7 +416,7 @@ namespace Maestro.MapViewer
                         //                                                                -1);
                         //                        legendCallCount++;
                         //                        layerMeta.SetDefaultIcon(themeCat, img);
-                        //                        node.ToolTipText = string.Format(Properties.Resources.DefaultLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName);
+                        //                        node.ToolTipText = string.Format(Strings.DefaultLayerTooltip, Environment.NewLine, layer.Name, layer.FeatureSourceID, layer.QualifiedClassName);
                         //                    }
                         //                    catch
                         //                    {
@@ -431,7 +431,7 @@ namespace Maestro.MapViewer
                 }
                 else //Already cached
                 {
-                    Trace.TraceInformation("Icons already cached for: " + layer.Name);
+                    Trace.TraceInformation("Icons already cached for: " + layer.Name); //NOXLATE
                     node.Nodes.AddRange(layerMeta.CreateThemeNodesFromCachedMetadata(_map.ViewScale));
                 }
             }
@@ -645,7 +645,7 @@ namespace Maestro.MapViewer
                         meta.LayerDefinitionContent = content;
                     }
                 }
-                Trace.TraceInformation("CreateNodes: {0} layer contents added, {1} layer contents updated", added, updated);
+                Trace.TraceInformation("CreateNodes: {0} layer contents added, {1} layer contents updated", added, updated); //NOXLATE
             }
 
             //Now create our layer nodes
@@ -735,7 +735,7 @@ namespace Maestro.MapViewer
                     }
                 }
             }
-            Trace.TraceInformation("{0} calls made to GenerateLegendImage", legendCallCount);
+            Trace.TraceInformation("{0} calls made to GenerateLegendImage", legendCallCount); //NOXLATE
             return topLevelNodes.ToArray();
         }
 
@@ -1020,7 +1020,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Group metadata
         /// </summary>
-        [DebuggerDisplay("Name = {GroupName}, Label = {LegendLabel}")]
+        [DebuggerDisplay("Name = {GroupName}, Label = {LegendLabel}")] //NOXLATE
         public class GroupNodeMetadata : LegendNodeMetadata
         {
             internal RuntimeMapGroup Group { get; }
@@ -1065,7 +1065,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Layer theme node metadata
         /// </summary>
-        [DebuggerDisplay("Layer Theme Node")]
+        [DebuggerDisplay("Layer Theme Node")] //NOXLATE
         public class LayerThemeNodeMetadata : LegendNodeMetadata
         {
             internal LayerThemeNodeMetadata(bool bPlaceholder, Image themeIcon, string labelText)
@@ -1156,7 +1156,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Information about a layer node
         /// </summary>
-        [DebuggerDisplay("Name = {Layer.Name}, Label = {Layer.LegendLabel}")]
+        [DebuggerDisplay("Name = {Layer.Name}, Label = {Layer.LegendLabel}")] //NOXLATE
         public class LayerNodeMetadata : LegendNodeMetadata
         {
             /// <summary>

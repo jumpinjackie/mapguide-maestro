@@ -953,7 +953,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Mapping
             else if (type == typeof(byte[]))
                 return Blob;
 
-            throw new Exception($"Failed to find type for: {type.FullName.ToString()}"); //LOCALIZEME
+            throw new Exception($"Failed to find type for: {type.FullName.ToString()}"); //NOXLATE
         }
 
         //static bool IsRasterType(Type type) => type.Name == "Bitmap";

@@ -73,12 +73,12 @@ namespace Maestro.AddInManager
                 if (entry.Name.EndsWith(".addin"))
                 {
                     if (addInEntry != null)
-                        throw new AddInLoadException("The package may only contain one .addin file.");
+                        throw new AddInLoadException(Strings.AddInManager_ErrorMultipleAddInFiles);
                     addInEntry = entry;
                 }
             }
             if (addInEntry == null)
-                throw new AddInLoadException("The package must contain one .addin file.");
+                throw new AddInLoadException(Strings.AddInManager_ErrorNoAddInFile);
             using (Stream s = file.GetInputStream(addInEntry))
             {
                 using (StreamReader r = new StreamReader(s))

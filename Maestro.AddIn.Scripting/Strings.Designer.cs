@@ -86,5 +86,23 @@ namespace Maestro.AddIn.Scripting {
                 return ResourceManager.GetString("Title_IronPython_Console", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Python Scripts.
+        /// </summary>
+        internal static string PickPython {
+            get {
+                return ResourceManager.GetString("PickPython", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (*.{1})|*.{1}.
+        /// </summary>
+        internal static string GenericFilter {
+            get {
+                return ResourceManager.GetString("GenericFilter", resourceCulture);
+            }
+        }
     }
 }

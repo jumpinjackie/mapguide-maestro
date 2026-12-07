@@ -144,4 +144,13 @@
   <data name="TitleTiledMap" xml:space="preserve">
     <value>Tiled Map Support</value>
   </data>
+  <data name="AboutFormat" xml:space="preserve">
+    <value>About {0}</value>
+  </data>
+  <data name="VersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="RuntimeMapTitle" xml:space="preserve">
+    <value>Runtime Map</value>
+  </data>
 </root>

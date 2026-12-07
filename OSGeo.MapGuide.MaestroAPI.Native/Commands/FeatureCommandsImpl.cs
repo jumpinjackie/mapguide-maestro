@@ -99,7 +99,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                 var result = operation(thisRef._geom, impl._geom);
                 return new MgGeometryRef(result);
             }
-            throw new ArgumentException("Incorrect IGeometryRef implementation");
+            throw new ArgumentException("Incorrect IGeometryRef implementation"); //NOXLATE
         }
 
         static bool BinaryPredicate(MgGeometryRef thisRef, IGeometryRef otherRef, Func<MgGeometry, MgGeometry, bool> operation)
@@ -109,7 +109,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             {
                 return operation(thisRef._geom, impl._geom);
             }
-            throw new ArgumentException("Incorrect IGeometryRef implementation");
+            throw new ArgumentException("Incorrect IGeometryRef implementation"); //NOXLATE
         }
 
         public IGeometryRef ConvexHull()
@@ -218,7 +218,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native.Commands
         internal static void Update(MgPropertyCollection props, IRecord record)
         {
             if (props.Count != record.FieldCount)
-                throw new InvalidOperationException("Number of values to update does not match. Ensure the MgPropertyCollection was initialized first with PropertyUtil.Populate() first and that the input IRecord comes from the same source used to initialize this MgPropertyCollection"); //LOCALIZEME
+                throw new InvalidOperationException("Number of values to update does not match. Ensure the MgPropertyCollection was initialized first with PropertyUtil.Populate() first and that the input IRecord comes from the same source used to initialize this MgPropertyCollection"); //NOXLATE
 
             //Flip the null bit first
             for (int i = 0; i < props.Count; i++)

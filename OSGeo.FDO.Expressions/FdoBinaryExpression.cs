@@ -126,12 +126,12 @@ namespace OSGeo.FDO.Expressions
                             }
                             break;
                         default:
-                            throw new FdoParseException("Could not parse as Binary Expression");
+                            throw new FdoParseException(Strings.CouldNotParseBinaryExpression);
                     }
                 }
                 else
                 {
-                    throw new FdoParseException("Could not parse as Binary Expression");
+                    throw new FdoParseException(Strings.CouldNotParseBinaryExpression);
                 }
                  */
             }

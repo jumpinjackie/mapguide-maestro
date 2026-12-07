@@ -132,5 +132,23 @@ namespace OSGeo.FDO.Expressions {
                 return ResourceManager.GetString("UnknownOperator", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown terminal: {0}.
+        /// </summary>
+        internal static string UnknownTerminal {
+            get {
+                return ResourceManager.GetString("UnknownTerminal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not parse as Binary Expression.
+        /// </summary>
+        internal static string CouldNotParseBinaryExpression {
+            get {
+                return ResourceManager.GetString("CouldNotParseBinaryExpression", resourceCulture);
+            }
+        }
     }
 }

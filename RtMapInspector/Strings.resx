@@ -126,4 +126,10 @@
   <data name="LayerDialogTitle" xml:space="preserve">
     <value>Layer: {0}</value>
   </data>
+  <data name="NodeSelectionLabel" xml:space="preserve">
+    <value>{0} ({1} objects selected)</value>
+  </data>
+  <data name="ScaleRangeFormat" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
 </root>

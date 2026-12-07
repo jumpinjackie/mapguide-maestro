@@ -2636,5 +2636,97 @@ namespace OSGeo.MapGuide.MaestroAPI {
                 return ResourceManager.GetString("XmlValidationIssueTemplate", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bad document. Expected xml prolog.
+        /// </summary>
+        public static string ErrorBadDocumentExpectedXmlProlog {
+            get {
+                return ResourceManager.GetString("ErrorBadDocumentExpectedXmlProlog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot recreate session, because connection was not opened with username and password.
+        /// </summary>
+        public static string ErrorCannotRecreateSession {
+            get {
+                return ResourceManager.GetString("ErrorCannotRecreateSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid server token received: {0}.
+        /// </summary>
+        public static string ErrorInvalidServerToken {
+            get {
+                return ResourceManager.GetString("ErrorInvalidServerToken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect, perhaps session is expired?
+        ///Extended error info: {0}.
+        /// </summary>
+        public static string ErrorFailedConnectSessionExpired {
+            get {
+                return ResourceManager.GetString("ErrorFailedConnectSessionExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect, please check network connection and login information.
+        ///Extended error info: {0}.
+        /// </summary>
+        public static string ErrorFailedConnectNetwork {
+            get {
+                return ResourceManager.GetString("ErrorFailedConnectNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing required connection parameter: {0}.
+        /// </summary>
+        public static string ErrorMissingConnectionParameter {
+            get {
+                return ResourceManager.GetString("ErrorMissingConnectionParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection is not yet logged in.
+        /// </summary>
+        public static string ErrorConnectionNotLoggedIn {
+            get {
+                return ResourceManager.GetString("ErrorConnectionNotLoggedIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bad document.
+        /// </summary>
+        public static string ErrorBadDocument {
+            get {
+                return ResourceManager.GetString("ErrorBadDocument", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid resource id: {0}.
+        /// </summary>
+        public static string ErrorInvalidResourceId {
+            get {
+                return ResourceManager.GetString("ErrorInvalidResourceId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not a load procedure resource id: {0}.
+        /// </summary>
+        public static string ErrorNotLoadProcedureResourceId {
+            get {
+                return ResourceManager.GetString("ErrorNotLoadProcedureResourceId", resourceCulture);
+            }
+        }
     }
 }

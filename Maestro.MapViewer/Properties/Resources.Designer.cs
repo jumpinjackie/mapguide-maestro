@@ -81,15 +81,6 @@ namespace Maestro.MapViewer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Click to finish.
-        /// </summary>
-        internal static string CircleDigitizationPrompt {
-            get {
-                return ResourceManager.GetString("CircleDigitizationPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap control {
@@ -106,33 +97,6 @@ namespace Maestro.MapViewer.Properties {
             get {
                 object obj = ResourceManager.GetObject("control_180", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} features in layer.
-        /// </summary>
-        internal static string CountFormat {
-            get {
-                return ResourceManager.GetString("CountFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Name: {1}{0}Feature Source: {2}{0}Feature Class: {3}.
-        /// </summary>
-        internal static string DefaultLayerTooltip {
-            get {
-                return ResourceManager.GetString("DefaultLayerTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Name: {1}{0}Feature Source: {2}.
-        /// </summary>
-        internal static string DrawingLayerTooltip {
-            get {
-                return ResourceManager.GetString("DrawingLayerTooltip", resourceCulture);
             }
         }
         
@@ -213,15 +177,6 @@ namespace Maestro.MapViewer.Properties {
             get {
                 object obj = ResourceManager.GetObject("file_save", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Press ESC to cancel.
-        /// </summary>
-        internal static string GeneralDigitizationInstructions {
-            get {
-                return ResourceManager.GetString("GeneralDigitizationInstructions", resourceCulture);
             }
         }
         
@@ -496,24 +451,6 @@ namespace Maestro.MapViewer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Click to finish.
-        /// </summary>
-        internal static string LineDigitizationPrompt {
-            get {
-                return ResourceManager.GetString("LineDigitizationPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click again to add a new vertex.\nDouble-click to finish.
-        /// </summary>
-        internal static string LineStringDigitizationPrompt {
-            get {
-                return ResourceManager.GetString("LineStringDigitizationPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap load_package {
@@ -544,15 +481,6 @@ namespace Maestro.MapViewer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Press Ctrl-Z to undo last point.\nPress ESC to cancel.
-        /// </summary>
-        internal static string MultiSegmentDigitzationInstructions {
-            get {
-                return ResourceManager.GetString("MultiSegmentDigitzationInstructions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap options {
@@ -569,24 +497,6 @@ namespace Maestro.MapViewer.Properties {
             get {
                 object obj = ResourceManager.GetObject("overview_map", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click to finish.
-        /// </summary>
-        internal static string PointDigitizationPrompt {
-            get {
-                return ResourceManager.GetString("PointDigitizationPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click again to add a new vertex.\nDouble-click to finish.
-        /// </summary>
-        internal static string PolygonDigitizationPrompt {
-            get {
-                return ResourceManager.GetString("PolygonDigitizationPrompt", resourceCulture);
             }
         }
         
@@ -617,15 +527,6 @@ namespace Maestro.MapViewer.Properties {
             get {
                 object obj = ResourceManager.GetObject("print", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click to finish.
-        /// </summary>
-        internal static string RectangleDigitizationPrompt {
-            get {
-                return ResourceManager.GetString("RectangleDigitizationPrompt", resourceCulture);
             }
         }
         
@@ -696,384 +597,6 @@ namespace Maestro.MapViewer.Properties {
             get {
                 object obj = ResourceManager.GetObject("select_zoom", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clear Selection.
-        /// </summary>
-        internal static string TextClearSelection {
-            get {
-                return ResourceManager.GetString("TextClearSelection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to X: {0:0.0000000}, Y: {1:0.0000000}.
-        /// </summary>
-        internal static string TextCoordinatePosition {
-            get {
-                return ResourceManager.GetString("TextCoordinatePosition", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Copy map to clipboard.
-        /// </summary>
-        internal static string TextCopyMap {
-            get {
-                return ResourceManager.GetString("TextCopyMap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Digitize Circle.
-        /// </summary>
-        internal static string TextDigitizeCircle {
-            get {
-                return ResourceManager.GetString("TextDigitizeCircle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Digitize Line.
-        /// </summary>
-        internal static string TextDigitizeLine {
-            get {
-                return ResourceManager.GetString("TextDigitizeLine", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Digitize Line String.
-        /// </summary>
-        internal static string TextDigitizeLineString {
-            get {
-                return ResourceManager.GetString("TextDigitizeLineString", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Digitize Point.
-        /// </summary>
-        internal static string TextDigitizePoint {
-            get {
-                return ResourceManager.GetString("TextDigitizePoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Digitize Polygon.
-        /// </summary>
-        internal static string TextDigitizePolygon {
-            get {
-                return ResourceManager.GetString("TextDigitizePolygon", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Digitize Rectangle.
-        /// </summary>
-        internal static string TextDigitizeRectangle {
-            get {
-                return ResourceManager.GetString("TextDigitizeRectangle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable Tooltips.
-        /// </summary>
-        internal static string TextDisableTooltips {
-            get {
-                return ResourceManager.GetString("TextDisableTooltips", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Tooltips.
-        /// </summary>
-        internal static string TextEnableTooltips {
-            get {
-                return ResourceManager.GetString("TextEnableTooltips", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Exit.
-        /// </summary>
-        internal static string TextExitApplication {
-            get {
-                return ResourceManager.GetString("TextExitApplication", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Load Package.
-        /// </summary>
-        internal static string TextLoadPackage {
-            get {
-                return ResourceManager.GetString("TextLoadPackage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nothing is selected.
-        /// </summary>
-        internal static string TextNoSelection {
-            get {
-                return ResourceManager.GetString("TextNoSelection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Options Saved.
-        /// </summary>
-        internal static string TextOptionsSaved {
-            get {
-                return ResourceManager.GetString("TextOptionsSaved", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Package Loaded.
-        /// </summary>
-        internal static string TextPackageLoaded {
-            get {
-                return ResourceManager.GetString("TextPackageLoaded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pan.
-        /// </summary>
-        internal static string TextPan {
-            get {
-                return ResourceManager.GetString("TextPan", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Plot to DWF.
-        /// </summary>
-        internal static string TextPlotToDwf {
-            get {
-                return ResourceManager.GetString("TextPlotToDwf", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Print.
-        /// </summary>
-        internal static string TextPrint {
-            get {
-                return ResourceManager.GetString("TextPrint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Refresh Map.
-        /// </summary>
-        internal static string TextRefreshMap {
-            get {
-                return ResourceManager.GetString("TextRefreshMap", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Scale.
-        /// </summary>
-        internal static string TextScale {
-            get {
-                return ResourceManager.GetString("TextScale", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select.
-        /// </summary>
-        internal static string TextSelect {
-            get {
-                return ResourceManager.GetString("TextSelect", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} features selected.
-        /// </summary>
-        internal static string TextSelectedFeatures {
-            get {
-                return ResourceManager.GetString("TextSelectedFeatures", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select Polygon.
-        /// </summary>
-        internal static string TextSelectPolygon {
-            get {
-                return ResourceManager.GetString("TextSelectPolygon", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select Radius.
-        /// </summary>
-        internal static string TextSelectRadius {
-            get {
-                return ResourceManager.GetString("TextSelectRadius", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Task Pane.
-        /// </summary>
-        internal static string TextTaskPane {
-            get {
-                return ResourceManager.GetString("TextTaskPane", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Viewer Options.
-        /// </summary>
-        internal static string TextViewerOptions {
-            get {
-                return ResourceManager.GetString("TextViewerOptions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom Extents.
-        /// </summary>
-        internal static string TextZoomExtents {
-            get {
-                return ResourceManager.GetString("TextZoomExtents", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom In.
-        /// </summary>
-        internal static string TextZoomIn {
-            get {
-                return ResourceManager.GetString("TextZoomIn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom Next.
-        /// </summary>
-        internal static string TextZoomNext {
-            get {
-                return ResourceManager.GetString("TextZoomNext", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom Out.
-        /// </summary>
-        internal static string TextZoomOut {
-            get {
-                return ResourceManager.GetString("TextZoomOut", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom Previous.
-        /// </summary>
-        internal static string TextZoomPrevious {
-            get {
-                return ResourceManager.GetString("TextZoomPrevious", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom to Selection.
-        /// </summary>
-        internal static string TextZoomToSelection {
-            get {
-                return ResourceManager.GetString("TextZoomToSelection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Name: {1}{0}Feature Source: {2}{0}Feature Class: {3}{0}Number of Rules: {4}.
-        /// </summary>
-        internal static string ThemedLayerTooltip {
-            get {
-                return ResourceManager.GetString("ThemedLayerTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Buffer.
-        /// </summary>
-        internal static string TitleBuffer {
-            get {
-                return ResourceManager.GetString("TitleBuffer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Measure.
-        /// </summary>
-        internal static string TitleMeasure {
-            get {
-                return ResourceManager.GetString("TitleMeasure", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Print Settings.
-        /// </summary>
-        internal static string TitlePrintSettings {
-            get {
-                return ResourceManager.GetString("TitlePrintSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Query.
-        /// </summary>
-        internal static string TitleQuery {
-            get {
-                return ResourceManager.GetString("TitleQuery", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Theme.
-        /// </summary>
-        internal static string TitleTheme {
-            get {
-                return ResourceManager.GetString("TitleTheme", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Viewer Options.
-        /// </summary>
-        internal static string TitleViewerOptions {
-            get {
-                return ResourceManager.GetString("TitleViewerOptions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Tooltips are enabled. Click to disable.
-        /// </summary>
-        internal static string TooltipDisableTooltips {
-            get {
-                return ResourceManager.GetString("TooltipDisableTooltips", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Tooltips are disabled. Click to enable.
-        /// </summary>
-        internal static string TooltipEnableTooltips {
-            get {
-                return ResourceManager.GetString("TooltipEnableTooltips", resourceCulture);
             }
         }
         

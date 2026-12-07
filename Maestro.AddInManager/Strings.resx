@@ -253,4 +253,10 @@ Download an AddIn from the Internet, then click 'Install AddIn' and choose the d
   <data name="TitleWebsite" xml:space="preserve">
     <value>Website</value>
   </data>
+  <data name="AddInManager.ErrorMultipleAddInFiles" xml:space="preserve">
+    <value>The package may only contain one .addin file.</value>
+  </data>
+  <data name="AddInManager.ErrorNoAddInFile" xml:space="preserve">
+    <value>The package must contain one .addin file.</value>
+  </data>
 </root>

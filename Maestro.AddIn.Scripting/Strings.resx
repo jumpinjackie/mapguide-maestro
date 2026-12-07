@@ -126,4 +126,10 @@
   <data name="Title_IronPython_Console" xml:space="preserve">
     <value>IronPython Console</value>
   </data>
+  <data name="PickPython" xml:space="preserve">
+    <value>Python Scripts</value>
+  </data>
+  <data name="GenericFilter" xml:space="preserve">
+    <value>{0} (*.{1})|*.{1}</value>
+  </data>
 </root>

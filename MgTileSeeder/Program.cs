@@ -144,18 +144,18 @@ namespace MgTileSeeder
             this.MaxY = Math.Clamp(this.MaxY, -XYZTileWalker.MAX_MERCATOR_LATITUDE, XYZTileWalker.MAX_MERCATOR_LATITUDE);
 
             if (this.MinX > this.MaxX)
-                throw new Exception("Invalid BBOX: minx > maxx");
+                throw new Exception("Invalid BBOX: minx > maxx"); //NOXLATE
             if (this.MinY > this.MaxY)
-                throw new Exception("Invalid BBOX: miny > maxy");
+                throw new Exception("Invalid BBOX: miny > maxy"); //NOXLATE
 
             if (this.OutputType == XYZOutputType.MBTiles && string.IsNullOrWhiteSpace(this.OutputPath))
-                throw new Exception("The --output-path option is required when --output-type is MBTiles.");
+                throw new Exception("The --output-path option is required when --output-type is MBTiles."); //NOXLATE
 
             var maxZoomLevel = this.MaxZoomLevel ?? XYZTileWalker.DEFAULT_MAX_ZOOM_LEVEL;
             if (maxZoomLevel < 0 || maxZoomLevel > 30)
-                throw new Exception("Invalid maximum zoom level: must be between 0 and 30");
+                throw new Exception("Invalid maximum zoom level: must be between 0 and 30"); //NOXLATE
             if (this.SpecificZoomLevels != null && this.SpecificZoomLevels.Any(z => z < 0 || z > maxZoomLevel))
-                throw new Exception($"Invalid specific zoom level: values must be between 0 and {maxZoomLevel}");
+                throw new Exception($"Invalid specific zoom level: values must be between 0 and {maxZoomLevel}"); //NOXLATE
         }
     }
 
@@ -241,7 +241,7 @@ namespace MgTileSeeder
             public void Report(TileProgress value)
             {
                 var processed = value.Rendered + value.Failed;
-                Console.WriteLine($"Processed ({processed}/{value.Total}) tiles [{((double)processed / (double)value.Total):P}] - {value.Rendered} rendered, {value.Failed} failed");
+                Console.WriteLine($"Processed ({processed}/{value.Total}) tiles [{((double)processed / (double)value.Total):P}] - {value.Rendered} rendered, {value.Failed} failed"); //NOXLATE
             }
         }
 
@@ -332,7 +332,7 @@ namespace MgTileSeeder
                 var progress = new ConsoleProgress();
                 var stats = await seeder.RunAsync(progress);
 
-                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}");
+                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}"); //NOXLATE
             }
             catch (Exception ex)
             {
@@ -343,7 +343,7 @@ namespace MgTileSeeder
             {
                 if (options.Wait)
                 {
-                    Console.WriteLine("Press any key to continue");
+                    Console.WriteLine("Press any key to continue"); //NOXLATE
                     Console.Read();
                 }
             }
@@ -404,12 +404,12 @@ namespace MgTileSeeder
                             }
                             break;
                         default:
-                            throw new ArgumentException($"Unsupported output type: {options.OutputType}");
+                            throw new ArgumentException($"Unsupported output type: {options.OutputType}"); //NOXLATE
                     }
                 }
                 else if (options.OutputType == XYZOutputType.MBTiles)
                 {
-                    throw new ArgumentException("The --output-path option is required when --output-type is MBTiles.");
+                    throw new ArgumentException("The --output-path option is required when --output-type is MBTiles."); //NOXLATE
                 }
 
                 var seeder = new TileSeeder(xyz, walker, seederOptions);
@@ -417,13 +417,13 @@ namespace MgTileSeeder
                 var progress = new ConsoleProgress();
                 var stats = await seeder.RunAsync(progress);
 
-                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}");
+                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}"); //NOXLATE
                 if (options.OutputType == XYZOutputType.MBTiles)
                 {
                     if (stats.TilesRendered == 0 || _mbTilesFormat == null)
-                        throw new InvalidOperationException("No tiles were saved, so an MBTiles format could not be determined.");
+                        throw new InvalidOperationException("No tiles were saved, so an MBTiles format could not be determined."); //NOXLATE
                     if (_mbTilesFailedWrites > 0)
-                        throw new InvalidOperationException($"{_mbTilesFailedWrites} tile request(s) failed; MBTiles metadata was not updated.");
+                        throw new InvalidOperationException($"{_mbTilesFailedWrites} tile request(s) failed; MBTiles metadata was not updated."); //NOXLATE
                     await UpdateMBTilesMetadataAsync(options, zoomLevels);
                 }
             }
@@ -436,7 +436,7 @@ namespace MgTileSeeder
             {
                 if (options.Wait)
                 {
-                    Console.WriteLine("Press any key to continue");
+                    Console.WriteLine("Press any key to continue"); //NOXLATE
                     Console.Read();
                 }
             }
@@ -471,7 +471,7 @@ namespace MgTileSeeder
                 var msBuf = ms.GetBuffer();
                 var format = DetectMBTilesFormat(msBuf, (int)ms.Length);
                 if (_mbTilesFormat != null && !string.Equals(_mbTilesFormat, format, StringComparison.Ordinal))
-                    throw new InvalidDataException($"MBTiles cannot contain mixed tile formats: expected {_mbTilesFormat}, received {format}.");
+                    throw new InvalidDataException($"MBTiles cannot contain mixed tile formats: expected {_mbTilesFormat}, received {format}."); //NOXLATE
 
                 // Must write tile coordinates in TMS scheme
                 var tmsTr = XYZToTMS(tr);
@@ -530,7 +530,7 @@ namespace MgTileSeeder
 
                 _mbTilesFormat = await GetMetadataAsync(conn, "format");
                 if (_mbTilesFormat != null && !new[] { "pbf", "jpg", "png", "webp" }.Contains(_mbTilesFormat, StringComparer.OrdinalIgnoreCase))
-                    throw new InvalidDataException($"Unsupported existing MBTiles format: {_mbTilesFormat}");
+                    throw new InvalidDataException($"Unsupported existing MBTiles format: {_mbTilesFormat}"); //NOXLATE
                 _mbTilesFormat = _mbTilesFormat?.ToLowerInvariant();
             }
         }
@@ -547,7 +547,7 @@ namespace MgTileSeeder
                 return "webp";
             if (length >= 2 && data[0] == 0x1F && data[1] == 0x8B)
                 return "pbf";
-            throw new InvalidDataException("Unable to determine MBTiles tile format from tile data.");
+            throw new InvalidDataException("Unable to determine MBTiles tile format from tile data."); //NOXLATE
         }
 
         static async Task<string> GetMetadataAsync(SqliteConnection conn, string name)
@@ -650,7 +650,7 @@ namespace MgTileSeeder
                 var progress = new ConsoleProgress();
                 var stats = await seeder.RunAsync(progress);
 
-                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}");
+                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}"); //NOXLATE
             }
             catch (Exception ex)
             {
@@ -661,7 +661,7 @@ namespace MgTileSeeder
             {
                 if (options.Wait)
                 {
-                    Console.WriteLine("Press any key to continue");
+                    Console.WriteLine("Press any key to continue"); //NOXLATE
                     Console.Read();
                 }
             }
@@ -693,13 +693,13 @@ namespace MgTileSeeder
                         {
                             if (conn.SiteVersion >= new Version(2, 6))
                             {
-                                Console.WriteLine("Using CREATERUNTIMEMAP to obtain required meters-per-unit value");
+                                Console.WriteLine("Using CREATERUNTIMEMAP to obtain required meters-per-unit value"); //NOXLATE
                                 var createRt = (ICreateRuntimeMap)conn.CreateCommand((int)CommandType.CreateRuntimeMap);
                                 createRt.MapDefinition = options.ResourceID;
                                 createRt.RequestedFeatures = (int)RuntimeMapRequestedFeatures.None;
                                 var rtMapInfo = createRt.Execute();
                                 options.MetersPerUnit = rtMapInfo.CoordinateSystem.MetersPerUnit;
-                                Console.WriteLine($"Using meters-per-unit value of: {options.MetersPerUnit}");
+                                Console.WriteLine($"Using meters-per-unit value of: {options.MetersPerUnit}"); //NOXLATE
                             }
                         }
                         break;
@@ -717,14 +717,14 @@ namespace MgTileSeeder
                                 urls.Add(options.MapAgentUri + "?OPERATION=GETTILEIMAGE&VERSION=1.2.0&USERNAME=Anonymous&MAPDEFINITION=" + tsd.ResourceID + "&BASEMAPLAYERGROUPNAME=" + grp.Name + "&TILECOL={y}&TILEROW={x}&SCALEINDEX={z}");
                             }
 
-                            Console.WriteLine("[ERROR]: Cannot use mapguide tiling mode for seeding XYZ tile sets. Use xyz tiling mode instead. Example(s):");
+                            Console.WriteLine("[ERROR]: Cannot use mapguide tiling mode for seeding XYZ tile sets. Use xyz tiling mode instead. Example(s):"); //NOXLATE
                             foreach (var url in urls)
                             {
-                                Console.WriteLine($"  MgTileSeeder xyz --url \"{url}\" --minx {bbox.MinX} --miny {bbox.MinY} --maxx {bbox.MaxX} --maxy {bbox.MaxY}");
+                                Console.WriteLine($"  MgTileSeeder xyz --url \"{url}\" --minx {bbox.MinX} --miny {bbox.MinY} --maxx {bbox.MaxX} --maxy {bbox.MaxY}"); //NOXLATE
                             }
                             if (options.Wait)
                             {
-                                Console.WriteLine("Press any key to continue");
+                                Console.WriteLine("Press any key to continue"); //NOXLATE
                                 Console.Read();
                             }
                             return 1;
@@ -743,17 +743,17 @@ namespace MgTileSeeder
                             mdf3.TileSetDefinitionID = tsd.ResourceID;
                             conn.ResourceService.SaveResourceAs(mdf3, tmpId);
 
-                            Console.WriteLine("Using CREATERUNTIMEMAP to obtain required meters-per-unit value");
+                            Console.WriteLine("Using CREATERUNTIMEMAP to obtain required meters-per-unit value"); //NOXLATE
                             var createRt = (ICreateRuntimeMap)conn.CreateCommand((int)CommandType.CreateRuntimeMap);
                             createRt.MapDefinition = tmpId;
                             createRt.RequestedFeatures = (int)RuntimeMapRequestedFeatures.None;
                             var rtMapInfo = createRt.Execute();
                             options.MetersPerUnit = rtMapInfo.CoordinateSystem.MetersPerUnit;
-                            Console.WriteLine($"Using meters-per-unit value of: {options.MetersPerUnit}");
+                            Console.WriteLine($"Using meters-per-unit value of: {options.MetersPerUnit}"); //NOXLATE
                         }
                         break;
                     default:
-                        throw new ArgumentException("Invalid resource type");
+                        throw new ArgumentException("Invalid resource type"); //NOXLATE
                 }
 
                 walkOptions.MetersPerUnit = options.MetersPerUnit;
@@ -767,7 +767,7 @@ namespace MgTileSeeder
                 var progress = new ConsoleProgress();
                 var stats = await seeder.RunAsync(progress);
 
-                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}");
+                Console.WriteLine($"Rendered {stats.TilesRendered} tiles in {stats.Duration}"); //NOXLATE
             }
             catch (Exception ex)
             {
@@ -778,7 +778,7 @@ namespace MgTileSeeder
             {
                 if (options.Wait)
                 {
-                    Console.WriteLine("Press any key to continue");
+                    Console.WriteLine("Press any key to continue"); //NOXLATE
                     Console.Read();
                 }
             }

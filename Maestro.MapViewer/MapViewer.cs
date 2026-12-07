@@ -160,7 +160,7 @@ namespace Maestro.MapViewer
             }
 
             int deleted = _debugLayer.DeleteFeatures("");
-            Trace.TraceInformation("Deleted {0} debug points", deleted);
+            Trace.TraceInformation("Deleted {0} debug points", deleted); //NOXLATE
             var reader = _debugLayer.InsertFeatures(_debugCenter);
             int inserted = 0;
             while (reader.ReadNext())
@@ -168,7 +168,7 @@ namespace Maestro.MapViewer
                 inserted++;
             }
             reader.Close();
-            Trace.TraceInformation("Added {0} debug points", inserted);
+            Trace.TraceInformation("Added {0} debug points", inserted); //NOXLATE
             _debugLayer.ForceRefresh();
         }
 #endif
@@ -217,14 +217,14 @@ namespace Maestro.MapViewer
 
             _mapBgColor = Color.Transparent;
 
-            _defaultDigitizationInstructions = Properties.Resources.GeneralDigitizationInstructions;
-            _defaultMultiSegmentDigitizationInstructions = Properties.Resources.MultiSegmentDigitzationInstructions;
-            _defaultPointDigitizationPrompt = Properties.Resources.PointDigitizationPrompt;
-            _defaultLineDigitizationPrompt = Properties.Resources.LineDigitizationPrompt;
-            _defaultCircleDigitizationPrompt = Properties.Resources.CircleDigitizationPrompt;
-            _defaultLineStringDigitizationPrompt = Properties.Resources.LineStringDigitizationPrompt;
-            _defaultPolygonDigitizationPrompt = Properties.Resources.PolygonDigitizationPrompt;
-            _defaultRectangleDigitizationPrompt = Properties.Resources.RectangleDigitizationPrompt;
+            _defaultDigitizationInstructions = Strings.GeneralDigitizationInstructions;
+            _defaultMultiSegmentDigitizationInstructions = Strings.MultiSegmentDigitzationInstructions;
+            _defaultPointDigitizationPrompt = Strings.PointDigitizationPrompt;
+            _defaultLineDigitizationPrompt = Strings.LineDigitizationPrompt;
+            _defaultCircleDigitizationPrompt = Strings.CircleDigitizationPrompt;
+            _defaultLineStringDigitizationPrompt = Strings.LineStringDigitizationPrompt;
+            _defaultPolygonDigitizationPrompt = Strings.PolygonDigitizationPrompt;
+            _defaultRectangleDigitizationPrompt = Strings.RectangleDigitizationPrompt;
 
             renderWorker = new BackgroundWorker();
 
@@ -274,7 +274,7 @@ namespace Maestro.MapViewer
                 dPtStart.X = 0;
                 dPtStart.Y = 0;
                 this.DigitizingType = MapDigitizationType.None;
-                Trace.TraceInformation("Digitization cancelled");
+                Trace.TraceInformation("Digitization cancelled"); //NOXLATE
                 this.Invalidate();
             }
         }
@@ -322,28 +322,28 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the minimum allowed zoom scale for this viewer
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The minimum allowed zoom scale for this viewer")]
         public int MinScale { get; set; }
 
         /// <summary>
         /// Gets or sets the maximum allowed zoom scale for this viewer
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The maximum allowed zoom scale for this viewer")]
         public int MaxScale { get; set; }
 
         /// <summary>
         /// The amount of time (in ms) to wait to re-render after a mouse wheel scroll
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The amount of time (in ms) to wait to re-render after a mouse wheel scroll")]
         public int MouseWheelDelayRenderInterval { get; set; }
 
         /// <summary>
         /// The amount of time (in ms) to wait to re-render after a mouse wheel scroll
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The amount of time (in ms) to wait to fire off a tooltip request after the mouse pointer becomes stationary")]
         public int TooltipDelayInterval { get; set; }
 
@@ -352,7 +352,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the color used to render selected features
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The color to use for active selections")]
         public Color SelectionColor
         {
@@ -372,7 +372,7 @@ namespace Maestro.MapViewer
         /// <value>
         /// The color of the tooltip fill.
         /// </value>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The color background for feature tooltips")]
         internal Color TooltipFillColor
         {
@@ -389,7 +389,7 @@ namespace Maestro.MapViewer
 
         private int _tooltipFillTransparency;
 
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The color background transparency for feature tooltips")]
         [DefaultValue(200)]
         internal int TooltipFillTransparency
@@ -416,7 +416,7 @@ namespace Maestro.MapViewer
                     _selectionRenderOpts = null;
 
                     _selectionRenderOpts = CreateSelectionRenderingOptions(value.R, value.G, value.B);
-                    Trace.TraceInformation("Selection color updated to ({0}, {1}, {2})", value.R, value.G, value.B);
+                    Trace.TraceInformation("Selection color updated to ({0}, {1}, {2})", value.R, value.G, value.B); //NOXLATE
                 }
             }
         }
@@ -429,7 +429,7 @@ namespace Maestro.MapViewer
         /// <value>
         /// 	<c>true</c> if [show vertex coordinates when digitizing]; otherwise, <c>false</c>.
         /// </value>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Indicates whether coordinate values are shown when digitizing geometry")]
         [DefaultValue(false)]
         public bool ShowVertexCoordinatesWhenDigitizing
@@ -469,7 +469,7 @@ namespace Maestro.MapViewer
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            Trace.TraceInformation("OnPaint(e)");
+            Trace.TraceInformation("OnPaint(e)"); //NOXLATE
 
             ApplyPaintTranslateTransform(e);
 
@@ -480,14 +480,14 @@ namespace Maestro.MapViewer
 
             if (_mapImage != null)
             {
-                Trace.TraceInformation("Render Map");
+                Trace.TraceInformation("Render Map"); //NOXLATE
                 e.Graphics.DrawImage(_mapImage, new PointF(0, 0));
             }
 
             //Thread.Sleep(100);
             if (_selectionImage != null)
             {
-                Trace.TraceInformation("Render Selection");
+                Trace.TraceInformation("Render Selection"); //NOXLATE
                 e.Graphics.DrawImage(_selectionImage, new PointF(0, 0));
             }
 
@@ -569,7 +569,7 @@ namespace Maestro.MapViewer
 
         private Brush _digitizingOutline;
 
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The outline color for geometries being digitized")]
         internal Brush DigitizingOutline
         {
@@ -583,7 +583,7 @@ namespace Maestro.MapViewer
 
         private int _digitizingFillTransparency;
 
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The fill color transparency for geometries being digitized")]
         [DefaultValue(100)]
         internal int DigitizingFillTransparency
@@ -602,13 +602,13 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the amount of pixels to buffer out by when doing point-based selections with the select tool
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The amount of pixels to buffer out by when doing point-based selections with the Select tool")]
         public int PointPixelBuffer { get; set; }
 
         private Color _digitizingFillColor;
 
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The fill color for geometries being digitized")]
         internal Color DigitzingFillColor
         {
@@ -755,9 +755,9 @@ namespace Maestro.MapViewer
             if (rect.HasValue)
             {
                 var r = rect.Value;
-                Trace.TraceInformation("Draw rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom);
+                Trace.TraceInformation("Draw rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom); //NOXLATE
                 e.Graphics.DrawRectangle(CreateOutlinePen(), r);
-                Trace.TraceInformation("Fill rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom);
+                Trace.TraceInformation("Fill rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom); //NOXLATE
                 e.Graphics.FillRectangle(CreateFillBrush(), r);
 
                 DrawVertexCoordinates(e, r.Left, r.Top, true);
@@ -775,9 +775,9 @@ namespace Maestro.MapViewer
             if (rect.HasValue)
             {
                 var r = rect.Value;
-                Trace.TraceInformation("Draw rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom);
+                Trace.TraceInformation("Draw rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom); //NOXLATE
                 e.Graphics.DrawRectangle(CreateOutlinePen(), r);
-                Trace.TraceInformation("Fill rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom);
+                Trace.TraceInformation("Fill rangle ({0} {1}, {2} {3})", r.Left, r.Top, r.Right, r.Bottom); //NOXLATE
                 e.Graphics.FillRectangle(CreateFillBrush(), r);
             }
         }
@@ -1226,7 +1226,7 @@ namespace Maestro.MapViewer
         /// Gets or sets a value indicating whether tiled groups are converted to normal groups. Must be set before
         /// a map is loaded
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("If true, the map being viewed will have all its tiled groups converted to non-tiled groups. Tiled groups are not supported by this viewer and are not rendered")]
         [DefaultValue(false)]
         public bool ConvertTiledGroupsToNonTiled
@@ -1241,7 +1241,7 @@ namespace Maestro.MapViewer
         /// of any tile caching mechanisms. Setting this property to true nullifies any effect of the
         /// <see cref="P:Maestro.MapViewer.MapViewer.ConvertTiledGroupsToNonTiled"/> property
         /// </summary>
-        [Category("MapGuide Viewer")] //NOXLATE
+        [Category(PropertyCategories.Viewer)] //NOXLATE
         [Description("If true, the viewer will use the RenderMap API instead of RenderDynamicOverlay allowing tiled layers to be rendered to the final image. Setting this property to true nullifies the ConvertTiledGroupsToNonTiled property")] //NOXLATE
         [DefaultValue(true)]
         public bool UseRenderMapIfTiledLayersExist { get; set; }
@@ -1251,7 +1251,7 @@ namespace Maestro.MapViewer
         /// If true, all zooms will "snap" to the nearest finite display scale. Otherwise, the viewer will disregard
         /// this list when zooming in or out.
         /// </summary>
-        [Category("MapGuide Viewer")] //NOXLATE
+        [Category(PropertyCategories.Viewer)] //NOXLATE
         [Description("If true, all zooms will snap to the nearest finite display scale defined in the map being viewed")] //NOXLATE
         [DefaultValue(true)]
         public bool RespectFiniteDisplayScales { get; set; }
@@ -1259,7 +1259,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Raised when the viewer has been initialized
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when the viewer has been initialized with a runtime map")]
         public event EventHandler MapLoaded;
 
@@ -1271,14 +1271,14 @@ namespace Maestro.MapViewer
             {
                 if (_map != null)
                 {
-                    Trace.TraceInformation("Performing delayed resize to (" + this.Width + ", " + this.Height + ")");
+                    Trace.TraceInformation("Performing delayed resize to (" + this.Width + ", " + this.Height + ")"); //NOXLATE
                     _map.DisplayWidth = this.Width;
                     _map.DisplayHeight = this.Height;
                     UpdateExtents();
                     RefreshMap(false);
                 }
                 _delayedResizeTimer.Stop();
-                Trace.TraceInformation("Delayed resize timer stopped");
+                Trace.TraceInformation("Delayed resize timer stopped"); //NOXLATE
             });
             if (this.InvokeRequired)
                 this.Invoke(action);
@@ -1292,17 +1292,17 @@ namespace Maestro.MapViewer
             {
                 _delayedResizeTimer = new System.Timers.Timer();
                 _delayedResizeTimer.Elapsed += OnDelayResizeTimerElapsed;
-                Trace.TraceInformation("Delay resize timer initialized");
+                Trace.TraceInformation("Delay resize timer initialized"); //NOXLATE
             }
             if (_delayedResizeTimer.Enabled)
             {
-                Trace.TraceInformation("Stopped delayed resize");
+                Trace.TraceInformation("Stopped delayed resize"); //NOXLATE
                 _delayedResizeTimer.Stop();
             }
 
             _delayedResizeTimer.Interval = 500;
             _delayedResizeTimer.Start();
-            Trace.TraceInformation("Delayed resize re-scheduled");
+            Trace.TraceInformation("Delayed resize re-scheduled"); //NOXLATE
         }
 
         private void ClearSelectionImage()
@@ -1537,14 +1537,14 @@ namespace Maestro.MapViewer
         /// any actions dependent on map state to update themselves asynchronously
         /// without needing to wait for the updated map to be rendered.
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when the viewer has started refreshing the map")]
         public event EventHandler MapRefreshing;
 
         /// <summary>
         /// Raised when the map has been refreshed and the updated map image has been rendered
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised after the viewer has refreshed")]
         public event EventHandler MapRefreshed;
 
@@ -1569,7 +1569,7 @@ namespace Maestro.MapViewer
 
                 _busy = value;
 #if TRACE
-                Trace.TraceInformation("IsBusy = " + _busy);
+                Trace.TraceInformation("IsBusy = " + _busy); //NOXLATE
                 if (value)
                 {
                     _renderSw.Reset();
@@ -1578,7 +1578,7 @@ namespace Maestro.MapViewer
                 else
                 {
                     _renderSw.Stop();
-                    Trace.TraceInformation("Rendering operation took {0}ms", _renderSw.ElapsedMilliseconds);
+                    Trace.TraceInformation("Rendering operation took {0}ms", _renderSw.ElapsedMilliseconds); //NOXLATE
                 }
 #endif
                 OnPropertyChanged(nameof(IsBusy));
@@ -1788,10 +1788,10 @@ namespace Maestro.MapViewer
             UpdateCenterDebugPoint();
             //var mapExt = _map.MapExtent;
             //var dataExt = _map.DataExtent;
-            Trace.TraceInformation("Map Extent is ({0},{1} {2},{3})", mapExt.LowerLeftCoordinate.X, mapExt.LowerLeftCoordinate.Y, mapExt.UpperRightCoordinate.X, mapExt.UpperRightCoordinate.Y);
-            Trace.TraceInformation("Data Extent is ({0},{1} {2},{3})", dataExt.LowerLeftCoordinate.X, dataExt.LowerLeftCoordinate.Y, dataExt.UpperRightCoordinate.X, dataExt.UpperRightCoordinate.Y);
+            Trace.TraceInformation("Map Extent is ({0},{1} {2},{3})", mapExt.LowerLeftCoordinate.X, mapExt.LowerLeftCoordinate.Y, mapExt.UpperRightCoordinate.X, mapExt.UpperRightCoordinate.Y); //NOXLATE
+            Trace.TraceInformation("Data Extent is ({0},{1} {2},{3})", dataExt.LowerLeftCoordinate.X, dataExt.LowerLeftCoordinate.Y, dataExt.UpperRightCoordinate.X, dataExt.UpperRightCoordinate.Y); //NOXLATE
 
-            Trace.TraceInformation("Center is (" + x + ", " + y + ")");
+            Trace.TraceInformation("Center is (" + x + ", " + y + ")"); //NOXLATE
 #endif
             var oldScale = _map.ViewScale;
             _map.ViewScale = newScale;
@@ -1804,7 +1804,7 @@ namespace Maestro.MapViewer
             UpdateExtents();
 
 #if VIEWER_DEBUG
-            Trace.TraceInformation("Current extents is ({0},{1} {2},{3})", _extX1, _extY1, _extX2, _extY2);
+            Trace.TraceInformation("Current extents is ({0},{1} {2},{3})", _extX1, _extY1, _extX2, _extY2); //NOXLATE
 #endif
 
             //Then refresh
@@ -1842,14 +1842,14 @@ namespace Maestro.MapViewer
             return index;
         }
 
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when the map selection attributes has changed")]
         public event SelectionChangeHandler MapSelectionAttributesChanged;
 
         /// <summary>
         /// Raised when the scale of the current runtime map has changed
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when the zoom scale of the map has changed")]
         public event EventHandler MapScaleChanged;
 
@@ -1857,7 +1857,7 @@ namespace Maestro.MapViewer
         /// Raised when the selection has changed. Note that programmatic selection modifications
         /// will not raise this event.
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when active viewer selection has changed")]
         public event EventHandler SelectionChanged;
 
@@ -1915,7 +1915,7 @@ namespace Maestro.MapViewer
                         this.Image.Dispose();
                         this.Image = null;
                     }
-                    Trace.TraceInformation("Set map image");
+                    Trace.TraceInformation("Set map image"); //NOXLATE
                     this.Image = res.Image;
                     bInvalidate = true;
                 }
@@ -1926,7 +1926,7 @@ namespace Maestro.MapViewer
                         _selectionImage.Dispose();
                         _selectionImage = null;
                     }
-                    Trace.TraceInformation("Set selection image");
+                    Trace.TraceInformation("Set selection image"); //NOXLATE
                     _selectionImage = res.SelectionImage;
                     bInvalidate = true;
                 }
@@ -1934,7 +1934,7 @@ namespace Maestro.MapViewer
                 //If there is a queued refresh action, execute it now
                 if (_queuedRefresh != null)
                 {
-                    Trace.TraceInformation("Executing queued rendering operation");
+                    Trace.TraceInformation("Executing queued rendering operation"); //NOXLATE
                     _queuedRefresh();
                     _queuedRefresh = null;
                 }
@@ -2049,7 +2049,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the factor by which to multiply the scale to zoom in
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The zoom in factor")]
         public double ZoomInFactor
         {
@@ -2066,7 +2066,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the factor by which to multiply the scale to zoom out
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The zoom out factor")]
         public double ZoomOutFactor
         {
@@ -2695,7 +2695,7 @@ namespace Maestro.MapViewer
                     //Fix the last one, can't edit last one because points are value types
                     dPath.RemoveAt(dPath.Count - 1);
                     dPath.Add(new Point(e.X, e.Y));
-                    Trace.TraceInformation("Updating last point of a {0} point path", dPath.Count);
+                    Trace.TraceInformation("Updating last point of a {0} point path", dPath.Count); //NOXLATE
                 }
                 Invalidate();
             }
@@ -2793,7 +2793,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Raised when the map cursor position has changed
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when the map position as indicated by the current mouse pointer has changed")]
         public event EventHandler<MapPointEventArgs> MouseMapPositionChanged;
 
@@ -2890,7 +2890,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Occurs when a property value changes.
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("Raised when a public property of this component has changed")]
         public event PropertyChangedEventHandler PropertyChanged;
 

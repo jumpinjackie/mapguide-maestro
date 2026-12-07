@@ -357,7 +357,7 @@ namespace Maestro.Base.UI
             WMSAvalible.Checked = WMSQueryable.Checked = WMSOpaque.Checked = chkWmsEnableGeometry.Checked = false;
             m_resourceHeader.Metadata = null;
             UpdateCustomDisplay();
-            MessageBox.Show("WMS metadata cleared");
+            MessageBox.Show(Strings.WmsMetadataCleared);
         }
 
         private void WMSTitle_TextChanged(object sender, EventArgs e)
@@ -847,7 +847,7 @@ namespace Maestro.Base.UI
                         epsg = "4326";
                     }
 
-                    srs = $"EPSG:{epsg}";
+                    srs = $"EPSG:{epsg}"; //NOXLATE
                 }
 
                 //TODO: Convert to lon/lat

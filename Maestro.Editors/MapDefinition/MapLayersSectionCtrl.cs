@@ -793,7 +793,7 @@ namespace Maestro.Editors.MapDefinition
                     var blg = _map.BaseMap.GetGroup(groupName);
                     while (blg != null)
                     {
-                        groupName = $"{layGroup.Name} ({counter})";
+                        groupName = $"{layGroup.Name} ({counter})"; //NOXLATE
                         counter++;
 
                         blg = _map.BaseMap.GetGroup(groupName);
@@ -835,7 +835,7 @@ namespace Maestro.Editors.MapDefinition
                     while (_map.GetGroupByName(groupName) != null)
                     {
                         counter++;
-                        groupName = $"{group.Tag.Name} ({counter})";
+                        groupName = $"{group.Tag.Name} ({counter})"; //NOXLATE
                     }
                     _map.AddGroup(groupName);
                     int layerCount = _map.GetDynamicLayerCount();
