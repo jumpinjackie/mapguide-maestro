@@ -1260,7 +1260,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             else if (parts.Length == 1)
                 req = m_reqBuilder.GetIdentityProperties(resourceID, null, parts[0]);
             else
-                throw new Exception($"Unable to parse classname into class and schema: {classname}");
+                throw new Exception(string.Format(Strings.ErrorUnableToParseClassName, classname));
 
             XmlDocument doc = new XmlDocument();
             doc.Load(this.OpenRead(req));

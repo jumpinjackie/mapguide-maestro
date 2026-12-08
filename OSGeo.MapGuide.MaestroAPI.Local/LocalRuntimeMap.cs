@@ -386,7 +386,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 }
                 else
                 {
-                    throw new ArgumentException("Group not found: " + value); //NOXLATE
+                    throw new ArgumentException(string.Format(Strings.ErrorGroupNotFound, value));
                 }
             }
         }
@@ -558,7 +558,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 }
                 else
                 {
-                    throw new ArgumentException("Group not found: " + value); //NOXLATE
+                    throw new ArgumentException(string.Format(Strings.ErrorGroupNotFound, value));
                 }
             }
         }

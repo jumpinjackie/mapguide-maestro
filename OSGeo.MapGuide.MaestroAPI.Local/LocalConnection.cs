@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2011, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
@@ -482,7 +482,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             if (parts.Length == 1)
                 parts = new string[] { classname };
             else if (parts.Length != 2)
-                throw new Exception("Unable to parse classname into class and schema: " + classname); //NOXLATE
+                throw new Exception(string.Format(Strings.ErrorUnableToParseClassName, classname));
 
             var schemas = fes.DescribeSchema(resId, parts[0]);
 
@@ -507,7 +507,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 }
             }
 
-            throw new Exception($"Unable to find class: {parts[1]} in schema {parts[0]}"); //NOXLATE
+            throw new Exception(string.Format(Strings.ErrorUnableToFindClassInSchema, parts[1], parts[0]));
         }
 
         protected override FeatureSourceDescription DescribeFeatureSourceInternal(string resourceId)

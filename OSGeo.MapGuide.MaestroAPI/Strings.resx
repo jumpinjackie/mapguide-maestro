@@ -1041,4 +1041,19 @@ Extended error info: {0}</value>
   <data name="ErrorNotLoadProcedureResourceId" xml:space="preserve">
     <value>Not a load procedure resource id: {0}</value>
   </data>
+  <data name="ErrorUnableToParseClassName" xml:space="preserve">
+    <value>Unable to parse classname into class and schema: {0}</value>
+  </data>
+  <data name="ErrorUnableToFindClassInSchema" xml:space="preserve">
+    <value>Unable to find class: {0} in schema {1}</value>
+  </data>
+  <data name="ErrorGroupNotFound" xml:space="preserve">
+    <value>Group not found: {0}</value>
+  </data>
+  <data name="ErrorCouldNotDetermineApiVersion" xml:space="preserve">
+    <value>Could not determine MapGuide API version</value>
+  </data>
+  <data name="ErrorFailedRetrieveSessionId" xml:space="preserve">
+    <value>Failed to retrieve new session identifier</value>
+  </data>
 </root>

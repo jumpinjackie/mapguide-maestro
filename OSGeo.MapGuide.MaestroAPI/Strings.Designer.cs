@@ -2728,5 +2728,50 @@ namespace OSGeo.MapGuide.MaestroAPI {
                 return ResourceManager.GetString("ErrorNotLoadProcedureResourceId", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to parse classname into class and schema: {0}.
+        /// </summary>
+        public static string ErrorUnableToParseClassName {
+            get {
+                return ResourceManager.GetString("ErrorUnableToParseClassName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to find class: {0} in schema {1}.
+        /// </summary>
+        public static string ErrorUnableToFindClassInSchema {
+            get {
+                return ResourceManager.GetString("ErrorUnableToFindClassInSchema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group not found: {0}.
+        /// </summary>
+        public static string ErrorGroupNotFound {
+            get {
+                return ResourceManager.GetString("ErrorGroupNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not determine MapGuide API version.
+        /// </summary>
+        public static string ErrorCouldNotDetermineApiVersion {
+            get {
+                return ResourceManager.GetString("ErrorCouldNotDetermineApiVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to retrieve new session identifier.
+        /// </summary>
+        public static string ErrorFailedRetrieveSessionId {
+            get {
+                return ResourceManager.GetString("ErrorFailedRetrieveSessionId", resourceCulture);
+            }
+        }
     }
 }

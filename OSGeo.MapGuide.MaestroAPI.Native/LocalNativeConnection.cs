@@ -87,11 +87,11 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
             else
             {
                 if (initParams[PARAM_CONFIG] == null)
-                    throw new ArgumentException("Missing connection parameter: " + PARAM_CONFIG); //NOXLATE
+                    throw new ArgumentException(string.Format(Strings.ErrorMissingConnectionParameter, PARAM_CONFIG));
                 if (initParams[PARAM_PASSWORD] == null)
-                    throw new ArgumentException("Missing connection parameter: " + PARAM_PASSWORD); //NOXLATE
+                    throw new ArgumentException(string.Format(Strings.ErrorMissingConnectionParameter, PARAM_PASSWORD));
                 if (initParams[PARAM_USERNAME] == null)
-                    throw new ArgumentException("Missing connection parameter: " + PARAM_USERNAME); //NOXLATE
+                    throw new ArgumentException(string.Format(Strings.ErrorMissingConnectionParameter, PARAM_USERNAME));
 
                 string configFile = initParams[PARAM_CONFIG];
                 string password = initParams[PARAM_PASSWORD];
@@ -435,7 +435,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
                 }
 
                 if (m_siteVersion == null)
-                    throw new MaestroException("Could not determine MapGuide API version"); //NOXLATE
+                    throw new MaestroException(Strings.ErrorCouldNotDetermineApiVersion);
 
                 return m_siteVersion;
 #endif
@@ -694,11 +694,11 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
             if (parts.Length == 1)
                 parts = new string[] { classname };
             else if (parts.Length != 2)
-                throw new Exception("Unable to parse classname into class and schema: " + classname); //NOXLATE
+                throw new Exception(string.Format(Strings.ErrorUnableToParseClassName, classname));
 
             MgClassDefinition cls = fes.GetClassDefinition(resId, parts[0], parts[1]);
             if (cls == null)
-                throw new Exception("Unable to find class: " + parts[1] + " in schema " + parts[0]); //NOXLATE
+                throw new Exception(string.Format(Strings.ErrorUnableToFindClassInSchema, parts[1], parts[0]));
 
             LogMethodCall("MgFeatureService::DescribeSchema", true, resourceID, parts[0]);
 
@@ -719,7 +719,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
         {
             if (m_username == null || m_password == null)
                 if (throwException)
-                    throw new Exception("Cannot recreate session, because connection was not opened with username and password"); //NOXLATE
+                    throw new Exception(Strings.ErrorCannotRecreateSession);
                 else
                     return false;
 
@@ -734,7 +734,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
                 con.Open(mgui);
                 string s = con.GetSite().CreateSession();
                 if (s == null || s.Trim().Length == 0)
-                    throw new Exception("Failed to retrieve new session identifier"); //NOXLATE
+                    throw new Exception(Strings.ErrorFailedRetrieveSessionId);
 
                 m_sessionId = s;
                 m_con = con;
