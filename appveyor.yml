@@ -34,7 +34,7 @@ before_build:
   - echo APPVEYOR_REPO_TAG_NAME         %APPVEYOR_REPO_TAG_NAME%
   - echo APPVEYOR_REPO_COMMIT           %APPVEYOR_REPO_COMMIT%
   - echo APPVEYOR_REPO_COMMIT_TIMESTAMP %APPVEYOR_REPO_COMMIT_TIMESTAMP%
-  - dotnet tool install --global coveralls.net --version 1.0.0
+  - dotnet tool install --global coveralls.net --version 4.0.1
   - nuget update -self
   - nuget restore Maestro.sln
   - ps: |
@@ -68,6 +68,8 @@ test_script:
 - ps: >-
     dotnet test --logger:"trx;LogFileName=$(Get-Location)\TestResult.xml" /p:CollectCoverage=true /p:CoverletOutput="$(Get-Location)\OpenCoverCoverage.xml" /p:CoverletOutputFormat=lcov /p:CoverletOutputFormat=opencover .\Core.sln
 
+    # coveralls.net is a net6.0 tool; allow it to run on the .NET 10 runtime
+    $env:DOTNET_ROLL_FORWARD = "Major"
     & csmacnz.coveralls --opencover -i .\OpenCoverCoverage.net10.0-windows.xml --repoToken $env:COVERALLS_REPO_TOKEN --commitId $env:APPVEYOR_REPO_COMMIT --commitBranch $env:APPVEYOR_REPO_BRANCH --commitAuthor $env:APPVEYOR_REPO_COMMIT_AUTHOR --commitEmail $env:APPVEYOR_REPO_COMMIT_AUTHOR_EMAIL --commitMessage $env:APPVEYOR_REPO_COMMIT_MESSAGE --jobId $env:APPVEYOR_JOB_ID
 
     $wc = New-Object 'System.Net.WebClient'
