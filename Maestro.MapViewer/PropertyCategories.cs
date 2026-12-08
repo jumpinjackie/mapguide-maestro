@@ -1,6 +1,6 @@
 #region Disclaimer / License
 
-// Copyright (C) 2012, Jackie Ng
+// Copyright (C) 2026, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
 //
 // This library is free software; you can redistribute it and/or
