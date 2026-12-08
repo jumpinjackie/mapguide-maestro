@@ -62,7 +62,7 @@ namespace Maestro.MapPublisher
         public void Validate(TextWriter stdout)
         {
             if (!File.Exists(this.PublishProfilePath))
-                throw new Exception("Specified publish profile not found");
+                throw new Exception("Specified publish profile not found"); //NOXLATE
 
             stdout.WriteLine($"Loading publishing profile from: {this.PublishProfilePath}");
 
@@ -182,7 +182,7 @@ namespace Maestro.MapPublisher
                                     }
                                     break;
                                 default:
-                                    throw new ArgumentOutOfRangeException("Unknown or unsupported viewer type");
+                                    throw new ArgumentOutOfRangeException("Unknown or unsupported viewer type"); //NOXLATE
                             }
 
                             var outputHtmlPath = Path.Combine(pubOpts.OutputDirectory, pubOpts.OutputPageFileName ?? "index.html");

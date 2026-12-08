@@ -43,8 +43,8 @@ namespace Maestro.Editors.MapDefinition
     {
         public static double[] GenerateScales(double minScale, double maxScale, ScaleGenerationMethod method, ScaleRoundingMethod rounding, int scaleCount)
         {
-            Check.ThatPreconditionIsMet(minScale < maxScale, $"{nameof(minScale)} < {nameof(maxScale)}");
-            Check.ThatPreconditionIsMet(scaleCount > 0, $"{nameof(scaleCount)} > 0");
+            Check.ThatPreconditionIsMet(minScale < maxScale, $"{nameof(minScale)} < {nameof(maxScale)}"); //NOXLATE
+            Check.ThatPreconditionIsMet(scaleCount > 0, $"{nameof(scaleCount)} > 0"); //NOXLATE
             List<double> vals = new List<double>();
             if (method == ScaleGenerationMethod.Linear)
             {

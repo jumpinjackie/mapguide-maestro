@@ -1009,4 +1009,51 @@
   <data name="UnsupportedOgrProviderSourceProvider" xml:space="preserve">
     <value>Conversion of this feature source to use the OGR provider is not supported</value>
   </data>
+  <data name="ErrorBadDocumentExpectedXmlProlog" xml:space="preserve">
+    <value>Bad document. Expected xml prolog</value>
+  </data>
+  <data name="ErrorCannotRecreateSession" xml:space="preserve">
+    <value>Cannot recreate session, because connection was not opened with username and password</value>
+  </data>
+  <data name="ErrorInvalidServerToken" xml:space="preserve">
+    <value>Invalid server token received: {0}</value>
+  </data>
+  <data name="ErrorFailedConnectSessionExpired" xml:space="preserve">
+    <value>Failed to connect, perhaps session is expired?
+Extended error info: {0}</value>
+  </data>
+  <data name="ErrorFailedConnectNetwork" xml:space="preserve">
+    <value>Failed to connect, please check network connection and login information.
+Extended error info: {0}</value>
+  </data>
+  <data name="ErrorMissingConnectionParameter" xml:space="preserve">
+    <value>Missing required connection parameter: {0}</value>
+  </data>
+  <data name="ErrorConnectionNotLoggedIn" xml:space="preserve">
+    <value>Connection is not yet logged in</value>
+  </data>
+  <data name="ErrorBadDocument" xml:space="preserve">
+    <value>Bad document</value>
+  </data>
+  <data name="ErrorInvalidResourceId" xml:space="preserve">
+    <value>Invalid resource id: {0}</value>
+  </data>
+  <data name="ErrorNotLoadProcedureResourceId" xml:space="preserve">
+    <value>Not a load procedure resource id: {0}</value>
+  </data>
+  <data name="ErrorUnableToParseClassName" xml:space="preserve">
+    <value>Unable to parse classname into class and schema: {0}</value>
+  </data>
+  <data name="ErrorUnableToFindClassInSchema" xml:space="preserve">
+    <value>Unable to find class: {0} in schema {1}</value>
+  </data>
+  <data name="ErrorGroupNotFound" xml:space="preserve">
+    <value>Group not found: {0}</value>
+  </data>
+  <data name="ErrorCouldNotDetermineApiVersion" xml:space="preserve">
+    <value>Could not determine MapGuide API version</value>
+  </data>
+  <data name="ErrorFailedRetrieveSessionId" xml:space="preserve">
+    <value>Failed to retrieve new session identifier</value>
+  </data>
 </root>

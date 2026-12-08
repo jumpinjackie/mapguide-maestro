@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2009, Kenneth Skovhede
 // http://www.hexad.dk, opensource@hexad.dk
@@ -629,7 +629,7 @@ namespace Maestro.Editors.LayerDefinition.Vector.Thematics
                                 string.Format(System.Globalization.CultureInfo.InvariantCulture, "\"{0}\" = '{1}'", ColumnCombo.Text, items[i]),
                                 string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}", items[i]),
                                 colors[i]);
-                            r.IndividualValue = $"'{items[i].ToString()}'";
+                            r.IndividualValue = $"'{items[i].ToString()}'"; //NOXLATE
                             result.Add(r);
                         }
                         else
@@ -1186,7 +1186,7 @@ namespace Maestro.Editors.LayerDefinition.Vector.Thematics
 
         static bool IsSymbolParameter(string str) => (str?.StartsWith("%") == true) && (str?.EndsWith("%") == true); //NOXLATE
 
-        static string FormatColor(string fillAlpha, RuleItem entry) => $"0x{fillAlpha}{Utility.SerializeHTMLColor(entry.Color, string.IsNullOrEmpty(fillAlpha))}";
+        static string FormatColor(string fillAlpha, RuleItem entry) => $"0x{fillAlpha}{Utility.SerializeHTMLColor(entry.Color, string.IsNullOrEmpty(fillAlpha))}"; //NOXLATE
         
         private void IdentifyColorSource(ICompositeRule template, ref FillColorSource? source, ref string fillAlpha)
         {

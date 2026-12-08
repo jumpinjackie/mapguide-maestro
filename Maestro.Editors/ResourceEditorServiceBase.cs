@@ -275,7 +275,7 @@ namespace Maestro.Editors
         public void SaveAs(string resourceID)
         {
             if (ResourceIdentifier.IsSessionBased(resourceID))
-                throw new ArgumentException(Strings.NotSessionBasedId); //LOCALIZE
+                throw new ArgumentException(Strings.NotSessionBasedId);
 
             if (!OnBeforeSave())
             {

@@ -730,6 +730,12 @@
   <data name="ExtentsTransformationFailed" xml:space="preserve">
     <value>Could not transform extent of layer {0} to the map definition's coordinate system. Extents ignored</value>
   </data>
+  <data name="ExtentsFormat" xml:space="preserve">
+    <value>[{0} {1}] [{2} {3}]</value>
+  </data>
+  <data name="PreviewUrlDisplayFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
   <data name="FailedToCalculateFeatureSourceExtents" xml:space="preserve">
     <value>Could not calculate the extents of the Feature Source. Preview is not possible</value>
   </data>
@@ -1357,6 +1363,9 @@ Are you sure this is what you want?</value>
   </data>
   <data name="OdbcConnStrMissingMgPlaceholders" xml:space="preserve">
     <value>The ODBC connection string requires a %MG_USERNAME% and %MG_PASSWORD% placeholder tokens present</value>
+  </data>
+  <data name="OdbcCredentialsApplied" xml:space="preserve">
+    <value>Credentials applied</value>
   </data>
   <data name="OdbcNoMarkedFile" xml:space="preserve">
     <value>Could not infer ODBC driver. No file specified</value>

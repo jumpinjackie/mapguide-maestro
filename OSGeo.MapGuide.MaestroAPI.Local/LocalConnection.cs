@@ -72,7 +72,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             sw.Start();
             MgdPlatform.Initialize(_configFile);
             sw.Stop();
-            Trace.TraceInformation($"MapGuide Platform initialized in {sw.ElapsedMilliseconds}ms");
+            Trace.TraceInformation($"MapGuide Platform initialized in {sw.ElapsedMilliseconds}ms"); //NOXLATE
         }
 
         public override ICommand CreateCommand(int cmdType)
@@ -447,7 +447,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         public override string TestConnection(string featuresource)
         {
             var fes = GetFeatureService();
-            var res = fes.TestConnection(new MgResourceIdentifier(featuresource)) ? "True" : "Unspecified errors";
+            var res = fes.TestConnection(new MgResourceIdentifier(featuresource)) ? "True" : "Unspecified errors"; //NOXLATE
             LogMethodCall("MgFeatureService::TestConnection", true, featuresource);
             return res;
         }
@@ -482,7 +482,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             if (parts.Length == 1)
                 parts = new string[] { classname };
             else if (parts.Length != 2)
-                throw new Exception("Unable to parse classname into class and schema: " + classname);
+                throw new Exception(string.Format(Strings.ErrorUnableToParseClassName, classname));
 
             var schemas = fes.DescribeSchema(resId, parts[0]);
 
@@ -507,7 +507,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 }
             }
 
-            throw new Exception($"Unable to find class: {parts[1]} in schema {parts[0]}"); //LOCALIZEME
+            throw new Exception(string.Format(Strings.ErrorUnableToFindClassInSchema, parts[1], parts[0]));
         }
 
         protected override FeatureSourceDescription DescribeFeatureSourceInternal(string resourceId)
@@ -655,7 +655,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 if (sb.Length > 0)
                     sb.Length--;
             }
-            var res = fes.TestConnection(providername, sb.ToString()) ? "True" : "Unspecified errors";
+            var res = fes.TestConnection(providername, sb.ToString()) ? "True" : "Unspecified errors"; //NOXLATE
             LogMethodCall("MgFeatureService::TestConnection", true, providername, sb.ToString());
             return res;
         }
@@ -1022,7 +1022,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = parent as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //NOXLATE
 
             var rtGroup = new MgLayerGroup(group.Name);
             rtGroup.DisplayInLegend = group.ShowInLegend;
@@ -1038,7 +1038,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = parent as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //NOXLATE
 
             var rtGroup = new MgLayerGroup(group.Name);
             rtGroup.DisplayInLegend = group.ShowInLegend;
@@ -1065,7 +1065,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = parent as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //NOXLATE
 
             var group = new MgLayerGroup(name);
             return new LocalRuntimeMapGroup(impl, group);
@@ -1075,7 +1075,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = parent as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //NOXLATE
 
             var ldfId = new MgResourceIdentifier(ldf.ResourceID);
             var layer = new MgdLayer(ldfId, GetResourceService());
@@ -1100,7 +1100,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = map as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //NOXLATE
             var renderSvc = GetRenderingService();
             GetByteReaderMethod fetch = () =>
             {
@@ -1115,7 +1115,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = map as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //NOXLATE
             var renderSvc = GetRenderingService();
             GetByteReaderMethod fetch = () =>
             {
@@ -1143,7 +1143,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = map as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //NOXLATE
             var implMap = impl.GetWrappedInstance();
             var renderSvc = GetRenderingService();
             GetByteReaderMethod fetch = () =>
@@ -1178,7 +1178,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = map as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //NOXLATE
             var implMap = impl.GetWrappedInstance();
             var renderSvc = GetRenderingService();
             GetByteReaderMethod fetch = () =>
@@ -1198,7 +1198,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             var impl = map as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(map)); //NOXLATE
             var renderSvc = GetRenderingService();
             GetByteReaderMethod fetch = () =>
             {
@@ -1227,7 +1227,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
 
             var impl = rtMap as LocalRuntimeMap;
             if (impl == null)
-                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(rtMap)); //LOCALIZEME
+                throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(rtMap)); //NOXLATE
 
             var rs = GetRenderingService();
             var res = GetResourceService();

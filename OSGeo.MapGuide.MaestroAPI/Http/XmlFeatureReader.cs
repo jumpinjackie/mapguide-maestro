@@ -53,14 +53,14 @@ namespace OSGeo.MapGuide.MaestroAPI.Http
             //SelectAggregate responses start with PropertySet
             _reader.Read();
             if (_reader.Name != "xml") //NOXLATE
-                throw new Exception("Bad document. Expected xml prolog"); //LOCALIZEME
+                throw new Exception(Strings.ErrorBadDocumentExpectedXmlProlog);
             _reader.Read();
             if (_reader.Name != this.ResponseRootElement)
-                throw new Exception("Bad document. Expected element: " + this.ResponseRootElement); //LOCALIZEME
+                throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.ResponseRootElement));
             _reader.Read();
             //FIXME: Gracefully handle empty result sets. Empty result sets do not include a schema element
             if (_reader.Name != this.DefinitionRootElement)
-                throw new Exception("Bad document. Expected element: " + this.DefinitionRootElement); //LOCALIZEME
+                throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.DefinitionRootElement));
 
             var schemaXml = _reader.ReadOuterXml();
             XmlDocument doc = new XmlDocument();
@@ -166,7 +166,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Http
             this.FieldCount = _properties.Length;
 
             if (_reader.Name != this.ValuesRootElement)
-                throw new Exception("Bad document");
+                throw new Exception(Strings.ErrorBadDocument);
 
             _reader.Read();
 

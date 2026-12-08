@@ -637,7 +637,7 @@ namespace Maestro.Editors.LayerDefinition.Vector.Scales
                 var item = Maestro.Editors.Common.GenericItemSelectionDialog.SelectItem(null, dt2.ToString(), list.ToArray());
                 if (item != null)
                 {
-                    return $"'{item}'";
+                    return $"'{item}'"; //NOXLATE
                 }
                 return null;
             };

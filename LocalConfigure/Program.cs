@@ -45,11 +45,11 @@ namespace LocalConfigure
                 sb.Replace("%ADDINDIR%", addInPath);
 
                 File.WriteAllText(path, sb.ToString());
-                Console.WriteLine("Platform.ini created");
+                Console.WriteLine("Platform.ini created"); //NOXLATE
             }
             else
             {
-                Console.WriteLine("Platform.ini already exists. Nothing to do");
+                Console.WriteLine("Platform.ini already exists. Nothing to do"); //NOXLATE
             }
 
             if (File.Exists(providersPath))
@@ -61,7 +61,7 @@ namespace LocalConfigure
                 {
                     if (n.InnerText == "Maestro.Local")
                     {
-                        Console.WriteLine("ConnectionProviders.xml already has Maestro.Local registered. Nothing to do");
+                        Console.WriteLine("ConnectionProviders.xml already has Maestro.Local registered. Nothing to do"); //NOXLATE
                         return;
                     }
                 }
@@ -70,7 +70,7 @@ namespace LocalConfigure
                 root.InnerXml += Properties.Resources.ProviderEntry.Replace("%ADDINDIR%", addInPath);
 
                 doc.Save(providersPath);
-                Console.WriteLine("Maestro.Local registered in ConnectionProviders.xml");
+                Console.WriteLine("Maestro.Local registered in ConnectionProviders.xml"); //NOXLATE
             }
         }
     }

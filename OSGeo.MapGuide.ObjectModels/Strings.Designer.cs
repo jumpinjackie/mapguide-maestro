@@ -1176,5 +1176,23 @@ namespace OSGeo.MapGuide.ObjectModels {
                 return ResourceManager.GetString("WL_Label_ZoomSelection", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid resource identifier for this type of object: {0}.
+        /// </summary>
+        internal static string ErrorInvalidResourceIdentifierForType {
+            get {
+                return ResourceManager.GetString("ErrorInvalidResourceIdentifierForType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Root.
+        /// </summary>
+        internal static string RootFolderName {
+            get {
+                return ResourceManager.GetString("RootFolderName", resourceCulture);
+            }
+        }
     }
 }

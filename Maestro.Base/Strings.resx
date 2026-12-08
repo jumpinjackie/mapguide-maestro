@@ -1055,4 +1055,10 @@ Error message: {0}</value>
   <data name="WmsUnpublishConfirmTitle" xml:space="preserve">
     <value>Un-publish WMS Layer</value>
   </data>
+  <data name="WmsMetadataCleared" xml:space="preserve">
+    <value>WMS metadata cleared</value>
+  </data>
+  <data name="ToolbarResourceIdBar" xml:space="preserve">
+    <value>Resource ID Bar</value>
+  </data>
 </root>

@@ -96,7 +96,7 @@ namespace Maestro.Editors.FeatureSource.Providers.Odbc.SubEditors
                         //for both
                         fs.ApplyConnectionProperties(this.ConnectionProperties);
                         _service.SyncSessionCopy();
-                        MessageBox.Show("Credentials applied");
+                        MessageBox.Show(Strings.OdbcCredentialsApplied);
                     }
                 }
             }

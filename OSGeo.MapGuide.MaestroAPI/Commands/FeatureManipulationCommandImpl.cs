@@ -62,7 +62,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Commands
         protected void ValidateCoreParams()
         {
             if (this.Parent == null)
-                throw new InvalidOperationException("Null parent connection"); //LOCALIZEME
+                throw new InvalidOperationException("Null parent connection"); //NOXLATE
         }
     }
 

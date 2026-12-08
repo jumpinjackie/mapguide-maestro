@@ -316,8 +316,8 @@ namespace Maestro.Base.Services
 
             return new[]
             {
-                new PreviewUrl { Name = "React - Sidebar", Url = Template(baseUrl + "sidebar.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - AJAX Viewer", Url = Template(baseUrl + "index.html?resource={resource}&locale={locale}", resourceID, locale) }
+                new PreviewUrl { Name = "React - Sidebar", Url = Template(baseUrl + "sidebar.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - AJAX Viewer", Url = Template(baseUrl + "index.html?resource={resource}&locale={locale}", resourceID, locale) } //NOXLATE
             };
         }
 
@@ -334,13 +334,13 @@ namespace Maestro.Base.Services
 
             return new[]
             {
-                new PreviewUrl { Name = "React - Sidebar", Url = Template(baseUrl + "sidebar.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - AJAX Viewer", Url = Template(baseUrl + "index.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - Slate", Url = Template(baseUrl + "slate.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - TurquoiseYellow", Url = Template(baseUrl + "turquoiseyellow.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - Aqua", Url = Template(baseUrl + "aqua.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - Maroon", Url = Template(baseUrl + "maroon.html?resource={resource}&locale={locale}", resourceID, locale) },
-                new PreviewUrl { Name = "React - LimeGold", Url = Template(baseUrl + "limegold.html?resource={resource}&locale={locale}", resourceID, locale) }
+                new PreviewUrl { Name = "React - Sidebar", Url = Template(baseUrl + "sidebar.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - AJAX Viewer", Url = Template(baseUrl + "index.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - Slate", Url = Template(baseUrl + "slate.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - TurquoiseYellow", Url = Template(baseUrl + "turquoiseyellow.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - Aqua", Url = Template(baseUrl + "aqua.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - Maroon", Url = Template(baseUrl + "maroon.html?resource={resource}&locale={locale}", resourceID, locale) }, //NOXLATE
+                new PreviewUrl { Name = "React - LimeGold", Url = Template(baseUrl + "limegold.html?resource={resource}&locale={locale}", resourceID, locale) } //NOXLATE
             };
         }
     }

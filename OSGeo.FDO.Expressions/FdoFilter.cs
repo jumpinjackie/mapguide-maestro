@@ -126,7 +126,7 @@ namespace OSGeo.FDO.Expressions
                     case FdoTerminalNames.SearchCondition:
                         return FdoSearchCondition.ParseSearchNode(child);
                     default:
-                        throw new FdoParseException("Unknown terminal: " + child.Term.Name);
+                        throw new FdoParseException(string.Format(Strings.UnknownTerminal, child.Term.Name));
                 }
             }
         }

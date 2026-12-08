@@ -68,7 +68,7 @@ namespace OSGeo.MapGuide.ObjectModels.Common
                 if (this.ResourceId != "Library://")
                     return ResourceIdentifier.GetName(this.ResourceId);
                 else
-                    return "Root"; //LOCALIZE
+                    return Strings.RootFolderName;
             }
         }
 

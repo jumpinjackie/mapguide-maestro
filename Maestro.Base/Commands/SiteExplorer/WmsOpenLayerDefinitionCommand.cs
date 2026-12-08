@@ -44,7 +44,7 @@ namespace Maestro.Base.Commands.SiteExplorer
             {
                 var conn = connMgr.GetConnection(wmsLayer.ConnectionName);
                 var openMgr = ServiceRegistry.GetService<OpenResourceManager>();
-                var resourceId = $"Library://{wmsLayer.LayerName}.LayerDefinition";
+                var resourceId = $"Library://{wmsLayer.LayerName}.LayerDefinition"; //NOXLATE
                 if (openMgr.IsOpen(resourceId, conn))
                 {
                     openMgr.GetOpenEditor(resourceId, conn).Activate();

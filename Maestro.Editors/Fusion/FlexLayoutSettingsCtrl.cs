@@ -222,7 +222,7 @@ namespace Maestro.Editors.Fusion
                         var sb = new StringBuilder();
                         foreach (var ent in diag.ProjectionSet.Projection)
                         {
-                            sb.Append($"<Projection epsg=\"{ent.epsg}\">{ent.Value}</Projection>");
+                            sb.Append($"<Projection epsg=\"{ent.epsg}\">{ent.Value}</Projection>"); //NOXLATE
                         }
                         el.InnerXml = sb.ToString();
                         OnResourceChanged();
@@ -254,7 +254,7 @@ namespace Maestro.Editors.Fusion
                         var sb = new StringBuilder();
                         foreach (var ent in diag.Settings.Setting)
                         {
-                            sb.Append($"<Setting name=\"{ent.Name}\" value=\"{ent.Value}\" />");
+                            sb.Append($"<Setting name=\"{ent.Name}\" value=\"{ent.Value}\" />"); //NOXLATE
                         }
                         el.InnerXml = sb.ToString();
                         OnResourceChanged();

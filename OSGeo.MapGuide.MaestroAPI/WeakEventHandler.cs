@@ -112,7 +112,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                 else
                 {
                     m_cleanup(m_proxyHandler);
-                    System.Diagnostics.Debug.WriteLine("Cleanup event handler");
+                    System.Diagnostics.Debug.WriteLine("Cleanup event handler"); //NOXLATE
                 }
             }
         }

@@ -330,7 +330,7 @@ namespace Maestro.Editors.Common
         {
             if (!string.IsNullOrEmpty(op))
             {
-                string exprText = $"<geometry property> {op} GeomFromText('<FGF geometry text>')"; //LOCALIZEME
+                string exprText = $"<geometry property> {op} GeomFromText('<FGF geometry text>')"; //NOXLATE
                 InsertText(exprText);
             }
         }
@@ -858,7 +858,7 @@ namespace Maestro.Editors.Common
             using (new WaitCursor(this))
             {
                 string filter = null;
-                var expr = $"UNIQUE({ColumnName.Text})";
+                var expr = $"UNIQUE({ColumnName.Text})"; //NOXLATE
                 bool bFallback = false;
                 ColumnValue.Items.Clear();
                 ColumnValue.Tag = null;

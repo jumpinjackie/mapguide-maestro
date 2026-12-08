@@ -96,25 +96,25 @@ namespace MaestroAPITests
 
         public static void PrintSummary()
         {
-            Console.WriteLine("********************** Test Settings *************************");
-            Console.WriteLine("LocalNativeConfigFile                = {0}", TestEnvironment.LocalNativeConfigFile);
-            Console.WriteLine("LocalNativeUsername                  = {0}", TestEnvironment.LocalNativeUsername);
-            Console.WriteLine("LocalNativePassword                  = {0}", TestEnvironment.LocalNativePassword);
-            Console.WriteLine("LocalConfigFile                      = {0}", TestEnvironment.LocalConfigFile);
-            Console.WriteLine("HttpUrl                              = {0}", TestEnvironment.HttpUrl);
-            Console.WriteLine("HttpUsername                         = {0}", TestEnvironment.HttpUsername);
-            Console.WriteLine("HttpPassword                         = {0}", TestEnvironment.HttpPassword);
-            Console.WriteLine("********************** Test Control **************************");
-            Console.WriteLine("IgnoreExpressionTests                = {0}", TestControl.IgnoreExpressionTests);
-            Console.WriteLine("IgnoreFeatureReaderTests             = {0}", TestControl.IgnoreFeatureReaderTests);
-            Console.WriteLine("IgnoreHttpConnectionTests            = {0}", TestControl.IgnoreHttpConnectionTests);
-            Console.WriteLine("IgnoreHttpSiteTests                  = {0}", TestControl.IgnoreHttpSiteTests);
-            Console.WriteLine("IgnoreHttpRuntimeMapTests            = {0}", TestControl.IgnoreHttpRuntimeMapTests);
-            Console.WriteLine("IgnoreLocalRuntimeMapTests           = {0}", TestControl.IgnoreLocalRuntimeMapTests);
-            Console.WriteLine("IgnoreLocalNativeRuntimeMapTests     = {0}", TestControl.IgnoreLocalNativeRuntimeMapTests);
-            Console.WriteLine("IgnoreLocalNativePerformanceTests    = {0}", TestControl.IgnoreLocalNativePerformanceTests);
-            Console.WriteLine("IgnoreLocalNativeFeatureTests        = {0}", TestControl.IgnoreLocalNativeFeatureTests);
-            Console.WriteLine("IgnoreLocalFeatureTests              = {0}", TestControl.IgnoreLocalFeatureTests);
+            Console.WriteLine("********************** Test Settings *************************"); //NOXLATE
+            Console.WriteLine("LocalNativeConfigFile                = {0}", TestEnvironment.LocalNativeConfigFile); //NOXLATE
+            Console.WriteLine("LocalNativeUsername                  = {0}", TestEnvironment.LocalNativeUsername); //NOXLATE
+            Console.WriteLine("LocalNativePassword                  = {0}", TestEnvironment.LocalNativePassword); //NOXLATE
+            Console.WriteLine("LocalConfigFile                      = {0}", TestEnvironment.LocalConfigFile); //NOXLATE
+            Console.WriteLine("HttpUrl                              = {0}", TestEnvironment.HttpUrl); //NOXLATE
+            Console.WriteLine("HttpUsername                         = {0}", TestEnvironment.HttpUsername); //NOXLATE
+            Console.WriteLine("HttpPassword                         = {0}", TestEnvironment.HttpPassword); //NOXLATE
+            Console.WriteLine("********************** Test Control **************************"); //NOXLATE
+            Console.WriteLine("IgnoreExpressionTests                = {0}", TestControl.IgnoreExpressionTests); //NOXLATE
+            Console.WriteLine("IgnoreFeatureReaderTests             = {0}", TestControl.IgnoreFeatureReaderTests); //NOXLATE
+            Console.WriteLine("IgnoreHttpConnectionTests            = {0}", TestControl.IgnoreHttpConnectionTests); //NOXLATE
+            Console.WriteLine("IgnoreHttpSiteTests                  = {0}", TestControl.IgnoreHttpSiteTests); //NOXLATE
+            Console.WriteLine("IgnoreHttpRuntimeMapTests            = {0}", TestControl.IgnoreHttpRuntimeMapTests); //NOXLATE
+            Console.WriteLine("IgnoreLocalRuntimeMapTests           = {0}", TestControl.IgnoreLocalRuntimeMapTests); //NOXLATE
+            Console.WriteLine("IgnoreLocalNativeRuntimeMapTests     = {0}", TestControl.IgnoreLocalNativeRuntimeMapTests); //NOXLATE
+            Console.WriteLine("IgnoreLocalNativePerformanceTests    = {0}", TestControl.IgnoreLocalNativePerformanceTests); //NOXLATE
+            Console.WriteLine("IgnoreLocalNativeFeatureTests        = {0}", TestControl.IgnoreLocalNativeFeatureTests); //NOXLATE
+            Console.WriteLine("IgnoreLocalFeatureTests              = {0}", TestControl.IgnoreLocalFeatureTests); //NOXLATE
         }
 
         static readonly object initLock = new object();

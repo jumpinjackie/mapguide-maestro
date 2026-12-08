@@ -205,7 +205,7 @@ namespace Maestro.Editors.Generic
             set
             {
                 if (Array.IndexOf<string>(_resTypes, value) < 0)
-                    throw new InvalidOperationException("Cannot use specified resource type as filter: " + value); //LOCALIZE
+                    throw new InvalidOperationException("Cannot use specified resource type as filter: " + value); //NOXLATE
 
                 cmbResourceFilter.SelectedItem = value;
             }
@@ -221,7 +221,7 @@ namespace Maestro.Editors.Generic
             set
             {
                 if (value && this.SelectFoldersOnly)
-                    throw new InvalidOperationException("Cannot specify a filter when SelectFoldersOnly is true"); //LOCALIZE
+                    throw new InvalidOperationException("Cannot specify a filter when SelectFoldersOnly is true"); //NOXLATE
                 cmbResourceFilter.Visible = value; lblFilter.Visible = value;
             }
         }
@@ -236,7 +236,7 @@ namespace Maestro.Editors.Generic
             set
             {
                 if (_resourceMode && value)
-                    throw new InvalidOperationException("Cannot specify to select folders when dialog is initialized with a resource filter"); //LOCALIZE
+                    throw new InvalidOperationException("Cannot specify to select folders when dialog is initialized with a resource filter"); //NOXLATE
 
                 if (value)
                     this.UseFilter = false;

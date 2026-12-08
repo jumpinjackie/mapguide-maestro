@@ -44,6 +44,6 @@ namespace Maestro.Editors
 
         public string Url { get; set; }
 
-        public string Display => $"{Name} - {Url}";
+        public string Display => string.Format(Strings.PreviewUrlDisplayFormat, Name, Url);
     }
 }

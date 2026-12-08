@@ -74,7 +74,7 @@ namespace RtMapInspector
         {
             private readonly RuntimeMap _map;
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public string Name
             {
@@ -82,7 +82,7 @@ namespace RtMapInspector
                 set { _map.Name = value; }
             }
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public Color BackgroundColor
             {
@@ -90,7 +90,7 @@ namespace RtMapInspector
                 set { _map.BackgroundColor = value; }
             }
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public int DisplayDpi
             {
@@ -98,7 +98,7 @@ namespace RtMapInspector
                 set { _map.DisplayDpi = value; }
             }
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public int DisplayHeight
             {
@@ -106,7 +106,7 @@ namespace RtMapInspector
                 set { _map.DisplayWidth = value; }
             }
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public int DisplayWidth
             {
@@ -114,7 +114,7 @@ namespace RtMapInspector
                 set { _map.DisplayWidth = value; }
             }
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public string ResourceId
             {
@@ -122,27 +122,27 @@ namespace RtMapInspector
                 set { _map.ResourceID = value; }
             }
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public string ObjectId => _map.ObjectId;
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public string CoordinateSystem => _map.CoordinateSystem;
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public double MetersPerUnit => _map.MetersPerUnit;
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public PointDecorator ViewCenter => new PointDecorator(_map.ViewCenter);
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public double ViewScale => _map.ViewScale;
 
-            [Category("Map Properties")]
+            [Category(PropertyCategories.MapProperties)]
             [ReadOnly(true)]
             public BoxDecorator DataExtent => new BoxDecorator(_map.DataExtent);
 
@@ -161,7 +161,7 @@ namespace RtMapInspector
                 _group = group;
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public bool ExpandInLegend
             {
@@ -169,7 +169,7 @@ namespace RtMapInspector
                 set { _group.ExpandInLegend = value; }
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public string Group
             {
@@ -177,7 +177,7 @@ namespace RtMapInspector
                 set { _group.Group = value; }
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public string LegendLabel
             {
@@ -185,7 +185,7 @@ namespace RtMapInspector
                 set { _group.LegendLabel = value; }
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public string Name
             {
@@ -193,14 +193,14 @@ namespace RtMapInspector
                 set { _group.Name = value; }
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public string ObjectId
             {
                 get { return _group.ObjectId; }
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public bool ShowInLegend
             {
@@ -208,11 +208,11 @@ namespace RtMapInspector
                 set { _group.ShowInLegend = value; }
             }
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public int Type => _group.Type;
 
-            [Category("Group properties")]
+            [Category(PropertyCategories.GroupProperties)]
             [ReadOnly(true)]
             public bool Visible
             {
@@ -230,11 +230,11 @@ namespace RtMapInspector
                 _layer = layer;
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public double DisplayOrder => _layer.DisplayOrder;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public bool ExpandInLegend
             {
@@ -242,19 +242,19 @@ namespace RtMapInspector
                 set { _layer.ExpandInLegend = value; }
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string FeatureSourceID => _layer.FeatureSourceID;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string Filter => _layer.Filter;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string GeometryPropertyName => _layer.GeometryPropertyName;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string Group
             {
@@ -262,19 +262,19 @@ namespace RtMapInspector
                 set { _layer.Group = value; }
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public bool HasTooltips => _layer.HasTooltips;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
-            public string[] IdentityProperties => _layer.IdentityProperties.Select(p => $"{p.Name} ({p.Type.FullName})").ToArray();
+            public string[] IdentityProperties => _layer.IdentityProperties.Select(p => $"{p.Name} ({p.Type.FullName})").ToArray(); //NOXLATE
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string LayerDefinition => _layer.LayerDefinitionID;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string LegendLabel
             {
@@ -282,7 +282,7 @@ namespace RtMapInspector
                 set { _layer.LegendLabel = value; }
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string Name
             {
@@ -290,27 +290,27 @@ namespace RtMapInspector
                 set { _layer.Name = value; }
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public bool NeedsRefresh => _layer.NeedsRefresh;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string ObjectId => _layer.ObjectId;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string FeatureClass => _layer.QualifiedClassName;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
-            public string[] ScaleRanges => _layer.ScaleRanges.Select(s => $"{s.MinScale} : {s.MaxScale}").ToArray();
+            public string[] ScaleRanges => _layer.ScaleRanges.Select(s => string.Format(Strings.ScaleRangeFormat, s.MinScale, s.MaxScale)).ToArray();
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public string SchemaName => _layer.SchemaName;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public bool Selectable
             {
@@ -318,7 +318,7 @@ namespace RtMapInspector
                 set { _layer.Selectable = value; }
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public bool ShowInLegend
             {
@@ -326,11 +326,11 @@ namespace RtMapInspector
                 set { _layer.ShowInLegend = value; }
             }
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public int Type => _layer.Type;
 
-            [Category("Layer Properties")]
+            [Category(PropertyCategories.LayerProperties)]
             [ReadOnly(true)]
             public bool Visible
             {
@@ -477,7 +477,7 @@ namespace RtMapInspector
                     for (int i = 0; i < sel.Count; i++)
                     {
                         var rtLayer = sel[i].Layer;
-                        var node = new TreeNode($"{rtLayer.Name} ({sel[i].Count} objects selected)"); //LOCALIZEME
+                        var node = new TreeNode(string.Format(Strings.NodeSelectionLabel, rtLayer.Name, sel[i].Count));
                         node.Tag = new LayerDecorator(rtLayer);
                         node.ImageIndex = node.SelectedImageIndex = IDX_LAYER;
                         trvSelection.Nodes.Add(node);

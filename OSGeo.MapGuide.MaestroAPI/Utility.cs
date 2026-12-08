@@ -386,7 +386,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                 }
 
                 //if (!rewound)
-                //    throw new InvalidOperationException("Could not rewind the source stream. Most likely the source stream does not support seeking or rewinding"); //LOCALIZEME
+                //    throw new InvalidOperationException("Could not rewind the source stream. Most likely the source stream does not support seeking or rewinding"); //NOXLATE
             }
 
             source.CopyTo(target);

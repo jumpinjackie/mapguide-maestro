@@ -40,7 +40,7 @@ namespace MpuCalc
                     if (Directory.Exists(dictionaryDir))
                         Environment.SetEnvironmentVariable("MENTOR_DICTIONARY_PATH", dictionaryDir, EnvironmentVariableTarget.Process);
                     else
-                        Console.WriteLine("Error: Could not find CS-Map dictionary path");
+                        Console.WriteLine("Error: Could not find CS-Map dictionary path"); //NOXLATE
                 }
 
                 MgCoordinateSystemFactory csFact = null;
@@ -69,7 +69,7 @@ namespace MpuCalc
             }
             else
             {
-                Console.WriteLine("Error: Insufficient arguments. Usage: MpuCalc.exe [Coord sys WKT]");
+                Console.WriteLine("Error: Insufficient arguments. Usage: MpuCalc.exe [Coord sys WKT]"); //NOXLATE
             }
         }
     }

@@ -103,10 +103,10 @@ namespace OSGeo.MapGuide.MaestroAPI.Commands
         public string[] Execute(string resourceID, OSGeo.MapGuide.MaestroAPI.LengthyOperationProgressCallBack callback)
         {
             if (!ResourceIdentifier.Validate(this.ResourceID))
-                throw new ArgumentException("Invalid resource id: " + this.ResourceID);
+                throw new ArgumentException(string.Format(Strings.ErrorInvalidResourceId, this.ResourceID));
 
             if (ResourceIdentifier.GetResourceTypeAsString(this.ResourceID) != ResourceTypes.LoadProcedure.ToString())
-                throw new ArgumentException("Not a load procedure resource id: " + this.ResourceID);
+                throw new ArgumentException(string.Format(Strings.ErrorNotLoadProcedureResourceId, this.ResourceID));
 
             ILoadProcedure proc = (ILoadProcedure)this.Parent.ResourceService.GetResource(resourceID);
             return Execute(proc, callback);

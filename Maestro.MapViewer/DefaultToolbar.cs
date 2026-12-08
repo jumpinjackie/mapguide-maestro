@@ -43,42 +43,42 @@ namespace Maestro.MapViewer
             this.GripStyle = ToolStripGripStyle.Visible;
             this.ZoomIn = new ToolStripButton(string.Empty, Properties.Resources.zoom_in_fixed, OnZoomIn)
             {
-                ToolTipText = Properties.Resources.TextZoomIn,
+                ToolTipText = Strings.TextZoomIn,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.ZoomOut = new ToolStripButton(string.Empty, Properties.Resources.zoom_out_fixed, OnZoomOut)
             {
-                ToolTipText = Properties.Resources.TextZoomOut,
+                ToolTipText = Strings.TextZoomOut,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.ZoomExtents = new ToolStripButton(string.Empty, Properties.Resources.zoom_full, OnZoomExtents)
             {
-                ToolTipText = Properties.Resources.TextZoomExtents,
+                ToolTipText = Strings.TextZoomExtents,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.SelectTool = new ToolStripButton(string.Empty, Properties.Resources.select_features, OnSelect)
             {
-                ToolTipText = Properties.Resources.TextSelect,
+                ToolTipText = Strings.TextSelect,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.Pan = new ToolStripButton(string.Empty, Properties.Resources.icon_pan, OnPan)
             {
-                ToolTipText = Properties.Resources.TextPan,
+                ToolTipText = Strings.TextPan,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.ClearSelection = new ToolStripButton(string.Empty, Properties.Resources.select_clear, OnClearSelection)
             {
-                ToolTipText = Properties.Resources.TextClearSelection,
+                ToolTipText = Strings.TextClearSelection,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.RefreshMap = new ToolStripButton(string.Empty, Properties.Resources.view_refresh, OnRefreshMap)
             {
-                ToolTipText = Properties.Resources.TextRefreshMap,
+                ToolTipText = Strings.TextRefreshMap,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
-            this.ToggleTooltips = new ToolStripButton(Properties.Resources.TextDisableTooltips, Properties.Resources.ui_tooltip_balloon_bottom, OnToggleTooltips)
+            this.ToggleTooltips = new ToolStripButton(Strings.TextDisableTooltips, Properties.Resources.ui_tooltip_balloon_bottom, OnToggleTooltips)
             {
-                ToolTipText = Properties.Resources.TextDisableTooltips,
+                ToolTipText = Strings.TextDisableTooltips,
                 DisplayStyle = ToolStripItemDisplayStyle.ImageAndText
             };
             this.Loading = new ToolStripButton(string.Empty, Properties.Resources.icon_loading)
@@ -89,17 +89,17 @@ namespace Maestro.MapViewer
             };
             this.SelectPolygon = new ToolStripButton(string.Empty, Properties.Resources.select_polygon, OnSelectPolygon)
             {
-                ToolTipText = Properties.Resources.TextSelectPolygon,
+                ToolTipText = Strings.TextSelectPolygon,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.SelectRadius = new ToolStripButton(string.Empty, Properties.Resources.select_radius, OnSelectRadius)
             {
-                ToolTipText = Properties.Resources.TextSelectRadius,
+                ToolTipText = Strings.TextSelectRadius,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
             this.CopyMap = new ToolStripButton(string.Empty, Properties.Resources.edit_copy, OnCopyMap)
             {
-                ToolTipText = Properties.Resources.TextCopyMap,
+                ToolTipText = Strings.TextCopyMap,
                 DisplayStyle = ToolStripItemDisplayStyle.Image
             };
 
@@ -130,7 +130,7 @@ namespace Maestro.MapViewer
         /// <value>
         /// The zoom out mode.
         /// </value>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The behaviour of the zoom out command")]
         [DefaultValue(ZoomOutMode.ClickToZoom)]
         public ZoomOutMode ZoomOutMode
@@ -144,7 +144,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the viewer this toolbar is associated with
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The map viewer component this toolbar will control")]
         public IMapViewer Viewer
         {
@@ -310,13 +310,13 @@ namespace Maestro.MapViewer
 
             if (_viewer.FeatureTooltipsEnabled)
             {
-                this.ToggleTooltips.Text = Properties.Resources.TextDisableTooltips;
-                this.ToggleTooltips.ToolTipText = Properties.Resources.TooltipDisableTooltips;
+                this.ToggleTooltips.Text = Strings.TextDisableTooltips;
+                this.ToggleTooltips.ToolTipText = Strings.TooltipDisableTooltips;
             }
             else
             {
-                this.ToggleTooltips.Text = Properties.Resources.TextEnableTooltips;
-                this.ToggleTooltips.ToolTipText = Properties.Resources.TooltipEnableTooltips;
+                this.ToggleTooltips.Text = Strings.TextEnableTooltips;
+                this.ToggleTooltips.ToolTipText = Strings.TooltipEnableTooltips;
             }
         }
 

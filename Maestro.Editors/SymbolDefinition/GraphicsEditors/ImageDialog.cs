@@ -222,7 +222,7 @@ namespace Maestro.Editors.SymbolDefinition.GraphicsEditors
             var result = GenericItemSelectionDialog.SelectItem(null, null, items.ToArray());
             if (result != null)
             {
-                txtResData.Text = $"'{result}'"; //To avoid Expression Engine invocation
+                txtResData.Text = $"'{result}'"; //To avoid Expression Engine invocation //NOXLATE
             }
         }
 

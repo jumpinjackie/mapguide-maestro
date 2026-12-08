@@ -465,5 +465,23 @@ namespace Maestro.AddInManager {
                 return ResourceManager.GetString("TitleWebsite", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The package may only contain one .addin file..
+        /// </summary>
+        internal static string AddInManager_ErrorMultipleAddInFiles {
+            get {
+                return ResourceManager.GetString("AddInManager.ErrorMultipleAddInFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The package must contain one .addin file..
+        /// </summary>
+        internal static string AddInManager_ErrorNoAddInFile {
+            get {
+                return ResourceManager.GetString("AddInManager.ErrorNoAddInFile", resourceCulture);
+            }
+        }
     }
 }

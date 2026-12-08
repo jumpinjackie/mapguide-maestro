@@ -130,15 +130,6 @@
   <data name="control_180" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\control-180.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="CountFormat" xml:space="preserve">
-    <value>{0} features in layer</value>
-  </data>
-  <data name="DefaultLayerTooltip" xml:space="preserve">
-    <value>Name: {1}{0}Feature Source: {2}{0}Feature Class: {3}</value>
-  </data>
-  <data name="DrawingLayerTooltip" xml:space="preserve">
-    <value>Name: {1}{0}Feature Source: {2}</value>
-  </data>
   <data name="edit_copy" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\edit-copy.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -286,126 +277,6 @@
   <data name="select_zoom" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\select-zoom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="TextClearSelection" xml:space="preserve">
-    <value>Clear Selection</value>
-  </data>
-  <data name="TextCopyMap" xml:space="preserve">
-    <value>Copy map to clipboard</value>
-  </data>
-  <data name="TextDigitizeCircle" xml:space="preserve">
-    <value>Digitize Circle</value>
-  </data>
-  <data name="TextDigitizeLine" xml:space="preserve">
-    <value>Digitize Line</value>
-  </data>
-  <data name="TextDigitizeLineString" xml:space="preserve">
-    <value>Digitize Line String</value>
-  </data>
-  <data name="TextDigitizePoint" xml:space="preserve">
-    <value>Digitize Point</value>
-  </data>
-  <data name="TextDigitizePolygon" xml:space="preserve">
-    <value>Digitize Polygon</value>
-  </data>
-  <data name="TextDigitizeRectangle" xml:space="preserve">
-    <value>Digitize Rectangle</value>
-  </data>
-  <data name="TextDisableTooltips" xml:space="preserve">
-    <value>Disable Tooltips</value>
-  </data>
-  <data name="TextEnableTooltips" xml:space="preserve">
-    <value>Enable Tooltips</value>
-  </data>
-  <data name="TextExitApplication" xml:space="preserve">
-    <value>Exit</value>
-  </data>
-  <data name="TextLoadPackage" xml:space="preserve">
-    <value>Load Package</value>
-  </data>
-  <data name="TextNoSelection" xml:space="preserve">
-    <value>Nothing is selected</value>
-  </data>
-  <data name="TextOptionsSaved" xml:space="preserve">
-    <value>Options Saved</value>
-  </data>
-  <data name="TextPackageLoaded" xml:space="preserve">
-    <value>Package Loaded</value>
-  </data>
-  <data name="TextPan" xml:space="preserve">
-    <value>Pan</value>
-  </data>
-  <data name="TextPlotToDwf" xml:space="preserve">
-    <value>Plot to DWF</value>
-  </data>
-  <data name="TextPrint" xml:space="preserve">
-    <value>Print</value>
-  </data>
-  <data name="TextRefreshMap" xml:space="preserve">
-    <value>Refresh Map</value>
-  </data>
-  <data name="TextScale" xml:space="preserve">
-    <value>Scale</value>
-  </data>
-  <data name="TextSelect" xml:space="preserve">
-    <value>Select</value>
-  </data>
-  <data name="TextSelectPolygon" xml:space="preserve">
-    <value>Select Polygon</value>
-  </data>
-  <data name="TextSelectRadius" xml:space="preserve">
-    <value>Select Radius</value>
-  </data>
-  <data name="TextTaskPane" xml:space="preserve">
-    <value>Task Pane</value>
-  </data>
-  <data name="TextViewerOptions" xml:space="preserve">
-    <value>Viewer Options</value>
-  </data>
-  <data name="TextZoomExtents" xml:space="preserve">
-    <value>Zoom Extents</value>
-  </data>
-  <data name="TextZoomIn" xml:space="preserve">
-    <value>Zoom In</value>
-  </data>
-  <data name="TextZoomNext" xml:space="preserve">
-    <value>Zoom Next</value>
-  </data>
-  <data name="TextZoomOut" xml:space="preserve">
-    <value>Zoom Out</value>
-  </data>
-  <data name="TextZoomPrevious" xml:space="preserve">
-    <value>Zoom Previous</value>
-  </data>
-  <data name="TextZoomToSelection" xml:space="preserve">
-    <value>Zoom to Selection</value>
-  </data>
-  <data name="ThemedLayerTooltip" xml:space="preserve">
-    <value>Name: {1}{0}Feature Source: {2}{0}Feature Class: {3}{0}Number of Rules: {4}</value>
-  </data>
-  <data name="TitleBuffer" xml:space="preserve">
-    <value>Buffer</value>
-  </data>
-  <data name="TitleMeasure" xml:space="preserve">
-    <value>Measure</value>
-  </data>
-  <data name="TitlePrintSettings" xml:space="preserve">
-    <value>Print Settings</value>
-  </data>
-  <data name="TitleQuery" xml:space="preserve">
-    <value>Query</value>
-  </data>
-  <data name="TitleTheme" xml:space="preserve">
-    <value>Theme</value>
-  </data>
-  <data name="TitleViewerOptions" xml:space="preserve">
-    <value>Viewer Options</value>
-  </data>
-  <data name="TooltipDisableTooltips" xml:space="preserve">
-    <value>Tooltips are enabled. Click to disable</value>
-  </data>
-  <data name="TooltipEnableTooltips" xml:space="preserve">
-    <value>Tooltips are disabled. Click to enable</value>
-  </data>
   <data name="ui_tooltip_balloon_bottom" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ui-tooltip-balloon-bottom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -444,35 +315,5 @@
   </data>
   <data name="zoomout" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\zoomout.cur;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="TextSelectedFeatures" xml:space="preserve">
-    <value>{0} features selected</value>
-  </data>
-  <data name="TextCoordinatePosition" xml:space="preserve">
-    <value>X: {0:0.0000000}, Y: {1:0.0000000}</value>
-  </data>
-  <data name="CircleDigitizationPrompt" xml:space="preserve">
-    <value>Click to finish</value>
-  </data>
-  <data name="GeneralDigitizationInstructions" xml:space="preserve">
-    <value>Press ESC to cancel</value>
-  </data>
-  <data name="LineDigitizationPrompt" xml:space="preserve">
-    <value>Click to finish</value>
-  </data>
-  <data name="LineStringDigitizationPrompt" xml:space="preserve">
-    <value>Click again to add a new vertex.\nDouble-click to finish</value>
-  </data>
-  <data name="MultiSegmentDigitzationInstructions" xml:space="preserve">
-    <value>Press Ctrl-Z to undo last point.\nPress ESC to cancel</value>
-  </data>
-  <data name="PointDigitizationPrompt" xml:space="preserve">
-    <value>Click to finish</value>
-  </data>
-  <data name="PolygonDigitizationPrompt" xml:space="preserve">
-    <value>Click again to add a new vertex.\nDouble-click to finish</value>
-  </data>
-  <data name="RectangleDigitizationPrompt" xml:space="preserve">
-    <value>Click to finish</value>
   </data>
 </root>

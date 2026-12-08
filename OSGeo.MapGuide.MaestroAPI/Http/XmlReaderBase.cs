@@ -97,13 +97,13 @@ namespace OSGeo.MapGuide.MaestroAPI.Http
             //SelectAggregate responses start with PropertySet
             _reader.Read();
             if (_reader.Name != "xml")
-                throw new Exception("Bad document. Expected xml prolog"); //LOCALIZEME
+                throw new Exception(Strings.ErrorBadDocumentExpectedXmlProlog);
             _reader.Read();
             if (_reader.Name != this.ResponseRootElement)
-                throw new Exception("Bad document. Expected element: " + this.ResponseRootElement); //LOCALIZEME
+                throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.ResponseRootElement));
             _reader.Read();
             if (_reader.Name != this.DefinitionRootElement)
-                throw new Exception("Bad document. Expected element: " + this.DefinitionRootElement); //LOCALIZEME
+                throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.DefinitionRootElement));
 
             List<XmlProperty> properties = new List<XmlProperty>();
 
@@ -114,15 +114,15 @@ namespace OSGeo.MapGuide.MaestroAPI.Http
             foreach (XmlNode def in headerDoc.FirstChild.ChildNodes)
             {
                 if (def.Name != this.DefinitionChildElement)
-                    throw new Exception("Bad document. Expected element: " + this.DefinitionChildElement); //LOCALIZEME
+                    throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.DefinitionChildElement));
 
                 var n = def[this.DefinitionChildNameElement];
                 var t = def[this.DefinitionChildTypeElement];
 
                 if (n == null)
-                    throw new Exception("Bad document. Expected element: " + this.DefinitionChildNameElement); //LOCALIZEME
+                    throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.DefinitionChildNameElement));
                 if (t == null)
-                    throw new Exception("Bad document. Expected element: " + this.DefinitionChildTypeElement); //LOCALIZEME
+                    throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.DefinitionChildTypeElement));
 
                 properties.Add(new XmlProperty(n.InnerText, GetPropertyValueType(t.InnerText)));
             }
@@ -132,11 +132,11 @@ namespace OSGeo.MapGuide.MaestroAPI.Http
             {
                 _reader.Read();
                 if (_reader.Name != this.DefinitionChildNameElement)
-                    throw new Exception("Bad document. Expected element: " + this.DefinitionChildNameElement); //LOCALIZEME
+                    throw new Exception(string.Format(Strings.ErrorBadDocumentExpectedElement, this.DefinitionChildNameElement));
                 string name = _reader.ReadInnerXml();
                 _reader.Read();
                 if (_reader.Name != this.DefinitionChildTypeElement)
-                    throw new Exception("Bad document. Expected element: " + this.DefinitionChildTypeElement);
+                    throw new Exception("Bad document. Expected element: " + this.DefinitionChildTypeElement); //NOXLATE
                 string type = _reader.ReadInnerXml();
             }*/
 
@@ -149,7 +149,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Http
             this.FieldCount = _properties.Length;
 
             if (_reader.Name != this.ValuesRootElement)
-                throw new Exception("Bad document");
+                throw new Exception(Strings.ErrorBadDocument);
 
             _reader.Read();
 

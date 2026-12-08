@@ -117,7 +117,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
                     return typeof(byte[]);
 
                 default:
-                    throw new Exception($"Failed to find type for: {MgType.ToString()}"); //LOCALIZEME
+                    throw new Exception($"Failed to find type for: {MgType.ToString()}"); //NOXLATE
             }
         }
 
@@ -146,7 +146,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
                 return Color.FromArgb(r, g, b);
             }
             else
-                throw new Exception("Bad HTML color: \"" + color + "\"");
+                throw new Exception("Bad HTML color: \"" + color + "\""); //NOXLATE
         }
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native
             else if (type == typeof(byte[]))
                 return MgPropertyType.Blob;
 
-            throw new Exception($"Failed to find type for: {type.FullName.ToString()}"); //LOCALIZEME
+            throw new Exception($"Failed to find type for: {type.FullName.ToString()}"); //NOXLATE
         }
 
         public static ClassDefinition ConvertClassDefinition(MgClassDefinition mgClass)

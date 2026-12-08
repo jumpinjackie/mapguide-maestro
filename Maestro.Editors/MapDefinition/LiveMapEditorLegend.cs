@@ -348,7 +348,7 @@ namespace Maestro.Editors.MapDefinition
 
         internal void HandleDragEnter(DragEventArgs e)
         {
-            Trace.TraceInformation("HandleDragEnter(e)");
+            Trace.TraceInformation("HandleDragEnter(e)"); //NOXLATE
         }
 
         internal void HandleItemDrag(ItemDragEventArgs e)

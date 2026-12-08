@@ -64,7 +64,7 @@ namespace Maestro.Base.Commands.SiteExplorer
 
                             foreach (var group in tsd.BaseMapLayerGroups)
                             {
-                                var urlTemplate = baseUrl + $"mapagent/mapagent.fcgi?OPERATION=GETTILEIMAGE&VERSION=1.2.0&CLIENTAGENT={agent}&USERNAME=Anonymous&MAPDEFINITION={it.ResourceId}&BASEMAPLAYERGROUPNAME={group.Name}&TILECOL={{y}}&TILEROW={{x}}&SCALEINDEX={{z}}";
+                                var urlTemplate = baseUrl + $"mapagent/mapagent.fcgi?OPERATION=GETTILEIMAGE&VERSION=1.2.0&CLIENTAGENT={agent}&USERNAME=Anonymous&MAPDEFINITION={it.ResourceId}&BASEMAPLAYERGROUPNAME={group.Name}&TILECOL={{y}}&TILEROW={{x}}&SCALEINDEX={{z}}"; //NOXLATE
                                 urls[group.Name] = urlTemplate;
                             }
 

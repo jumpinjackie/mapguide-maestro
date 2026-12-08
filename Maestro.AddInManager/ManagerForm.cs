@@ -881,7 +881,7 @@ namespace Maestro.AddInManager
             this.installButton.Name = "installButton";
             this.installButton.Size = new System.Drawing.Size(93, 23);
             this.installButton.TabIndex = 1;
-            this.installButton.Text = "Install AddIn";
+            this.installButton.Text = Strings.AddInManager_InstallButton;
             this.installButton.UseCompatibleTextRendering = true;
             this.installButton.UseVisualStyleBackColor = true;
             this.installButton.Click += new System.EventHandler(this.InstallButtonClick);
@@ -893,7 +893,7 @@ namespace Maestro.AddInManager
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(75, 23);
             this.closeButton.TabIndex = 2;
-            this.closeButton.Text = "Close";
+            this.closeButton.Text = Strings.TextClose;
             this.closeButton.UseCompatibleTextRendering = true;
             this.closeButton.UseVisualStyleBackColor = true;
             this.closeButton.Click += new System.EventHandler(this.CloseButtonClick);
@@ -904,7 +904,7 @@ namespace Maestro.AddInManager
             this.showPreinstalledAddInsCheckBox.Name = "showPreinstalledAddInsCheckBox";
             this.showPreinstalledAddInsCheckBox.Size = new System.Drawing.Size(169, 24);
             this.showPreinstalledAddInsCheckBox.TabIndex = 0;
-            this.showPreinstalledAddInsCheckBox.Text = "Show preinstalled AddIns";
+            this.showPreinstalledAddInsCheckBox.Text = Strings.AddInManager_ShowPreinstalledAddIns;
             this.showPreinstalledAddInsCheckBox.UseCompatibleTextRendering = true;
             this.showPreinstalledAddInsCheckBox.UseVisualStyleBackColor = true;
             this.showPreinstalledAddInsCheckBox.CheckedChanged += new System.EventHandler(this.ShowPreinstalledAddInsCheckBoxCheckedChanged);
@@ -943,7 +943,7 @@ namespace Maestro.AddInManager
             this.actionGroupBox.Size = new System.Drawing.Size(208, 322);
             this.actionGroupBox.TabIndex = 0;
             this.actionGroupBox.TabStop = false;
-            this.actionGroupBox.Text = "actionGroupBox";
+            this.actionGroupBox.Text = "actionGroupBox"; //NOXLATE
             this.actionGroupBox.UseCompatibleTextRendering = true;
             //
             // actionFlowLayoutPanel
@@ -969,7 +969,7 @@ namespace Maestro.AddInManager
             this.actionDescription.Name = "actionDescription";
             this.actionDescription.Size = new System.Drawing.Size(90, 18);
             this.actionDescription.TabIndex = 0;
-            this.actionDescription.Text = "actionDescription";
+            this.actionDescription.Text = "actionDescription"; //NOXLATE
             this.actionDescription.UseCompatibleTextRendering = true;
             //
             // dependencyTable
@@ -996,7 +996,7 @@ namespace Maestro.AddInManager
             this.dummyLabel1.Name = "dummyLabel1";
             this.dummyLabel1.Size = new System.Drawing.Size(29, 18);
             this.dummyLabel1.TabIndex = 0;
-            this.dummyLabel1.Text = "dep1";
+            this.dummyLabel1.Text = "dep1"; //NOXLATE
             this.dummyLabel1.UseCompatibleTextRendering = true;
             //
             // dummyLabel2
@@ -1006,7 +1006,7 @@ namespace Maestro.AddInManager
             this.dummyLabel2.Name = "dummyLabel2";
             this.dummyLabel2.Size = new System.Drawing.Size(29, 18);
             this.dummyLabel2.TabIndex = 1;
-            this.dummyLabel2.Text = "dep2";
+            this.dummyLabel2.Text = "dep2"; //NOXLATE
             this.dummyLabel2.UseCompatibleTextRendering = true;
             //
             // runActionButton
@@ -1018,7 +1018,7 @@ namespace Maestro.AddInManager
             this.runActionButton.Name = "runActionButton";
             this.runActionButton.Size = new System.Drawing.Size(91, 25);
             this.runActionButton.TabIndex = 2;
-            this.runActionButton.Text = "runAction";
+            this.runActionButton.Text = "runAction"; //NOXLATE
             this.runActionButton.UseCompatibleTextRendering = true;
             this.runActionButton.UseVisualStyleBackColor = true;
             this.runActionButton.Click += new System.EventHandler(this.RunActionButtonClick);
@@ -1032,7 +1032,7 @@ namespace Maestro.AddInManager
             this.uninstallButton.Name = "uninstallButton";
             this.uninstallButton.Size = new System.Drawing.Size(91, 25);
             this.uninstallButton.TabIndex = 3;
-            this.uninstallButton.Text = "Uninstall";
+            this.uninstallButton.Text = Strings.AddInManager_ActionUninstall;
             this.uninstallButton.UseCompatibleTextRendering = true;
             this.uninstallButton.UseVisualStyleBackColor = true;
             this.uninstallButton.Click += new System.EventHandler(this.UninstallButtonClick);
@@ -1048,7 +1048,7 @@ namespace Maestro.AddInManager
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.MinimumSize = new System.Drawing.Size(250, 200);
             this.Name = "ManagerForm";
-            this.Text = "AddIn Manager";
+            this.Text = Strings.AddInManager_Title;
             this.bottomPanel.ResumeLayout(false);
             this.splitContainer.Panel2.ResumeLayout(false);
             this.splitContainer.ResumeLayout(false);

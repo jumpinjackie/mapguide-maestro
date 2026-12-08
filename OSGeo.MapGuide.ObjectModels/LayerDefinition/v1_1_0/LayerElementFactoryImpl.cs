@@ -472,11 +472,11 @@ namespace OSGeo.MapGuide.ObjectModels.LayerDefinition.v1_0_0
             /*
             foreach (var oldInst in csym.SymbolInstance)
             {
-                System.Diagnostics.Debug.WriteLine("old symbol instance: {0}", oldInst.GetHashCode());
+                System.Diagnostics.Debug.WriteLine("old symbol instance: {0}", oldInst.GetHashCode()); //NOXLATE
             }
             foreach (var newInst in clone.SymbolInstance)
             {
-                System.Diagnostics.Debug.WriteLine("new symbol instance: {0}", newInst.GetHashCode());
+                System.Diagnostics.Debug.WriteLine("new symbol instance: {0}", newInst.GetHashCode()); //NOXLATE
             }*/
             return clone;
 #endif

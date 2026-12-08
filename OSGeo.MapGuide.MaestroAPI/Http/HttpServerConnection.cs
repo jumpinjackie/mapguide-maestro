@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2009, Kenneth Skovhede
 // http://www.hexad.dk, opensource@hexad.dk
@@ -210,7 +210,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                 catch { }
 
                 if (!ok) //Report original error
-                    throw new Exception("Failed to connect, perhaps session is expired?\nExtended error info: " + NestedExceptionMessageProcessor.GetFullMessage(ex), ex);
+                    throw new Exception(string.Format(Strings.ErrorFailedConnectSessionExpired, NestedExceptionMessageProcessor.GetFullMessage(ex)), ex);
             }
             if (!allowUntestedVersion)
                 ValidateVersion(sv);
@@ -238,7 +238,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             }
             catch (Exception ex)
             {
-                throw new Exception("Failed to connect, please check network connection and login information.\nExtended error info: " + NestedExceptionMessageProcessor.GetFullMessage(ex), ex);
+                throw new Exception(string.Format(Strings.ErrorFailedConnectNetwork, NestedExceptionMessageProcessor.GetFullMessage(ex)), ex);
             }
 
             if (!allowUntestedVersion)
@@ -251,7 +251,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             : this(http)
         {
             if (initParams[HttpServerConnectionParams.PARAM_URL] == null)
-                throw new ArgumentException("Missing required connection parameter: " + HttpServerConnectionParams.PARAM_URL);
+                throw new ArgumentException(string.Format(Strings.ErrorMissingConnectionParameter, HttpServerConnectionParams.PARAM_URL));
 
             string locale = null;
             bool allowUntestedVersion = true;
@@ -271,7 +271,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             {
                 string pwd = initParams[HttpServerConnectionParams.PARAM_PASSWORD] ?? string.Empty;
                 if (initParams[HttpServerConnectionParams.PARAM_USERNAME] == null)
-                    throw new ArgumentException("Missing required connection parameter: " + HttpServerConnectionParams.PARAM_USERNAME);
+                    throw new ArgumentException(string.Format(Strings.ErrorMissingConnectionParameter, HttpServerConnectionParams.PARAM_USERNAME));
 
                 InitConnection(new Uri(initParams[HttpServerConnectionParams.PARAM_URL]), initParams[HttpServerConnectionParams.PARAM_USERNAME], pwd, locale, allowUntestedVersion);
             }
@@ -544,7 +544,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                         try
                         {
                             File.Delete(tmp);
-                            Debug.WriteLine("Deleted: " + tmp);
+                            Debug.WriteLine("Deleted: " + tmp); //NOXLATE
                         }
                         catch { }
                     }
@@ -555,7 +555,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         //Source: http://stackoverflow.com/questions/566462/upload-files-with-httpwebrequest-multipart-form-data
         private void HttpUploadFile(string url, string file, string paramName, string contentType, NameValueCollection nvc, Utility.StreamCopyProgressDelegate callback)
         {
-            Debug.WriteLine(string.Format("Uploading {0} to {1}", file, url));
+            Debug.WriteLine(string.Format("Uploading {0} to {1}", file, url)); //NOXLATE
             string boundary = "---------------------------" + DateTime.Now.Ticks.ToString("x");
             string formdataTemplate = "Content-Disposition: form-data; name=\"{0}\"\r\n\r\n{1}";
             string headerTemplate = "Content-Disposition: form-data; name=\"{0}\"; filename=\"{1}\"\r\nContent-Type: {2}\r\n\r\n";
@@ -628,11 +628,11 @@ namespace OSGeo.MapGuide.MaestroAPI
                     wresp = wr.GetResponse();
                     Stream stream2 = wresp.GetResponseStream();
                     StreamReader reader2 = new StreamReader(stream2);
-                    Debug.WriteLine(string.Format("File uploaded, server response is: {0}", reader2.ReadToEnd()));
+                    Debug.WriteLine(string.Format("File uploaded, server response is: {0}", reader2.ReadToEnd())); //NOXLATE
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine("Error uploading file", ex);
+                    Debug.WriteLine("Error uploading file", ex); //NOXLATE
                     if (wresp != null)
                     {
                         wresp.Close();
@@ -1260,7 +1260,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             else if (parts.Length == 1)
                 req = m_reqBuilder.GetIdentityProperties(resourceID, null, parts[0]);
             else
-                throw new Exception($"Unable to parse classname into class and schema: {classname}");
+                throw new Exception(string.Format(Strings.ErrorUnableToParseClassName, classname));
 
             XmlDocument doc = new XmlDocument();
             doc.Load(this.OpenRead(req));
@@ -1354,7 +1354,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         {
             if (m_username == null || m_password == null)
                 if (throwException)
-                    throw new Exception("Cannot recreate session, because connection was not opened with username and password"); //LOCALIZEME
+                    throw new Exception(Strings.ErrorCannotRecreateSession);
                 else
                     return false;
 
@@ -1369,7 +1369,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                 {
                     reqb.SessionID = CreateSessionInternal(reqb);
                     if (reqb.SessionID.IndexOf("<") >= 0)
-                        throw new Exception($"Invalid server token recieved: {reqb.SessionID}"); //LOCALIZEME
+                        throw new Exception(string.Format(Strings.ErrorInvalidServerToken, reqb.SessionID));
                     else
                         CheckAndRaiseSessionChanged(oldSessionId, reqb.SessionID);
                 }
@@ -1389,7 +1389,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                             reqb = new RequestBuilder(hosturl, locale);
                             reqb.SessionID = CreateSessionInternal(reqb);
                             if (reqb.SessionID.IndexOf("<") >= 0) //NOXLATE
-                                throw new Exception($"Invalid server token recieved: {reqb.SessionID}");
+                                throw new Exception(string.Format(Strings.ErrorInvalidServerToken, reqb.SessionID));
                             ok = true;
                         }
                     }
@@ -1402,7 +1402,7 @@ namespace OSGeo.MapGuide.MaestroAPI
                             if (ex is WebException) //These exceptions, we just want the underlying message. No need for 50 bajillion nested exceptions
                                 throw;
                             else //We don't know what this could be so grab everything
-                                throw new Exception($"Failed to connect, perhaps session is expired?\nExtended error info: {ex.Message}", ex); //LOCALIZEME
+                                throw new Exception(string.Format(Strings.ErrorFailedConnectSessionExpired, ex.Message), ex);
                         }
                         else
                             return false;
@@ -2004,7 +2004,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             {
                 //Unfortunately because this is all batched server-side, there is no
                 //meaningful way to track progress
-                LengthyOperationProgressArgs la = new LengthyOperationProgressArgs("Moving resource...", -1); //LOCALIZEME
+                LengthyOperationProgressArgs la = new LengthyOperationProgressArgs(Strings.MovingResource, -1);
                 progress?.Invoke(this, la);
 
                 oldpath = FixAndValidateFolderPath(oldpath);
@@ -2030,7 +2030,7 @@ namespace OSGeo.MapGuide.MaestroAPI
             {
                 //Unfortunately because this is all batched server-side, there is no
                 //meaningful way to track progress
-                LengthyOperationProgressArgs la = new LengthyOperationProgressArgs("Moving resource...", -1); //LOCALIZEME
+                LengthyOperationProgressArgs la = new LengthyOperationProgressArgs(Strings.MovingResource, -1);
                 progress?.Invoke(this, la);
 
                 string req = m_reqBuilder.MoveResource(oldpath, newpath, true);

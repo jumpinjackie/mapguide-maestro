@@ -30,9 +30,9 @@ namespace Maestro.LiveMapEditor
         public AboutDialog()
         {
             InitializeComponent();
-            this.Text = $"About {AssemblyTitle}"; //LOCALIZEME
+            this.Text = string.Format(Strings.AboutFormat, AssemblyTitle);
             this.labelProductName.Text = AssemblyProduct;
-            this.labelVersion.Text = "Version {AssemblyVersion}"; //LOCALIZEME
+            this.labelVersion.Text = string.Format(Strings.VersionFormat, AssemblyVersion);
             this.labelCopyright.Text = AssemblyCopyright;
             this.labelCompanyName.Text = AssemblyCompany;
             this.textBoxDescription.Text = AssemblyDescription;

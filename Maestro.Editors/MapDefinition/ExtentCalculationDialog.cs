@@ -221,7 +221,7 @@ namespace Maestro.Editors.MapDefinition
         private string ExtentsToString(IEnvelope env)
         {
             Check.ArgumentNotNull(env, nameof(env));
-            return $"[{env.MinX} {env.MinY}] [{env.MaxX} {env.MaxY}]";
+            return string.Format(Strings.ExtentsFormat, env.MinX, env.MinY, env.MaxX, env.MaxY);
         }
 
         private void bgCalculation_ProgressChanged(object sender, ProgressChangedEventArgs e)

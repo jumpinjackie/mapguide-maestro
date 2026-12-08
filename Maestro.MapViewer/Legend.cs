@@ -363,7 +363,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the context menu that is attached to group nodes
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The context menu to attach to group nodes")]
         public ContextMenuStrip GroupContextMenu
         {
@@ -388,7 +388,7 @@ namespace Maestro.MapViewer
         /// <summary>
         /// Gets or sets the context menu that is attached to layer nodes
         /// </summary>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The context menu to attach to layer nodes")]
         public ContextMenuStrip LayerContextMenu
         {
@@ -414,7 +414,7 @@ namespace Maestro.MapViewer
         /// <value>
         /// The theme compression limit.
         /// </value>
-        [Category("MapGuide Viewer")]
+        [Category(PropertyCategories.Viewer)]
         [Description("The number of rules a layer style must exceed in order to be displayed as a compressed theme")]
         public int ThemeCompressionLimit
         {

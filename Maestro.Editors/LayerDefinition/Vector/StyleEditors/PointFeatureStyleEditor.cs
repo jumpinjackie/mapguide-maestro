@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2009, Kenneth Skovhede
 // http://www.hexad.dk, opensource@hexad.dk
@@ -495,13 +495,13 @@ namespace Maestro.Editors.LayerDefinition.Vector.StyleEditors
             //
             // dataColumn7
             //
-            this.dataColumn7.Caption = "Display";
-            this.dataColumn7.ColumnName = "Display";
+            this.dataColumn7.Caption = "Display"; //NOXLATE
+            this.dataColumn7.ColumnName = "Display"; //NOXLATE
             //
             // dataColumn8
             //
-            this.dataColumn8.Caption = "Value";
-            this.dataColumn8.ColumnName = "Value";
+            this.dataColumn8.Caption = "Value"; //NOXLATE
+            this.dataColumn8.ColumnName = "Value"; //NOXLATE
             //
             // label9
             //
@@ -545,13 +545,13 @@ namespace Maestro.Editors.LayerDefinition.Vector.StyleEditors
             //
             // dataColumn5
             //
-            this.dataColumn5.Caption = "Display";
-            this.dataColumn5.ColumnName = "Display";
+            this.dataColumn5.Caption = "Display"; //NOXLATE
+            this.dataColumn5.ColumnName = "Display"; //NOXLATE
             //
             // dataColumn6
             //
-            this.dataColumn6.Caption = "Value";
-            this.dataColumn6.ColumnName = "Value";
+            this.dataColumn6.Caption = "Value"; //NOXLATE
+            this.dataColumn6.ColumnName = "Value"; //NOXLATE
             //
             // SizeContext
             //
@@ -572,13 +572,13 @@ namespace Maestro.Editors.LayerDefinition.Vector.StyleEditors
             //
             // dataColumn3
             //
-            this.dataColumn3.Caption = "Display";
-            this.dataColumn3.ColumnName = "Display";
+            this.dataColumn3.Caption = "Display"; //NOXLATE
+            this.dataColumn3.ColumnName = "Display"; //NOXLATE
             //
             // dataColumn4
             //
-            this.dataColumn4.Caption = "Value";
-            this.dataColumn4.ColumnName = "Value";
+            this.dataColumn4.Caption = "Value"; //NOXLATE
+            this.dataColumn4.ColumnName = "Value"; //NOXLATE
             //
             // Symbol
             //
@@ -599,13 +599,13 @@ namespace Maestro.Editors.LayerDefinition.Vector.StyleEditors
             //
             // dataColumn1
             //
-            this.dataColumn1.Caption = "Display";
-            this.dataColumn1.ColumnName = "Display";
+            this.dataColumn1.Caption = "Display"; //NOXLATE
+            this.dataColumn1.ColumnName = "Display"; //NOXLATE
             //
             // dataColumn2
             //
-            this.dataColumn2.Caption = "Value";
-            this.dataColumn2.ColumnName = "Value";
+            this.dataColumn2.Caption = "Value"; //NOXLATE
+            this.dataColumn2.ColumnName = "Value"; //NOXLATE
             //
             // label5
             //

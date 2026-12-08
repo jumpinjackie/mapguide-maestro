@@ -419,7 +419,7 @@ namespace Maestro.Editors.Packaging
             try
             {
                 ResourceTree.PathSeparator = "/";
-                ResourceTree.Nodes[0].Text = "Library:/";
+                ResourceTree.Nodes[0].Text = "Library:/"; //NOXLATE
 
                 Queue<TreeNode> nl = new Queue<TreeNode>();
                 foreach (TreeNode n in ResourceTree.Nodes[0].Nodes)
@@ -444,7 +444,7 @@ namespace Maestro.Editors.Packaging
             }
             finally
             {
-                ResourceTree.Nodes[0].Text = "Library://";
+                ResourceTree.Nodes[0].Text = "Library://"; //NOXLATE
             }
 
             try

@@ -849,7 +849,7 @@ namespace Newtonsoft.Json.Converters
                 case DateTimeKind.Utc:
                     return XmlDateTimeSerializationMode.Utc;
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unexpected DateTimeKind value.");
+                    throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unexpected DateTimeKind value."); //NOXLATE
             }
         }
 
@@ -2109,7 +2109,7 @@ namespace Newtonsoft.Json.Converters
             }
 #endif
 
-            throw new ArgumentException("Value must be an XML object.", nameof(value));
+            throw new ArgumentException("Value must be an XML object.", nameof(value)); //NOXLATE
         }
 
         private void PushParentNamespaces(IXmlNode node, XmlNamespaceManager manager)
@@ -2203,7 +2203,7 @@ namespace Newtonsoft.Json.Converters
                 case XmlNodeType.Whitespace:
                     return WhitespaceName;
                 default:
-                    throw new JsonSerializationException("Unexpected XmlNodeType when getting node name: " + node.NodeType);
+                    throw new JsonSerializationException("Unexpected XmlNodeType when getting node name: " + node.NodeType); //NOXLATE
             }
         }
 
@@ -2409,7 +2409,7 @@ namespace Newtonsoft.Json.Converters
                                 string namespaceUri = attribute.Value;
                                 if (namespaceUri == null)
                                 {
-                                    throw new JsonSerializationException("Namespace attribute must have a value.");
+                                    throw new JsonSerializationException("Namespace attribute must have a value."); //NOXLATE
                                 }
 
                                 manager.AddNamespace(namespacePrefix, namespaceUri);
@@ -2569,7 +2569,7 @@ namespace Newtonsoft.Json.Converters
                     writer.WriteEndObject();
                     break;
                 default:
-                    throw new JsonSerializationException("Unexpected XmlNodeType when serializing nodes: " + node.NodeType);
+                    throw new JsonSerializationException("Unexpected XmlNodeType when serializing nodes: " + node.NodeType); //NOXLATE
             }
         }
 

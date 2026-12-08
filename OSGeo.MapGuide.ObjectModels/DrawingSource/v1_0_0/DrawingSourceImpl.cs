@@ -53,7 +53,7 @@ namespace OSGeo.MapGuide.ObjectModels.DrawingSource.v1_0_0
 
                 var res = new ResourceIdentifier(value);
                 if (res.Extension != ResourceTypes.DrawingSource.ToString())
-                    throw new InvalidOperationException(string.Format(Strings.ErrorUnexpectedResourceType, res.ToString(), ResourceTypes.DrawingSource)); //LOCALIZE
+                    throw new InvalidOperationException(string.Format(Strings.ErrorUnexpectedResourceType, res.ToString(), ResourceTypes.DrawingSource));
 
                 _resId = value;
                 this.OnPropertyChanged(nameof(ResourceID));

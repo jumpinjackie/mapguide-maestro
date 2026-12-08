@@ -91,7 +91,7 @@ namespace Maestro.Scripting.Core.Lang.Python
             if (this.DoneReadingForNow)
                 return 0;
 
-            Debug.WriteLine("({0}): PythonOutputStream.Read() - buffer: {1}, offset: {2}, count: {3}, currently reading: {4}", Thread.CurrentThread.ManagedThreadId, buffer.Length, offset, count, _console.IsReadingInput);
+            Debug.WriteLine("({0}): PythonOutputStream.Read() - buffer: {1}, offset: {2}, count: {3}, currently reading: {4}", Thread.CurrentThread.ManagedThreadId, buffer.Length, offset, count, _console.IsReadingInput); //NOXLATE
             _console.IsReadingInput = true;
             int read = 0;
             string line = _console.GetLineForInput(_lastWrittenText ?? string.Empty);
@@ -108,7 +108,7 @@ namespace Maestro.Scripting.Core.Lang.Python
                 this.DoneReadingForNow = false;
                 return 0;
             }
-            Debug.WriteLine("({0}): PythonOutputStream.Read() read {1} bytes", Thread.CurrentThread.ManagedThreadId, read);
+            Debug.WriteLine("({0}): PythonOutputStream.Read() read {1} bytes", Thread.CurrentThread.ManagedThreadId, read); //NOXLATE
             this.DoneReadingForNow = true;
             return read;
         }

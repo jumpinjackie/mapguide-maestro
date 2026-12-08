@@ -81,7 +81,7 @@ namespace Maestro.Shared.UI
         public void SetParentForm(Form form)
         {
             if (_parent != null)
-                throw new InvalidOperationException("Parent form already set");
+                throw new InvalidOperationException("Parent form already set"); //NOXLATE
 
             _parent = form;
             _parent.FormClosing += new FormClosingEventHandler(OnParentFormClosing);

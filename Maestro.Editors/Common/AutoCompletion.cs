@@ -314,7 +314,7 @@ namespace Maestro.Editors.Common
 
         internal void HideBox()
         {
-            System.Diagnostics.Debug.WriteLine("Contextual buffer cleared");
+            System.Diagnostics.Debug.WriteLine("Contextual buffer cleared"); //NOXLATE
             this.Hide();
             if (_context != null)
                 _context.AutoCompleteTooltip.Hide(this);

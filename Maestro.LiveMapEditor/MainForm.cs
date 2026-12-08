@@ -132,7 +132,7 @@ namespace Maestro.LiveMapEditor
         {
             if (_bComputeLayerCsAndExtentOnFirstLayerAdded && _mapEditor.Map.Layers.Count == 1)
             {
-                Debug.WriteLine("Computing map extents and CS based on first layer added");
+                Debug.WriteLine("Computing map extents and CS based on first layer added"); //NOXLATE
                 try
                 {
                     ILayerDefinition layerDef = (ILayerDefinition)_conn.ResourceService.GetResource(layer.LayerDefinitionID);
@@ -168,11 +168,11 @@ namespace Maestro.LiveMapEditor
                         _mapEditor.RebuildRuntimeMap();
                         _mapEditor.ReloadViewer();
                     }
-                    Debug.WriteLine("Computed map extents and CS");
+                    Debug.WriteLine("Computed map extents and CS"); //NOXLATE
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine("Uh-Oh: " + ex.ToString());
+                    Debug.WriteLine("Uh-Oh: " + ex.ToString()); //NOXLATE
                 }
             }
         }
@@ -291,7 +291,7 @@ namespace Maestro.LiveMapEditor
         {
             using (var form = new Form())
             {
-                form.Text = "Runtime Map";
+                form.Text = Strings.RuntimeMapTitle;
                 var propGrid = new PropertyGrid();
                 propGrid.Dock = DockStyle.Fill;
                 form.Controls.Add(propGrid);

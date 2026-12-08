@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2009, Kenneth Skovhede
 // http://www.hexad.dk, opensource@hexad.dk
@@ -327,7 +327,7 @@ namespace Maestro.Editors.Common
             else
             {
                 _contextualBuffer.Remove(_contextualBuffer.Length - 1, 1);
-                System.Diagnostics.Debug.WriteLine("Contextual buffer: " + _contextualBuffer);
+                System.Diagnostics.Debug.WriteLine("Contextual buffer: " + _contextualBuffer); //NOXLATE
                 //if (_contextualBuffer.Length == 0)
                 //this.HideBox();
             }
@@ -336,7 +336,7 @@ namespace Maestro.Editors.Common
         internal void AppendKey(Keys keyData)
         {
             _contextualBuffer.Append(Convert.ToChar((int)keyData));
-            System.Diagnostics.Debug.WriteLine("Contextual buffer: " + _contextualBuffer);
+            System.Diagnostics.Debug.WriteLine("Contextual buffer: " + _contextualBuffer); //NOXLATE
         }
 
         private void ShowAutoComplete(char ch)

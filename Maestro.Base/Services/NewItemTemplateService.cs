@@ -65,7 +65,7 @@ namespace Maestro.Base.Services
             foreach (var ut in utpls)
             {
                 _templates[Strings.TPL_CATEGORY_USERDEF].Add(ut);
-                LoggingService.Info("Adding user template: " + ut.TemplatePath);
+                LoggingService.Info("Adding user template: " + ut.TemplatePath); //NOXLATE
             }
         }
 

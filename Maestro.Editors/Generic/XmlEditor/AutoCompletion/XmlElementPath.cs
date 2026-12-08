@@ -178,7 +178,7 @@ namespace Maestro.Editors.Generic.XmlEditor.AutoCompletion
         {
             if (name.Prefix.Length > 0)
             {
-                return $"{name.Prefix}:{name.Name}";
+                return $"{name.Prefix}:{name.Name}"; //NOXLATE
             }
             return name.Name;
         }

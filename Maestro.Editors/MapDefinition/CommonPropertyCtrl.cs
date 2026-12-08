@@ -45,11 +45,11 @@ namespace Maestro.Editors.MapDefinition
         {
             if (count > 1)
             {
-                lnkCount.Text = "(" + string.Format(Strings.SelectedItemCount, count) + ")";
+                lnkCount.Text = "(" + string.Format(Strings.SelectedItemCount, count) + ")"; //NOXLATE
             }
             else
             {
-                lnkCount.Text = "";
+                lnkCount.Text = ""; //NOXLATE
             }
         }
 

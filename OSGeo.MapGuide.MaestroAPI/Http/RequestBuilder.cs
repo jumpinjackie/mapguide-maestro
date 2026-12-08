@@ -1,4 +1,4 @@
-#region Disclaimer / License
+﻿#region Disclaimer / License
 
 // Copyright (C) 2009, Kenneth Skovhede
 // http://www.hexad.dk, opensource@hexad.dk
@@ -85,7 +85,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         internal string GetFeatureProviders()
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -146,7 +146,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         internal string TestConnection(string featuresource)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -208,7 +208,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         internal System.Net.WebRequest TestConnectionPost(string providername, NameValueCollection parameters, System.IO.Stream outStream)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -246,7 +246,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         internal string TestConnection(string providername, NameValueCollection parameters)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -317,7 +317,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string GetMapDWF(string id)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -339,7 +339,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string GetResourceContent(string id)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -360,7 +360,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string GetResourceData(string id, string name)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -382,7 +382,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string EnumerateResourceData(string id)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -403,7 +403,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string DeleteResourceData(string id, string name)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -425,7 +425,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string GetResourceHeader(string id)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -446,7 +446,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public string SetResource(string id)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -512,7 +512,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public System.Net.WebRequest SetResource(string id, System.IO.Stream outStream, System.IO.Stream content, System.IO.Stream header)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -561,7 +561,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public System.Net.WebRequest SetResourceData(string id, string dataname, ResourceDataType datatype, System.IO.Stream outStream, System.IO.Stream content, Utility.StreamCopyProgressDelegate callback)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {
@@ -1494,7 +1494,7 @@ namespace OSGeo.MapGuide.MaestroAPI
         public System.Net.WebRequest UpdateRepository(string resourceId, System.IO.Stream headerstream)
         {
             if (m_sessionID == null)
-                throw new Exception("Connection is not yet logged in");
+                throw new Exception(Strings.ErrorConnectionNotLoggedIn);
 
             var param = new NameValueCollection
             {

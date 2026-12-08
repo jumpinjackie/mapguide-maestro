@@ -148,7 +148,7 @@ namespace OSGeo.FDO.Expressions
                     case FdoTerminalNames.ValueExpression:
                         return FdoValueExpression.ParseValueNode(child);
                     default:
-                        throw new FdoParseException("Unknown terminal: " + child.Term.Name);
+                        throw new FdoParseException(string.Format(Strings.UnknownTerminal, child.Term.Name));
                 }
             }
         }

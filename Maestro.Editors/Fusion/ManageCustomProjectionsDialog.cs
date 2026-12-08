@@ -174,7 +174,7 @@ namespace Maestro.Editors.Fusion
             foreach (DataGridViewRow row in grdProjections.SelectedRows)
             {
                 var ent = (CustomProjectionEntry)row.DataBoundItem;
-                toUpdate.Add($"{ent.epsg}");
+                toUpdate.Add($"{ent.epsg}"); //NOXLATE
             }
             if (toUpdate.Count > 0)
             {

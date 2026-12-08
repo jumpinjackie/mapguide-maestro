@@ -1,4 +1,4 @@
-﻿#region Disclaimer / License
+#region Disclaimer / License
 
 // Copyright (C) 2013, Jackie Ng
 // https://github.com/jumpinjackie/mapguide-maestro
@@ -184,7 +184,7 @@ namespace Maestro.Editors.Common.Expression
 
         private ICompletionData[] GenerateCompletionData(string line)
         {
-            Debug.WriteLine("FDO auto-complete: " + line);
+            Debug.WriteLine("FDO auto-complete: " + line); //NOXLATE
             List<DefaultCompletionData> items = new List<DefaultCompletionData>();
             string name = GetName(line);
             if (!String.IsNullOrEmpty(name))
@@ -346,7 +346,7 @@ namespace Maestro.Editors.Common.Expression
             }
             string argsStr = StringifyFunctionArgs(args);
             string argDesc = DescribeSignature(sig);
-            string expr = $"{func.Name}({argsStr})"; //NOXLAT
+            string expr = $"{func.Name}({argsStr})"; //NOXLATE
             desc.Name = expr;
             desc.Description = string.Format(Strings.ExprEditorFunctionDesc, expr, func.Description, argDesc, sig.ReturnType, Environment.NewLine);
             desc.AppendText = string.Empty;
@@ -441,7 +441,7 @@ namespace Maestro.Editors.Common.Expression
         {
             int startIndex = text.LastIndexOfAny(new char[] { ' ', '+', '/', '*', '-', '%', '=', '>', '<', '&', '|', '^', '~', '(', ',', ')' }); //NOXLATE
             string res = text.Substring(startIndex + 1);
-            Debug.WriteLine("Evaluating FDO auto-complete options for: " + res);
+            Debug.WriteLine("Evaluating FDO auto-complete options for: " + res); //NOXLATE
             return res;
         }
     }

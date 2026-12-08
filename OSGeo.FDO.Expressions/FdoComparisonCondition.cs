@@ -115,7 +115,7 @@ namespace OSGeo.FDO.Expressions
                     this.Operator = ComparisonOperations.Like;
                     break;
                 default:
-                    throw new FdoParseException("Unknown operator: " + opName);
+                    throw new FdoParseException(string.Format(Strings.UnknownOperator, opName));
             }
             this.Right = FdoExpression.ParseNode(node.ChildNodes[2]);
         }

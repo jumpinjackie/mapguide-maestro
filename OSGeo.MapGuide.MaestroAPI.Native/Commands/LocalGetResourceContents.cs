@@ -67,7 +67,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native.Commands
             var resources = new Dictionary<string, IResource>();
             if (this.Parent.SiteVersion >= new Version(2, 2))
             {
-                Trace.TraceInformation("[GetResources]: Using optimal code path provided by 2.2 Resource Service APIs");
+                Trace.TraceInformation("[GetResources]: Using optimal code path provided by 2.2 Resource Service APIs"); //NOXLATE
 
                 MgStringCollection ids = new MgStringCollection();
                 foreach (var rid in resourceIds)
@@ -96,7 +96,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native.Commands
             else
             {
                 //TODO: Maybe use a ThreadPool in conjunction with cloned connections?
-                Trace.TraceInformation("[GetResources]: Using non-optimal code path provided by pre-2.2 Resource Service APIs");
+                Trace.TraceInformation("[GetResources]: Using non-optimal code path provided by pre-2.2 Resource Service APIs"); //NOXLATE
                 foreach (var rid in resourceIds)
                 {
                     resources.Add(rid, this.Parent.ResourceService.GetResource(rid));

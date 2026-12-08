@@ -110,7 +110,7 @@ namespace Maestro.Editors.LayerDefinition.Vector.StyleEditors
                 sizeContextCombo.SelectedValue = m_item.SizeContext.ToString();
                 unitsCombo.SelectedValue = m_item.Unit.ToString();
                 if (m_item.SizeX == null)
-                    sizeCombo.Text = "";
+                    sizeCombo.Text = ""; //NOXLATE
                 else
                     sizeCombo.Text = m_item.SizeX.ToString();
 

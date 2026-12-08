@@ -52,7 +52,7 @@ namespace MaestroAPITests
             sw.Start();
             conn.ResourceService.ResourceExists("Library://UnitTests/Data/Parcels.FeatureSource");
             sw.Stop();
-            Trace.TraceInformation("ResourceExists() executed in {0}ms", sw.ElapsedMilliseconds);
+            Trace.TraceInformation("ResourceExists() executed in {0}ms", sw.ElapsedMilliseconds); //NOXLATE
         }
     }
 }

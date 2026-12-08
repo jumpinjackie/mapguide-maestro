@@ -45,7 +45,7 @@ namespace Maestro.AddIn.Local.Commands
             }
             else
             {
-                LoggingService.Info("Skipping local connection provider registration because I am guessing we're running Mono on Linux/Mac"); //LOCALIZEME
+                LoggingService.Info("Skipping local connection provider registration because I am guessing we're running Mono on Linux/Mac"); //NOXLATE
             }
         }
 

@@ -204,7 +204,7 @@ namespace Maestro.Editors.Generic.XmlEditor.AutoCompletion
             }
             else
             {
-                Debug.WriteLine("Trying to add a schema that already exists.  Namespace=" + schemaData.NamespaceUri);
+                Debug.WriteLine("Trying to add a schema that already exists.  Namespace=" + schemaData.NamespaceUri); //NOXLATE
             }
         }
 
@@ -256,17 +256,17 @@ namespace Maestro.Editors.Generic.XmlEditor.AutoCompletion
                     else
                     {
                         // Namespace already exists.
-                        Debug.WriteLine("Ignoring duplicate schema namespace " + data.NamespaceUri);
+                        Debug.WriteLine("Ignoring duplicate schema namespace " + data.NamespaceUri); //NOXLATE
                     }
                 }
                 else
                 {
-                    Debug.WriteLine("Ignoring schema with no namespace " + data.FileName);
+                    Debug.WriteLine("Ignoring schema with no namespace " + data.FileName); //NOXLATE
                 }
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("Unable to read schema '" + fileName + "'. ", ex);
+                Debug.WriteLine("Unable to read schema '" + fileName + "'. ", ex); //NOXLATE
             }
         }
 

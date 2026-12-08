@@ -65,7 +65,7 @@ namespace Maestro.Base.Commands.SiteExplorer
                     if (!conn.ResourceService.ResourceExists(fid))
                     {
                         conn.ResourceService.SetResourceXmlData(fid, null);
-                        LoggingService.Info($"Created Folder: {fid}");
+                        LoggingService.Info($"Created Folder: {fid}"); //NOXLATE
                     }
                 }
                 exp.RefreshModel(conn.DisplayName, current);
