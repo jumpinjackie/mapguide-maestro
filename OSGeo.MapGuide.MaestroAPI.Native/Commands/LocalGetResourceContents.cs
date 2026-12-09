@@ -45,7 +45,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Native.Commands
         public LocalGetResourceContents(LocalConnection conn)
         {
             this.Parent = conn;
-            var fact = new MgdServiceFactory();
+            var fact = new MgPortableServiceFactory();
             _resSvc = (MgResourceService)fact.CreateService(MgServiceType.ResourceService);
         }
 

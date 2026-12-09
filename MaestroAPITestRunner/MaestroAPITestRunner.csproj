@@ -10,7 +10,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>MaestroAPITestRunner</RootNamespace>
     <AssemblyName>MaestroAPITestRunner</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
@@ -69,17 +69,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Maestro\packages\NUnit.Runners.2.6.3\tools\lib\nunit-console-runner.dll</HintPath>
     </Reference>
-    <Reference Include="OSGeo.MapGuide.Desktop">
-      <HintPath>..\Maestro\packages\mg-desktop-x86.3.0.0.8701\lib\net40\OSGeo.MapGuide.Desktop.dll</HintPath>
+    <Reference Include="OSGeo.MapGuide.Portable">
+      <HintPath>..\Packages\osgeo.mapguide.portable\4.0.0.10202\lib\netstandard2.0\OSGeo.MapGuide.Portable.dll</HintPath>
     </Reference>
     <Reference Include="OSGeo.MapGuide.Foundation">
-      <HintPath>..\Maestro\packages\mapguide-api-base-x86.3.0.0.8701\lib\net40\OSGeo.MapGuide.Foundation.dll</HintPath>
+      <HintPath>..\Packages\osgeo.mapguide.foundation\4.0.0.10202\lib\netstandard2.0\OSGeo.MapGuide.Foundation.dll</HintPath>
     </Reference>
     <Reference Include="OSGeo.MapGuide.Geometry">
-      <HintPath>..\Maestro\packages\mapguide-api-base-x86.3.0.0.8701\lib\net40\OSGeo.MapGuide.Geometry.dll</HintPath>
+      <HintPath>..\Packages\osgeo.mapguide.geometry\4.0.0.10202\lib\netstandard2.0\OSGeo.MapGuide.Geometry.dll</HintPath>
     </Reference>
     <Reference Include="OSGeo.MapGuide.PlatformBase">
-      <HintPath>..\Maestro\packages\mapguide-api-base-x86.3.0.0.8701\lib\net40\OSGeo.MapGuide.PlatformBase.dll</HintPath>
+      <HintPath>..\Packages\osgeo.mapguide.platformbase\4.0.0.10202\lib\netstandard2.0\OSGeo.MapGuide.PlatformBase.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core">
@@ -185,8 +185,11 @@ COPY /Y "$(SolutionDir)..\OSGeo.MapGuide.MaestroAPI.Local\bin\$(ConfigurationNam
 COPY /Y "$(SolutionDir)..\Maestro.AddIn.Local\*.dll" "$(ProjectDir)$(OutDir)" )
 echo Copy CS-Map Dictionaries
 IF NOT EXIST "$(OutDir)Dictionaries" XCOPY /S /Y /I "$(SolutionDir)..\Maestro.AddIn.Local\Dictionaries\*.*" "$(ProjectDir)$(OutDir)Dictionaries"
-xcopy /s /y "$(SolutionDir)packages\mapguide-api-base-x86.3.0.0.8701\mapguide-api-base\*.*" "$(TargetDir)"
-xcopy /s /y "$(SolutionDir)packages\mg-desktop-x86.3.0.0.8701\mg-desktop\*.*" "$(TargetDir)"
+xcopy /s /y "$(SolutionDir)Packages\osgeo.mapguide.portable\4.0.0.10202\contentFiles\any\any\*.*" "$(TargetDir)"
+xcopy /s /y "$(SolutionDir)Packages\osgeo.mapguide.portable\4.0.0.10202\runtimes\win-x64\native\*.dll" "$(TargetDir)"
+xcopy /s /y "$(SolutionDir)Packages\osgeo.mapguide.foundation\4.0.0.10202\runtimes\win-x64\native\*.dll" "$(TargetDir)"
+xcopy /s /y "$(SolutionDir)Packages\osgeo.mapguide.geometry\4.0.0.10202\runtimes\win-x64\native\*.dll" "$(TargetDir)"
+xcopy /s /y "$(SolutionDir)Packages\osgeo.mapguide.platformbase\4.0.0.10202\runtimes\win-x64\native\*.dll" "$(TargetDir)"
 popd</PostBuildEvent>
   </PropertyGroup>
 </Project>

@@ -53,7 +53,7 @@ namespace Maestro.AddIn.Local.Commands
         {
             try
             {
-                MgdPlatform.Terminate();
+                MgPortablePlatform.Terminate();
             }
             catch (MgException ex)
             {

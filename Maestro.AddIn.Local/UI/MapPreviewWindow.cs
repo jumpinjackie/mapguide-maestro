@@ -23,7 +23,7 @@
 using OSGeo.MapGuide;
 using OSGeo.MapGuide.MaestroAPI;
 using OSGeo.MapGuide.Viewer;
-using OSGeo.MapGuide.Viewer.Desktop;
+using OSGeo.MapGuide.Viewer.Portable;
 using System;
 using System.Windows.Forms;
 
@@ -42,11 +42,11 @@ namespace Maestro.AddIn.Local.UI
             this.Disposed += OnDisposed;
         }
 
-        private MgdMap _map;
+        private MgPortableMap _map;
 
         public void Init(MgResourceIdentifier mapResId)
         {
-            _map = new MgdMap(mapResId);
+            _map = new MgPortableMap(mapResId);
             var groups = _map.GetLayerGroups();
             if (groups != null && groups.GetCount() > 0)
             {
@@ -60,8 +60,7 @@ namespace Maestro.AddIn.Local.UI
                     }
                 }
             }
-            var fact = new MgdServiceFactory();
-            viewer.Init(new MgDesktopMapViewerProvider(_map));
+            viewer.Init(new MgPortableMapViewerProvider(_map));
             viewer.RefreshMap();
         }
 

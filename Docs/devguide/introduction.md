@@ -26,4 +26,4 @@ The Maestro API offers a provider model that allows for consuming these interfac
 
  * The HTTP mapagent
  * The official MapGuide .net API
- * The mg-desktop implementation of the MapGuide API
+ * The MapGuide Portable implementation of the MapGuide API

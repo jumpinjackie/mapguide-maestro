@@ -30,8 +30,8 @@ namespace Maestro.AddIn.Local.Commands
     {
         public override void Run()
         {
-            var fact = new MgdServiceFactory();
-            MgdFeatureService featSvc = (MgdFeatureService)fact.CreateService(MgServiceType.FeatureService);
+            var fact = new MgPortableServiceFactory();
+            MgPortableFeatureService featSvc = (MgPortableFeatureService)fact.CreateService(MgServiceType.FeatureService);
 
             MgByteReader br = featSvc.QueryCacheInfo();
             new ConnectionPoolStatusDialog(br).ShowDialog();

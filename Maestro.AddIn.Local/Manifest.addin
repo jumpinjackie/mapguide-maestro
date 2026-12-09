@@ -1,7 +1,7 @@
 ﻿<AddIn name="Maestro.AddIn.Local"
        author="Jackie Ng"
        url="https://github.com/jumpinjackie/mapguide-maestro"
-       description="MapGuide Maestro AddIn to support authoring resources in a local mg-desktop repository"
+       description="MapGuide Maestro AddIn to support authoring resources in a local MapGuide Portable repository"
        addInManagerHidden="preinstalled">
 
     <Manifest>

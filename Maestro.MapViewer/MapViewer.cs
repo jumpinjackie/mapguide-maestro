@@ -84,7 +84,7 @@ namespace Maestro.MapViewer
         private const double MINIMUM_ZOOM_SCALE = 5.0;
 
 #if VIEWER_DEBUG
-        private MgdLayer _debugLayer;
+        private MgPortableLayer _debugLayer;
 
         private void CreateDebugFeatureSource()
         {
@@ -117,7 +117,7 @@ namespace Maestro.MapViewer
 
             var debugFsId = new MgResourceIdentifier("Session:" + sessionId + "//Debug" + Guid.NewGuid().ToString() + ".FeatureSource");
             var createSdf = new MgCreateSdfParams("MapCs", _map.GetMapSRS(), schema);
-            var featureSvc = (MgdFeatureService)fact.CreateService(MgServiceType.FeatureService);
+            var featureSvc = (MgPortableFeatureService)fact.CreateService(MgServiceType.FeatureService);
             var resSvc = (MgResourceService)fact.CreateService(MgServiceType.ResourceService);
             featureSvc.CreateFeatureSource(debugFsId, createSdf);
 
@@ -128,7 +128,7 @@ namespace Maestro.MapViewer
             var breader = source.GetReader();
             resSvc.SetResource(debugLayerId, breader, null);
 
-            _debugLayer = new MgdLayer(debugLayerId, resSvc);
+            _debugLayer = new MgPortableLayer(debugLayerId, resSvc);
             _debugLayer.SetLegendLabel("Debug Layer");
             _debugLayer.SetVisible(true);
             _debugLayer.SetDisplayInLegend(true);
@@ -2110,7 +2110,7 @@ namespace Maestro.MapViewer
 
             var pt1 = ScreenToMapUnits(x - this.PointPixelBuffer, x - this.PointPixelBuffer);
             var pt2 = ScreenToMapUnits(x + this.PointPixelBuffer, y + this.PointPixelBuffer);
-            //Unlike mg-desktop, this is actually easy API-wise
+            //Unlike the MapGuide Portable viewer, this is actually easy API-wise
             var res = _map.QueryMapFeatures(
                 Utility.MakeWktPolygon(pt1.X, pt1.Y, pt2.X, pt2.Y),
                 1,

@@ -16,7 +16,7 @@
 
     <ConnectionProvider>
         <Name>Maestro.Local</Name>
-        <Description>Connection wrapping the mg-desktop library</Description>
+        <Description>Connection wrapping the MapGuide Portable library</Description>
         <Assembly>OSGeo.MapGuide.MaestroAPI.Local.dll</Assembly>
         <Type>OSGeo.MapGuide.MaestroAPI.LocalConnection</Type>
     </ConnectionProvider>

@@ -53,7 +53,7 @@ except for Local Connection and GeoREST support
     <IgnoreHttpConnectionTests>false</IgnoreHttpConnectionTests>
     <IgnoreHttpSiteTests>false</IgnoreHttpSiteTests>
     <IgnoreHttpRuntimeMapTests>false</IgnoreHttpRuntimeMapTests>
-    <!-- Local Connection tests are disabled because the SDK Test Runner does not bundle mg-desktop and supporting libraries/datafiles -->
+    <!-- Local Connection tests are disabled because the SDK Test Runner does not bundle MapGuide Portable and supporting libraries/datafiles -->
     <IgnoreLocalRuntimeMapTests>true</IgnoreLocalRuntimeMapTests>
     <IgnoreLocalFeatureTests>true</IgnoreLocalFeatureTests>
     <!-- Functionality that uses the Local connection provider -->
