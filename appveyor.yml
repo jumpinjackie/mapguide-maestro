@@ -2,7 +2,7 @@ platform: Any CPU
 configuration: Release
 clone_depth: 1
 version: 6.0.0.{build}
-image: Visual Studio 2022
+image: Visual Studio 2026
 
 matrix:
   fast_finish: true
@@ -15,7 +15,7 @@ assembly_info:
   assembly_file_version: "{version}"
   assembly_informational_version: "{version}"
 
-# restore NuGet packages before running MSBuild
+# restore NuGet packages before running the build
 before_build:
   - echo CD                             %CD%
   - echo APPVEYOR                       %APPVEYOR%
@@ -35,8 +35,11 @@ before_build:
   - echo APPVEYOR_REPO_COMMIT           %APPVEYOR_REPO_COMMIT%
   - echo APPVEYOR_REPO_COMMIT_TIMESTAMP %APPVEYOR_REPO_COMMIT_TIMESTAMP%
   - dotnet tool install --global coveralls.net --version 4.0.1
-  - nuget update -self
-  - nuget restore Maestro.sln
+  - ps: |
+      $sdkVersion = dotnet --version
+      Write-Host "Using .NET SDK $sdkVersion"
+      if ([int](($sdkVersion -split '\.')[0]) -lt 10) { throw "The solution targets .NET 10 but dotnet resolved $sdkVersion" }
+  - dotnet restore Maestro.sln
   - ps: |
       $docfx = dotnet tool list -g | Select-String "^docfx\s"
       if ($docfx) {
@@ -54,10 +57,8 @@ environment:
   COVERALLS_REPO_TOKEN:
     secure: brg0Fy+w8aO/4JhYrsjvumIqAMCi26QNT3nJGUQNaKvLXSoXgywWn/WPCEnUJEEK
 
-build:
-  verbosity: minimal
-  parallel: true
-  project: Maestro.sln
+build_script:
+  - dotnet build Maestro.sln -c %CONFIGURATION% --no-restore -v minimal
 
 after_build:
   - publish.bat %CONFIGURATION%
