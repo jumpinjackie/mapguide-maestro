@@ -1,0 +1,8 @@
+root = true
+
+# WFO1000 (WinForms design-time serialization) is an error in .NET 10 and fires
+# on every control property that does not declare a serialization preference.
+# This code base configures its controls in code and the custom controls predate
+# the analyzer, so disable the rule rather than annotating each property.
+[*.{cs,vb}]
+dotnet_diagnostic.WFO1000.severity = none

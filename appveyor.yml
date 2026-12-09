@@ -2,7 +2,7 @@ platform: Any CPU
 configuration: Release
 clone_depth: 1
 version: 6.0.0.{build}
-image: Visual Studio 2022
+image: Visual Studio 2026
 
 matrix:
   fast_finish: true
@@ -15,7 +15,7 @@ assembly_info:
   assembly_file_version: "{version}"
   assembly_informational_version: "{version}"
 
-# restore NuGet packages before running MSBuild
+# restore NuGet packages before running the build
 before_build:
   - echo CD                             %CD%
   - echo APPVEYOR                       %APPVEYOR%
@@ -34,9 +34,12 @@ before_build:
   - echo APPVEYOR_REPO_TAG_NAME         %APPVEYOR_REPO_TAG_NAME%
   - echo APPVEYOR_REPO_COMMIT           %APPVEYOR_REPO_COMMIT%
   - echo APPVEYOR_REPO_COMMIT_TIMESTAMP %APPVEYOR_REPO_COMMIT_TIMESTAMP%
-  - dotnet tool install --global coveralls.net --version 1.0.0
-  - nuget update -self
-  - nuget restore Maestro.sln
+  - dotnet tool install --global coveralls.net --version 4.0.1
+  - ps: |
+      $sdkVersion = dotnet --version
+      Write-Host "Using .NET SDK $sdkVersion"
+      if ([int](($sdkVersion -split '\.')[0]) -lt 10) { throw "The solution targets .NET 10 but dotnet resolved $sdkVersion" }
+  - dotnet restore Maestro.sln
   - ps: |
       $docfx = dotnet tool list -g | Select-String "^docfx\s"
       if ($docfx) {
@@ -54,10 +57,8 @@ environment:
   COVERALLS_REPO_TOKEN:
     secure: brg0Fy+w8aO/4JhYrsjvumIqAMCi26QNT3nJGUQNaKvLXSoXgywWn/WPCEnUJEEK
 
-build:
-  verbosity: minimal
-  parallel: true
-  project: Maestro.sln
+build_script:
+  - dotnet build Maestro.sln -c %CONFIGURATION% --no-restore -v minimal
 
 after_build:
   - publish.bat %CONFIGURATION%
@@ -68,7 +69,9 @@ test_script:
 - ps: >-
     dotnet test --logger:"trx;LogFileName=$(Get-Location)\TestResult.xml" /p:CollectCoverage=true /p:CoverletOutput="$(Get-Location)\OpenCoverCoverage.xml" /p:CoverletOutputFormat=lcov /p:CoverletOutputFormat=opencover .\Core.sln
 
-    & csmacnz.coveralls --opencover -i .\OpenCoverCoverage.net6.0.xml --repoToken $env:COVERALLS_REPO_TOKEN --commitId $env:APPVEYOR_REPO_COMMIT --commitBranch $env:APPVEYOR_REPO_BRANCH --commitAuthor $env:APPVEYOR_REPO_COMMIT_AUTHOR --commitEmail $env:APPVEYOR_REPO_COMMIT_AUTHOR_EMAIL --commitMessage $env:APPVEYOR_REPO_COMMIT_MESSAGE --jobId $env:APPVEYOR_JOB_ID
+    # coveralls.net is a net6.0 tool; allow it to run on the .NET 10 runtime
+    $env:DOTNET_ROLL_FORWARD = "Major"
+    & csmacnz.coveralls --opencover -i .\OpenCoverCoverage.net10.0-windows.xml --repoToken $env:COVERALLS_REPO_TOKEN --commitId $env:APPVEYOR_REPO_COMMIT --commitBranch $env:APPVEYOR_REPO_BRANCH --commitAuthor $env:APPVEYOR_REPO_COMMIT_AUTHOR --commitEmail $env:APPVEYOR_REPO_COMMIT_AUTHOR_EMAIL --commitMessage $env:APPVEYOR_REPO_COMMIT_MESSAGE --jobId $env:APPVEYOR_JOB_ID
 
     $wc = New-Object 'System.Net.WebClient'
 
