@@ -332,7 +332,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NSIS" Version="2.51.0" />
+    <PackageReference Include="NSIS" />
   </ItemGroup>
 
 </Project>

@@ -36,10 +36,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="OSGeo.MapGuide.Foundation" Version="4.0.0.10202" />
-    <PackageReference Include="OSGeo.MapGuide.Geometry" Version="4.0.0.10202" />
-    <PackageReference Include="OSGeo.MapGuide.PlatformBase" Version="4.0.0.10202" />
-    <PackageReference Include="OSGeo.MapGuide.Portable" Version="4.0.0.10202" />
+    <PackageReference Include="OSGeo.MapGuide.Foundation" />
+    <PackageReference Include="OSGeo.MapGuide.Geometry" />
+    <PackageReference Include="OSGeo.MapGuide.PlatformBase" />
+    <PackageReference Include="OSGeo.MapGuide.Portable" />
   </ItemGroup>
   
   <ItemGroup>

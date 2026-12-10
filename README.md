@@ -26,6 +26,10 @@ MapGuide Maestro is designed with flexiblity in mind. The application tries very
 
 This project is not affiliated with Autodesk or OSGeo.
 
+## Package versions
+
+NuGet package versions are managed centrally with [NuGet central package management](https://learn.microsoft.com/nuget/consume-packages/central-package-management). Every version is declared once in [Directory.Packages.props](./Directory.Packages.props) and projects reference packages without a `Version`, so bump a package by editing that file only. [DONOTUPGRADE.md](./DONOTUPGRADE.md) records the packages that must stay put and why.
+
 ## Unsupported Features
 
 MapGuide Maestro aims to support most of the features avalible in MapGuide Open Source and AIMS, but a few things are not (and will not) be supported:

@@ -454,10 +454,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Data.Odbc" Version="10.0.15">
+    <PackageReference Include="System.Data.Odbc">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="TreeViewAdv" Version="1.7.0" />
+    <PackageReference Include="TreeViewAdv" />
   </ItemGroup>
 
   <ItemGroup>

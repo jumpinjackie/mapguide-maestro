@@ -1,0 +1,71 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup Label="MapGuide">
+    <PackageVersion Include="OSGeo.MapGuide.Foundation" Version="4.0.0.10202" />
+    <PackageVersion Include="OSGeo.MapGuide.Geometry" Version="4.0.0.10202" />
+    <PackageVersion Include="OSGeo.MapGuide.PlatformBase" Version="4.0.0.10202" />
+    <PackageVersion Include="OSGeo.MapGuide.Portable" Version="4.0.0.10202" />
+    <PackageVersion Include="OSGeo.MapGuide.Viewer" Version="4.0.0.10202" />
+    <PackageVersion Include="OSGeo.MapGuide.Viewer.Portable" Version="4.0.0.10202" />
+  </ItemGroup>
+
+  <ItemGroup Label="Runtime">
+    <PackageVersion Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageVersion Include="Microsoft.Win32.Registry" Version="5.0.0" />
+    <PackageVersion Include="System.Data.Odbc" Version="10.0.15" />
+    <PackageVersion Include="System.Drawing.Common" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Core API">
+    <PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="3.0.1" />
+    <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="Polly" Version="8.9.1" />
+    <PackageVersion Include="ProjNet" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="UI">
+    <PackageVersion Include="DockPanelSuite" Version="3.1.1" />
+    <PackageVersion Include="DockPanelSuite.ThemeVS2003" Version="3.1.1" />
+    <PackageVersion Include="DockPanelSuite.ThemeVS2005Multithreading" Version="3.1.1" />
+    <PackageVersion Include="DockPanelSuite.ThemeVS2012" Version="3.1.1" />
+    <PackageVersion Include="DockPanelSuite.ThemeVS2013" Version="3.1.1" />
+    <PackageVersion Include="DockPanelSuite.ThemeVS2015" Version="3.1.1" />
+    <PackageVersion Include="TreeViewAdv" Version="1.7.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tools and addins">
+    <PackageVersion Include="CommandLineParser" Version="2.9.1" />
+    <PackageVersion Include="GeoAPI" Version="1.7.5" />
+    <PackageVersion Include="IronPython" Version="2.7.11" />
+    <PackageVersion Include="IronPython.StdLib" Version="2.7.11" />
+    <PackageVersion Include="Irony.Core" Version="1.0.7" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.ObjectPool" Version="10.0.15" />
+    <PackageVersion Include="Newtonsoft.Json.Schema" Version="4.0.2" />
+    <PackageVersion Include="NSIS" Version="2.51.0" />
+    <PackageVersion Include="RazorEngine.NetCore" Version="3.1.1" />
+    <PackageVersion Include="RestSharp" Version="106.15.0" />
+    <PackageVersion Include="SharpZipLib" Version="1.4.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Build">
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="coverlet.msbuild" Version="10.1.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
+    <PackageVersion Include="reportgenerator" Version="5.6.3" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.console" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="Xunit.SkippableFact" Version="1.5.85" />
+  </ItemGroup>
+
+</Project>
