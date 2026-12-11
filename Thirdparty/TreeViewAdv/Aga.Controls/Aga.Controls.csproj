@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <RootNamespace>Aga.Controls</RootNamespace>
+    <AssemblyName>Aga.Controls</AssemblyName>
+    <NoWarn>$(NoWarn);WFO1000;CA1416;SYSLIB0003;SYSLIB0006;SYSLIB0050</NoWarn>
+  </PropertyGroup>
+
+</Project>
+

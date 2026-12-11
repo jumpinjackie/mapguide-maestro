@@ -54,7 +54,7 @@ namespace Maestro.Base.UI
             InitializeComponent();
             Application.Idle += new EventHandler(OnIdle);
             ndResource.ToolTipProvider = new RepositoryItemToolTipProvider();
-            ndResource.DrawText += WeakEventHandler.Wrap<EventHandler<Aga.Controls.Tree.NodeControls.DrawEventArgs>>(OnNodeDrawText, (eh) => ndResource.DrawText -= eh);
+            ndResource.DrawText += WeakEventHandler.Wrap<EventHandler<Aga.Controls.Tree.NodeControls.DrawTextEventArgs>>(OnNodeDrawText, (eh) => ndResource.DrawText -= eh);
 
             var ts = ToolbarService.CreateToolStripItems("/Maestro/Shell/SiteExplorer/Toolbar", this, true); //NOXLATE
             tsSiteExplorer.Items.AddRange(ts);
@@ -424,7 +424,7 @@ namespace Maestro.Base.UI
             }
         }
 
-        private void OnNodeDrawText(object sender, Aga.Controls.Tree.NodeControls.DrawEventArgs e)
+        private void OnNodeDrawText(object sender, Aga.Controls.Tree.NodeControls.DrawTextEventArgs e)
         {
             if (e.Node.Tag == null)
                 return;

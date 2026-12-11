@@ -28,3 +28,9 @@ Temporarily unload all test projects
 Rebuild and your Form, Control and UserControl items should now be able to open in the VS WinForms designer.
 
 Once you've made whatever changes in your Form/Control/UserControl, make sure to restore the above projects to their original settings.
+
+## 2. `TreeViewAdv` is a vendored fork
+
+Maestro uses a vendored copy of the Aga.Controls `TreeViewAdv` library at [Thirdparty/TreeViewAdv](./Thirdparty/TreeViewAdv/README.md), taken from <https://github.com/stevencohn/treeviewadv> (a fork of the SourceForge project that includes the AdamsLair fixes and the 1.7.7 assemblies). Do not replace it with the `TreeViewAdv` NuGet package: that package is the 1.7.0 build, which stores its images as `BinaryFormatter` payloads in its embedded resources, and .NET 9 removed BinaryFormatter, so creating the control throws a `NotSupportedException` from `System.Resources.ResourceReader`.
+
+The vendored project targets `net10.0-windows` and generates preserialized resources, so its images do not need BinaryFormatter at build or run time.

@@ -457,7 +457,6 @@
     <PackageReference Include="System.Data.Odbc">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="TreeViewAdv" />
   </ItemGroup>
 
   <ItemGroup>
@@ -467,6 +466,7 @@
     <ProjectReference Include="..\OSGeo.FDO.Expressions\OSGeo.FDO.Expressions.csproj" />
     <ProjectReference Include="..\OSGeo.MapGuide.MaestroAPI\OSGeo.MapGuide.MaestroAPI.csproj" />
     <ProjectReference Include="..\Thirdparty\SharpDevelop\ICSharpCode.TextEditor\ICSharpCode.TextEditor.csproj" />
+    <ProjectReference Include="..\Thirdparty\TreeViewAdv\Aga.Controls\Aga.Controls.csproj" />
   </ItemGroup>
 
   <ItemGroup>
