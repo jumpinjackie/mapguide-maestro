@@ -11,6 +11,8 @@ IronPython is an open source implementation of the Python programming language w
 
 Maestro embeds an IronPython scripting engine allowing for easy scripting and automation of the application by users.
 
+The embedded engine is IronPython 3.4, which implements the Python 3.4 language. Scripts written for the IronPython 2.7 engine that older versions of Maestro embedded may need updating for Python 3 (for example, `print` is now a function).
+
 For more information about the .net specific details of IronPython, [click here](http://www.ironpython.net/documentation/dotnet)
 
 ## The Host Application
@@ -30,7 +32,7 @@ Each root node (connection) in the **Site Explorer** represents an <xref:OSGeo.M
 You can bring up documentation of any object or function with the `help` command. For example, to describe the structure of our global Host Application:
 
     >>> help(app)
-    ?Help on HostApplication in module __builtin__
+    ?Help on HostApplication in module builtins
      |      A simplified helper class that is exposed to python scripts to provide
      |                  convenience functionality or to workaround concepts that don't cleanly
      |                  translate to IronPython (eg. Generics)
