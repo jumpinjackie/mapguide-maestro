@@ -1,7 +1,11 @@
-﻿6.0m13
-======
+﻿6.0 Final
+=========
 
  - Local connection mode now uses the OSGeo.MapGuide.Portable 4.0 packages (previously mg-desktop 3.1.2)
+
+6.0m13
+======
+
  - Support clipboard copy of content from IronPython console
  - WMS Feature Source Editor: 
     - Improved resposiveness of advanced configuration dialog
