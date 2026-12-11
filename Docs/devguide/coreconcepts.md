@@ -19,7 +19,7 @@ There are 3 known implementations of the <xref:OSGeo.MapGuide.MaestroAPI.IServer
 
  * `Maestro.Http`: A HTTP implementation (that communicates with the http mapagent)
  * `Maestro.LocalNative`: A Local Native implementation (that wraps the official MapGuide API)
- * `Maestro.Local`: A Local implementation (that wraps the [mg-desktop](http://trac.osgeo.org/mapguide/wiki/mg-desktop) API)	
+ * `Maestro.Local`: A Local implementation (that wraps the MapGuide Portable API)	
 
 ## Service Interfaces
 

@@ -34,6 +34,10 @@ namespace Maestro.AddIn.Local.Commands
     {
         public override void Run()
         {
+            // TODO: Remove this workaround when the OSGeo.MapGuide.Portable 4.0.1 package
+            // is updated to fix foundational OSGeo.MapGuide assembly detection.
+            GC.KeepAlive(typeof(MgEnvelope));
+
             ResourceService.RegisterNeutralImages(Properties.Resources.ResourceManager);
             ResourceService.RegisterNeutralStrings(Strings.ResourceManager);
 
@@ -53,7 +57,7 @@ namespace Maestro.AddIn.Local.Commands
         {
             try
             {
-                MgdPlatform.Terminate();
+                MgPortablePlatform.Terminate();
             }
             catch (MgException ex)
             {

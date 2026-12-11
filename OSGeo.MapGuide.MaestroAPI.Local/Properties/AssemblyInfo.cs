@@ -19,4 +19,4 @@ using System.Runtime.InteropServices;
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("1a33e84e-0180-4b3f-bae5-51b1a62f6bd1")]
-[assembly: MaestroApiProvider("Maestro.Local", "Maestro connection wrapper for mg-desktop library", typeof(LocalConnection), true, true)]
+[assembly: MaestroApiProvider("Maestro.Local", "Maestro connection wrapper for MapGuide Portable library", typeof(LocalConnection), true, true)]

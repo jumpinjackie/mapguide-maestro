@@ -34,7 +34,7 @@ Fortunately, MapGuide Maestro is a capable alternative to MapGuide Studio. Besid
  * Maestro supports the creation and loading of MapGuide Packages (MGP) without needing to use the Site Administrator web application.
  * Maestro has a more active development cycle.
  * Maestro offers plenty of tools and shortcuts that greatly improves authoring productivity.
- * Maestro supports authoring data from an mg-desktop application
+ * Maestro supports authoring data from a MapGuide Portable application
  * Maestro includes other various tools and utilities that fully exploit the services provided by MapGuide
    * A Feature Source previewing utility
    * A Runtime Map state inspection tool

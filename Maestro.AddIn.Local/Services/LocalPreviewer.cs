@@ -92,7 +92,7 @@ namespace Maestro.AddIn.Local.Services
             var mapResId = new MgResourceIdentifier("Session:" + edSvc.SessionID + "//" + mapDef.ResourceType.ToString() + "Preview" + Guid.NewGuid() + "." + mapDef.ResourceType.ToString());
             conn.ResourceService.SetResourceXmlData(mapResId.ToString(), ObjectFactory.Serialize(mapDef));
 
-            //MgdMap map = new MgdMap(mapResId);
+            //MgPortableMap map = new MgPortableMap(mapResId);
 
             //var diag = new MapPreviewWindow(map, conn);
             //diag.ShowDialog();

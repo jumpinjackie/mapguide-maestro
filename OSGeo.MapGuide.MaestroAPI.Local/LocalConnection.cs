@@ -59,18 +59,18 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
 
         public static LocalConnection Create(NameValueCollection initParams) => new LocalConnection(initParams);
 
-        private MgdServiceFactory _fact;
+        private MgPortableServiceFactory _fact;
 
         protected LocalConnection(NameValueCollection initParams)
             : base()
         {
-            _fact = new MgdServiceFactory();
+            _fact = new MgPortableServiceFactory();
             _sessionId = Guid.NewGuid().ToString();
             _configFile = initParams[PARAM_CONFIG];
 
             var sw = new Stopwatch();
             sw.Start();
-            MgdPlatform.Initialize(_configFile);
+            MgPortablePlatform.Initialize(_configFile);
             sw.Stop();
             Trace.TraceInformation($"MapGuide Platform initialized in {sw.ElapsedMilliseconds}ms"); //NOXLATE
         }
@@ -122,12 +122,12 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         private string _configFile;
         private const string PARAM_CONFIG = "ConfigFile"; //NOXLATE
 
-        private MgdResourceService _resSvc;
-        private MgdFeatureService _featSvc;
-        private MgdDrawingService _drawSvc;
-        private MgdMappingService _mappingSvc;
-        private MgdRenderingService _renderSvc;
-        private MgdTileService _tileSvc;
+        private MgPortableResourceService _resSvc;
+        private MgPortableFeatureService _featSvc;
+        private MgPortableDrawingService _drawSvc;
+        private MgPortableMappingService _mappingSvc;
+        private MgPortableRenderingService _renderSvc;
+        private MgPortableTileService _tileSvc;
 
         protected override void Dispose(bool disposing)
         {
@@ -150,50 +150,50 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             }
         }
 
-        private MgdResourceService GetResourceService()
+        private MgPortableResourceService GetResourceService()
         {
             if (_resSvc == null)
-                _resSvc = (MgdResourceService)_fact.CreateService(MgServiceType.ResourceService);
+                _resSvc = (MgPortableResourceService)_fact.CreateService(MgServiceType.ResourceService);
 
             return _resSvc;
         }
 
-        private MgdFeatureService GetFeatureService()
+        private MgPortableFeatureService GetFeatureService()
         {
             if (_featSvc == null)
-                _featSvc = (MgdFeatureService)_fact.CreateService(MgServiceType.FeatureService);
+                _featSvc = (MgPortableFeatureService)_fact.CreateService(MgServiceType.FeatureService);
 
             return _featSvc;
         }
 
-        private MgdDrawingService GetDrawingService()
+        private MgPortableDrawingService GetDrawingService()
         {
             if (_drawSvc == null)
-                _drawSvc = (MgdDrawingService)_fact.CreateService(MgServiceType.DrawingService);
+                _drawSvc = (MgPortableDrawingService)_fact.CreateService(MgServiceType.DrawingService);
 
             return _drawSvc;
         }
 
-        private MgdMappingService GetMappingService()
+        private MgPortableMappingService GetMappingService()
         {
             if (_mappingSvc == null)
-                _mappingSvc = (MgdMappingService)_fact.CreateService(MgServiceType.MappingService);
+                _mappingSvc = (MgPortableMappingService)_fact.CreateService(MgServiceType.MappingService);
 
             return _mappingSvc;
         }
 
-        private MgdRenderingService GetRenderingService()
+        private MgPortableRenderingService GetRenderingService()
         {
             if (_renderSvc == null)
-                _renderSvc = (MgdRenderingService)_fact.CreateService(MgServiceType.RenderingService);
+                _renderSvc = (MgPortableRenderingService)_fact.CreateService(MgServiceType.RenderingService);
 
             return _renderSvc;
         }
 
-        private MgdTileService GetTileService()
+        private MgPortableTileService GetTileService()
         {
             if (_tileSvc == null)
-                _tileSvc = (MgdTileService)_fact.CreateService(MgServiceType.TileService);
+                _tileSvc = (MgPortableTileService)_fact.CreateService(MgServiceType.TileService);
 
             return _tileSvc;
         }
@@ -617,7 +617,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             return klass;
         }
 
-        public override Version SiteVersion => typeof(MgdMap).Assembly.GetName().Version;
+        public override Version SiteVersion => typeof(MgPortableMap).Assembly.GetName().Version;
 
         public override string[] GetCustomPropertyNames() => new string[0];
 
@@ -901,7 +901,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             }
         }
 
-        public string DisplayName => $"Local MgDesktop ({_configFile})"; //NOXLATE
+        public string DisplayName => $"Local MapGuide Portable ({_configFile})"; //NOXLATE
 
         public void RestartSession()
         {
@@ -913,7 +913,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             try
             {
-                MgdFeatureService fs = GetFeatureService();
+                MgPortableFeatureService fs = GetFeatureService();
                 MgFeatureReader fr = null;
                 try
                 {
@@ -939,7 +939,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             try
             {
-                MgdFeatureService fs = GetFeatureService();
+                MgPortableFeatureService fs = GetFeatureService();
                 return fs.UpdateMatchingFeatures(fsId, className, props, filter);
             }
             catch (MgException ex)
@@ -956,7 +956,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             try
             {
-                MgdFeatureService fs = GetFeatureService();
+                MgPortableFeatureService fs = GetFeatureService();
                 return fs.DeleteFeatures(fsId, className, filter);
             }
             catch (MgException ex)
@@ -973,7 +973,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             try
             {
-                MgdFeatureService fs = GetFeatureService();
+                MgPortableFeatureService fs = GetFeatureService();
                 fs.ApplySchema(fsId, schemaToApply);
             }
             catch (MgException ex)
@@ -990,7 +990,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         {
             try
             {
-                MgdFeatureService fs = GetFeatureService();
+                MgPortableFeatureService fs = GetFeatureService();
                 fs.CreateFeatureSource(fsId, fp);
             }
             catch (MgException ex)
@@ -1011,7 +1011,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
         public override RuntimeMap CreateMap(string runtimeMapResourceId, IMapDefinition mdf, double metersPerUnit, bool suppressErrors)
         {
             var mdfId = new MgResourceIdentifier(mdf.ResourceID);
-            var implMap = new MgdMap(mdfId);
+            var implMap = new MgPortableMap(mdfId);
             var map = new LocalRuntimeMap(this, implMap, suppressErrors);
             map.ResourceID = runtimeMapResourceId;
             map.ResetDirtyState();
@@ -1026,8 +1026,8 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
 
             var rtGroup = new MgLayerGroup(group.Name);
             rtGroup.DisplayInLegend = group.ShowInLegend;
-            MgdMap.SetGroupExpandInLegend(rtGroup, group.ExpandInLegend);
-            //MgdMap.SetLayerGroupType(rtGroup, MgLayerGroupType.BaseMap);
+            MgPortableMap.SetGroupExpandInLegend(rtGroup, group.ExpandInLegend);
+            //MgPortableMap.SetLayerGroupType(rtGroup, MgLayerGroupType.BaseMap);
             rtGroup.LegendLabel = group.LegendLabel;
             rtGroup.Visible = group.Visible;
 
@@ -1042,7 +1042,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
 
             var rtGroup = new MgLayerGroup(group.Name);
             rtGroup.DisplayInLegend = group.ShowInLegend;
-            MgdMap.SetGroupExpandInLegend(rtGroup, group.ExpandInLegend);
+            MgPortableMap.SetGroupExpandInLegend(rtGroup, group.ExpandInLegend);
             rtGroup.LegendLabel = group.LegendLabel;
             rtGroup.Visible = group.Visible;
 
@@ -1078,18 +1078,18 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 throw new ArgumentException("Instance is not a LocalRuntimeMap", nameof(parent)); //NOXLATE
 
             var ldfId = new MgResourceIdentifier(ldf.ResourceID);
-            var layer = new MgdLayer(ldfId, GetResourceService());
+            var layer = new MgPortableLayer(ldfId, GetResourceService());
             return new LocalRuntimeMapLayer(impl, layer, this, suppressErrors);
         }
 
         public Stream RenderDynamicOverlay(RuntimeMap map, MapSelection selection, string format) => RenderDynamicOverlay(map, selection, format, true);
 
-        private static MgdSelection Convert(MgdMap map, MapSelection sel)
+        private static MgPortableSelection Convert(MgPortableMap map, MapSelection sel)
         {
             if (sel == null)
                 return null;
 
-            MgdSelection impl = new MgdSelection(map);
+            MgPortableSelection impl = new MgPortableSelection(map);
             var xml = sel.ToXml();
             if (!string.IsNullOrEmpty(xml))
                 impl.FromXml(xml);
@@ -1121,7 +1121,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             {
                 var implMap = impl.GetWrappedInstance();
                 var sel = Convert(implMap, selection);
-                var opts = new MgdRenderingOptions(format, behaviour, new MgColor(selectionColor));
+                var opts = new MgPortableRenderingOptions(format, behaviour, new MgColor(selectionColor));
                 return renderSvc.RenderDynamicOverlay(implMap, sel, opts);
             };
             return new MgReadOnlyStream(fetch);
@@ -1269,7 +1269,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
                 layerAttributeFilter = (int)extraOptions.LayerAttributeFilter;
             }
 
-            MgdFeatureInformation info = rs.QueryFeatures(map, layerNames, r.Read(wkt), op, featureFilter, maxFeatures, layerAttributeFilter);
+            MgPortableFeatureInformation info = rs.QueryFeatures(map, layerNames, r.Read(wkt), op, featureFilter, maxFeatures, layerAttributeFilter);
             string xml = "";
             GetByteReaderMethod fetch = info.ToXml;
             using (var sr = new StreamReader(new MgReadOnlyStream(fetch)))
@@ -1327,7 +1327,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             GetByteReaderMethod fetch = () =>
             {
                 var mdfId = new MgResourceIdentifier(mapDefinitionId);
-                var map = new MgdMap(mdfId);
+                var map = new MgPortableMap(mdfId);
 
                 map.SetViewCenterXY(x, y);
                 map.SetViewScale(scale);

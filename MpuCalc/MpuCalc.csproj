@@ -12,7 +12,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="mapguide-api-base-x64" Version="3.1.2.9484" />
+    <PackageReference Include="OSGeo.MapGuide.Foundation" />
+    <PackageReference Include="OSGeo.MapGuide.Geometry" />
+    <PackageReference Include="OSGeo.MapGuide.PlatformBase" />
   </ItemGroup>
 
 </Project>

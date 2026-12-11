@@ -698,9 +698,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CommandLineParser" Version="2.9.1" />
-    <PackageReference Include="Newtonsoft.Json.Schema" Version="4.0.2" />
-    <PackageReference Include="RazorEngine.NetCore" Version="3.1.1" />
+    <PackageReference Include="CommandLineParser" />
+    <PackageReference Include="Newtonsoft.Json.Schema" />
+    <PackageReference Include="RazorEngine.NetCore" />
   </ItemGroup>
 
   <ItemGroup>

@@ -36,8 +36,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="mg-desktop-viewer-x64" Version="3.1.2.9484" />
-    <PackageReference Include="mg-desktop-x64" Version="3.1.2.9484" />
+    <PackageReference Include="OSGeo.MapGuide.Foundation" />
+    <PackageReference Include="OSGeo.MapGuide.Geometry" />
+    <PackageReference Include="OSGeo.MapGuide.PlatformBase" />
+    <PackageReference Include="OSGeo.MapGuide.Portable" />
   </ItemGroup>
   
   <ItemGroup>

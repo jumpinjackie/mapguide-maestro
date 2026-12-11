@@ -12,10 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="IronPython" Version="2.7.11">
+    <PackageReference Include="IronPython">
     <IncludeAssets>all</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="IronPython.StdLib" Version="2.7.11" />
+    <PackageReference Include="IronPython.StdLib" />
   </ItemGroup>
 
   <ItemGroup>

@@ -64,9 +64,9 @@ namespace Maestro.LiveMapEditor
             //property is set
             ResourcePreviewerFactory.RegisterPreviewer("Maestro.LocalNative", new LocalMapPreviewer(new StubPreviewer(), urlLauncher, null)); //NOXLATE
 
-            //Can't use this code, it requires a call to MgdPlatform.Initialize which we can't call indirectly :(
+            //Can't use this code, it requires a call to MgPortablePlatform.Initialize which we can't call indirectly :(
             /*
-            //Try to tap into mg-desktop coordinate system services if possible
+            //Try to tap into MapGuide Portable coordinate system services if possible
             try
             {
                 var provEntry = ConnectionProviderRegistry.FindProvider("Maestro.Local"); //NOXLATE
@@ -86,13 +86,13 @@ namespace Maestro.LiveMapEditor
 
                             CsHelper.DefaultCalculator = calc;
                             CsHelper.DefaultCatalog = csCatalog;
-                            Debug.WriteLine("Using mg-desktop coordinate system services where possible"); //NOXLATE
+                            Debug.WriteLine("Using MapGuide Portable coordinate system services where possible"); //NOXLATE
                         }
                     }
                 }
                 else
                 {
-                    Debug.WriteLine("No mg-desktop coordinate system services to tap into. Using default services"); //NOXLATE
+                    Debug.WriteLine("No MapGuide Portable coordinate system services to tap into. Using default services"); //NOXLATE
                 }
             }
             catch (Exception ex)

@@ -85,7 +85,7 @@ namespace LocalConfigure.Properties {
         /// <summary>
         ///   Looks up a localized string similar to &lt;ConnectionProvider&gt;
         ///    &lt;Name&gt;Maestro.Local&lt;/Name&gt;
-        ///    &lt;Description&gt;Connection that wraps the mg-desktop library&lt;/Description&gt;
+        ///    &lt;Description&gt;Connection that wraps the MapGuide Portable library&lt;/Description&gt;
         ///    &lt;Assembly&gt;%ADDINDIR%\OSGeo.MapGuide.MaestroAPI.Local.dll&lt;/Assembly&gt;
         ///    &lt;Type&gt;OSGeo.MapGuide.MaestroAPI.Local.LocalConnection&lt;/Type&gt;
         ///&lt;/ConnectionProvider&gt;.

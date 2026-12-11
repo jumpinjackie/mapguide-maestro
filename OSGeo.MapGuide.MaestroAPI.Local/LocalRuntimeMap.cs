@@ -33,15 +33,15 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
     // A general note about this implementation
     //
     // The only thing this shares with RuntimeMap is the ancestry (which is needed if we want to use rendering APIs) because
-    // other than that, these implementations are complete wrappers around their respective MgdMap, MgLayerGroup and MgLayerBase
+    // other than that, these implementations are complete wrappers around their respective MgPortableMap, MgLayerGroup and MgLayerBase
     // classes, barely touching anything from their respective superclasses (and almost overriding everything from their parents)
 
     internal class LocalRuntimeMap : RuntimeMap
     {
-        private MgdMap _impl;
+        private MgPortableMap _impl;
         private LocalConnection _conn;
 
-        public LocalRuntimeMap(LocalConnection conn, MgdMap map, bool suppressErrors)
+        public LocalRuntimeMap(LocalConnection conn, MgPortableMap map, bool suppressErrors)
             : base(conn)
         {
             _impl = map;
@@ -311,7 +311,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             this.IsDirty = false;
         }
 
-        public MgdMap GetWrappedInstance()
+        public MgPortableMap GetWrappedInstance()
         {
             return _impl;
         }
@@ -356,7 +356,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             }
             set
             {
-                Action<bool> setter = (val) => { MgdMap.SetGroupExpandInLegend(_impl, val); };
+                Action<bool> setter = (val) => { MgPortableMap.SetGroupExpandInLegend(_impl, val); };
                 ObservableSet(_impl.ExpandInLegend, value, setter, "ExpandInLegend");
             }
         }
@@ -502,7 +502,7 @@ namespace OSGeo.MapGuide.MaestroAPI.Local
             set
             {
                 if (_disableChangeTracking) return; //Still initializing it seems
-                Action<bool> setter = (val) => { MgdMap.SetLayerExpandInLegend(_impl, val); };
+                Action<bool> setter = (val) => { MgPortableMap.SetLayerExpandInLegend(_impl, val); };
                 if (ObservableSet(_impl.ExpandInLegend, value, setter, "ExpandInLegend"))
                     _parent.MakeDirty();
             }

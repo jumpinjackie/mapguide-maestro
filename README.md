@@ -12,7 +12,7 @@ MapGuide Maestro is written in 100% managed C#, targeting the .net Framework. It
     * Designed for maximum productivity and authoring efficiency
     * Provides validation services with a rich set of validation rules for ensuring integrity of your resources, data sources and configurations.
     * Maestro is built on a flexible extension architecture allowing for custom addins. Some addins bundled with Maestro include:
-       * An addin for managing resources in a locally bundled [mg-desktop](https://trac.osgeo.org/mapguide/wiki/mg-desktop)
+       * An addin for managing resources in a locally bundled [MapGuide Portable](https://mapguide.osgeo.org)
        * An addin for creating and editing [mapguide-rest](https://github.com/jumpinjackie/mapguide-rest) configuration files.
        * An addin for scripting/automating Maestro via [IronPython](http://ironpython.net/)
  * An API (MaestroAPI) that provides unified access to services provided by MapGuide/aims that consists of:
@@ -20,11 +20,15 @@ MapGuide Maestro is written in 100% managed C#, targeting the .net Framework. It
     * A unified provider-based API for accessing services provided by MapGuide/AIMS through a common set of interfaces:
         * A HTTP provider for accessing the mapagent
         * A provider that wraps the official MapGuide API
-        * A provider that wraps the [mg-desktop](https://trac.osgeo.org/mapguide/wiki/mg-desktop) API
+        * A provider that wraps the [MapGuide Portable](https://mapguide.osgeo.org) API
 
 MapGuide Maestro is designed with flexiblity in mind. The application tries very hard not to take any options away, and always allows you to edit the internal XML representation of any resources you are working with. This ensures that features that are missing from the specialized editor user interfaces can still be accessed, and allows Maestro to be future-proofed against any new resource types that MapGuide/AIMS may introduce in the future.
 
 This project is not affiliated with Autodesk or OSGeo.
+
+## Package versions
+
+NuGet package versions are managed centrally with [NuGet central package management](https://learn.microsoft.com/nuget/consume-packages/central-package-management). Every version is declared once in [Directory.Packages.props](./Directory.Packages.props) and projects reference packages without a `Version`, so bump a package by editing that file only. [DONOTUPGRADE.md](./DONOTUPGRADE.md) records the packages that must stay put and why.
 
 ## Unsupported Features
 
