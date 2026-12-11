@@ -51,9 +51,25 @@ namespace Maestro.Base.UI
 
         private void OnLogMessage(object sender, LogMessageEventArgs msg)
         {
-            if (!txtMessages.IsDisposed)
+            if (txtMessages.IsDisposed)
+                return;
+
+            string line = $"[{msg.LogDate.ToString("dd MMM yyyy hh:mm:ss")}]: {msg.Message}"; //NOXLATE
+
+            if (txtMessages.InvokeRequired)
             {
-                txtMessages.AppendText($"[{msg.LogDate.ToString("dd MMM yyyy hh:mm:ss")}]: {msg.Message}"); //NOXLATE
+                txtMessages.Invoke(() =>
+                {
+                    if (!txtMessages.IsDisposed)
+                    {
+                        txtMessages.AppendText(line);
+                        txtMessages.ScrollToCaret();
+                    }
+                });
+            }
+            else
+            {
+                txtMessages.AppendText(line);
                 txtMessages.ScrollToCaret();
             }
         }
