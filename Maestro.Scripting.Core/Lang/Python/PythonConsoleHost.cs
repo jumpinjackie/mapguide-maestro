@@ -39,6 +39,7 @@ using Maestro.Editors.Common;
 using Microsoft.Scripting.Hosting;
 using Microsoft.Scripting.Hosting.Providers;
 using Microsoft.Scripting.Hosting.Shell;
+using System.Diagnostics;
 using System.Text;
 
 namespace Maestro.Scripting.Core.Lang.Python
@@ -134,7 +135,41 @@ namespace Maestro.Scripting.Core.Lang.Python
         {
             _pythonConsole = new PythonConsole(_textEditor, commandLine, this, _hostApp);
             SetScriptStream(new PythonOutputStream(_pythonConsole, _textEditor));
+            SetStandardStreamEncoding(engine);
             return _pythonConsole;
+        }
+
+        /// <remarks>
+        /// The engine binds <c>sys.stdout</c> and <c>sys.stderr</c> to the process console when it is
+        /// created, before the streams above are redirected. A console-less (GUI) process reports a
+        /// UTF-16 console, so those streams keep encoding at UTF-16 while writing to a stream that
+        /// decodes UTF-8, which interleaves NUL characters into everything printed. Rebind them to
+        /// UTF-8 over the same underlying stream, matching what <see cref="SetScriptStream"/> configured.
+        /// </remarks>
+        private const string StreamEncodingScript = @"
+import sys
+import io
+
+for __name in ('stdout', 'stderr'):
+    __stream = getattr(sys, __name)
+    __buffer = getattr(__stream, 'buffer', None)
+    __encoding = getattr(__stream, 'encoding', '') or ''
+    if __buffer is not None and __encoding.lower().replace('-', '') != 'utf8':
+        setattr(sys, __name, io.TextIOWrapper(__stream.detach(), encoding='utf-8', line_buffering=True))
+del __name, __stream, __buffer, __encoding
+";
+
+        private static void SetStandardStreamEncoding(ScriptEngine engine)
+        {
+            try
+            {
+                engine.Execute(StreamEncodingScript);
+            }
+            catch (Exception ex)
+            {
+                // The standard streams keep us working, just with the engine's own encoding
+                Debug.WriteLine("Failed to set standard stream encoding: " + ex); //NOXLATE
+            }
         }
 
         void IConsoleLineHook.OnBeginWaitForNextLine()
