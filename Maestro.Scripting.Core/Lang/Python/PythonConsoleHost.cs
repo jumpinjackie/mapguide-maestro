@@ -136,6 +136,7 @@ namespace Maestro.Scripting.Core.Lang.Python
             _pythonConsole = new PythonConsole(_textEditor, commandLine, this, _hostApp);
             SetScriptStream(new PythonOutputStream(_pythonConsole, _textEditor));
             SetStandardStreamEncoding(engine);
+            PythonAssemblyResolver.Install();
             return _pythonConsole;
         }
 

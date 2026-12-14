@@ -121,6 +121,34 @@ The IronPython console also supports loading pre-defined scripts. Click **Run Fi
 
 All classes and functions defined in that python script will be loaded into the console's global namespace.
 
+## Loading compiled .NET assemblies
+
+A compiled .NET library can be loaded from the console with the `clr` module, which lets a script call into your own code.
+
+An assembly **name** is resolved through the Python search path, so the directory that holds the assembly must be on `sys.path` before it is referenced:
+
+    >>> import sys
+    >>> sys.path.append(r"d:\PATH\TO\MyPlugin")
+    >>> import clr
+    >>> clr.AddReference("MyPlugin")
+    >>> import MyNamespace
+    >>> MyNamespace.MyCommand()
+
+Alternatively, pass the full path to the assembly, which adds its directory to the search path for you:
+
+    >>> import clr
+    >>> clr.AddReferenceToFileAndPath(r"d:\PATH\TO\MyPlugin\MyPlugin.dll")
+    >>> import MyNamespace
+    >>> MyNamespace.MyCommand()
+
+An assembly that ships its own dependencies alongside it can also be loaded by path, and then used through the returned assembly object. Its dependencies are resolved from the directory that holds it, including any subdirectories named by its own `.deps.json`:
+
+    >>> import clr
+    >>> plugin = clr.LoadAssemblyFromFileWithPath(r"d:\PATH\TO\MyPlugin\MyPlugin.dll")
+    >>> plugin.MyNamespace.MyCommand()
+
+A library compiled against the .NET Framework can be loaded this way; its references to framework assemblies (for example `System.Windows.Forms`) bind to the .NET versions that Maestro runs on.
+
 ## Example scripts
 
 You can find some example scripts [here](http://trac.osgeo.org/mapguide/wiki/CodeSamples/Other/MaestroScripts) which may give you some ideas as to what you can do through scripting and automation with IronPython
