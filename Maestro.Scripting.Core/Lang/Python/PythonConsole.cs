@@ -34,6 +34,7 @@
 
 using ICSharpCode.TextEditor.Document;
 using Maestro.Editors.Common;
+using Microsoft.Scripting.Hosting;
 using Microsoft.Scripting.Hosting.Shell;
 using System.Diagnostics;
 using System.Drawing;
@@ -136,6 +137,53 @@ namespace Maestro.Scripting.Core.Lang.Python
 
         public IList<string> GetGlobals(string name) => _commandLine.GetGlobals(name);
 
+        /// <summary>
+        /// Gets the names defined in the console namespace (e.g. functions and classes loaded by
+        /// Run File, or names created by earlier console input) that start with the specified prefix.
+        /// </summary>
+        public IList<string> GetConsoleGlobals(string prefix)
+        {
+            var globals = new List<string>();
+            var scope = _commandLine.ScriptScope;
+            if (scope == null)
+                return globals;
+
+            foreach (string name in scope.GetVariableNames())
+            {
+                if (name.StartsWith(prefix, StringComparison.Ordinal))
+                    globals.Add(name);
+            }
+            globals.Sort(StringComparer.Ordinal);
+            return globals;
+        }
+
+        /// <inheritdoc/>
+        public string GetGlobalDoc(string name)
+        {
+            try
+            {
+                var scope = _commandLine.ScriptScope;
+                if (scope == null)
+                    return string.Empty;
+
+                if (!IsValidMemberAccessExpression(name) || name.IndexOf('.') >= 0)
+                    return string.Empty;
+
+                if (!scope.ContainsVariable(name))
+                    return string.Empty;
+
+                var value = scope.GetVariable(name);
+                if (value == null)
+                    return string.Empty;
+
+                return DescribeMember(scope.Engine.CreateOperations(), value);
+            }
+            catch
+            {
+                return string.Empty;
+            }
+        }
+
         /// <inheritdoc/>
         public string GetMemberDoc(string name, string memberName)
         {
@@ -162,29 +210,34 @@ namespace Maestro.Scripting.Core.Lang.Python
                 if (!ops.TryGetMember(obj, memberName, out object? member) || member == null)
                     return string.Empty;
 
-                // Collect call signatures (for functions/methods/constructors)
-                var signatures = ops.GetCallSignatures(member);
-
-                // Prefer .NET XML documentation (has summary + parameter descriptions),
-                // fall back to the DLR's built-in documentation if XML docs are unavailable
-                var doc = XmlDocHelper.GetFullMemberDoc(member)
-                       ?? ops.GetDocumentation(member)
-                       ?? string.Empty;
-
-                if (signatures != null && signatures.Count > 0)
-                {
-                    string sigText = string.Join(Environment.NewLine, signatures);
-                    if (!string.IsNullOrEmpty(doc))
-                        return sigText + Environment.NewLine + Environment.NewLine + doc;
-                    return sigText;
-                }
-
-                return doc;
+                return DescribeMember(ops, member);
             }
             catch
             {
                 return string.Empty;
             }
+        }
+
+        private static string DescribeMember(ObjectOperations ops, object member)
+        {
+            // Collect call signatures (for functions/methods/constructors)
+            var signatures = ops.GetCallSignatures(member);
+
+            // Prefer .NET XML documentation (has summary + parameter descriptions),
+            // fall back to the DLR's built-in documentation if XML docs are unavailable
+            var doc = XmlDocHelper.GetFullMemberDoc(member)
+                   ?? ops.GetDocumentation(member)
+                   ?? string.Empty;
+
+            if (signatures != null && signatures.Count > 0)
+            {
+                string sigText = string.Join(Environment.NewLine, signatures);
+                if (!string.IsNullOrEmpty(doc))
+                    return sigText + Environment.NewLine + Environment.NewLine + doc;
+                return sigText;
+            }
+
+            return doc;
         }
 
         /// <summary>
@@ -375,9 +428,51 @@ namespace Maestro.Scripting.Core.Lang.Python
 
             if (ch == '.')
             {
-                ShowCompletionWindow();
+                ShowCompletionWindow(ch);
+            }
+            else if (_textEditor.IsCompletionWindowDisplayed)
+            {
+                // Dismiss the completion list once the typed character can no longer be part of the
+                // name being completed
+                if (!IsIdentifierPart(ch) || (_identCompletionActive && ShouldDismissNameCompletion(ch)))
+                    _textEditor.ProcessKeyPress(Keys.Escape);
+            }
+            else if (IsIdentifierStart(ch))
+            {
+                ShowCompletionWindow(ch);
             }
             return false;
+        }
+
+        private static bool IsIdentifierStart(char ch) => char.IsLetter(ch) || ch == '_';
+
+        private static bool IsIdentifierPart(char ch) => char.IsLetterOrDigit(ch) || ch == '_';
+
+        private bool _identCompletionActive;
+
+        /// <summary>
+        /// Gets the identifier text being typed at the cursor.
+        /// </summary>
+        private string GetTypedIdentifier()
+        {
+            string line = _textEditor.GetLine(_textEditor.Line);
+            int column = _textEditor.Column;
+            if (column > line.Length)
+                column = line.Length;
+            int start = column;
+            while (start > 0 && IsIdentifierPart(line[start - 1]))
+                start--;
+            return line.Substring(start, column - start);
+        }
+
+        private bool ShouldDismissNameCompletion(char ch)
+        {
+            string typed = GetTypedIdentifier() + ch;
+            if (typed.Length == 0 || !IsIdentifierStart(typed[0]))
+                return true;
+
+            var matches = GetConsoleGlobals(typed);
+            return matches.Count == 0 || (matches.Count == 1 && matches[0] == typed);
         }
 
         /// <summary>
@@ -488,11 +583,21 @@ namespace Maestro.Scripting.Core.Lang.Python
             }
         }
 
-        private void ShowCompletionWindow()
+        private void ShowCompletionWindow(char ch)
         {
+            if (_textEditor.IsCompletionWindowDisplayed)
+                _textEditor.ProcessKeyPress(Keys.Escape);
+
             using (var completionProvider = new PythonConsoleCompletionDataProvider(this))
             {
-                _textEditor.ShowCompletionWindow(completionProvider);
+                _identCompletionActive = ch != '.';
+                if (_identCompletionActive)
+                {
+                    // Tell the completion window to replace the identifier already typed, not just
+                    // the characters following the trigger character
+                    completionProvider.PreSelection = GetTypedIdentifier();
+                }
+                _textEditor.ShowCompletionWindow(completionProvider, ch);
             }
         }
 

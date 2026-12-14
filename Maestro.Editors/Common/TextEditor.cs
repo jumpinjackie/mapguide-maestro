@@ -389,6 +389,16 @@ namespace Maestro.Editors.Common
 
         public override bool IsCompletionWindowDisplayed => completionWindow != null;
 
+        public override bool ProcessKeyPress(Keys keyData)
+        {
+            if (completionWindow != null && keyData == Keys.Escape)
+            {
+                completionWindow.Close();
+                return true;
+            }
+            return false;
+        }
+
         public override void ShowCompletionWindow(ICompletionDataProvider completionDataProvider, char firstChar)
         {
             completionWindow = CodeCompletionWindow.ShowCompletionWindow(textEditorControl.ParentForm, textEditorControl, String.Empty, completionDataProvider, firstChar);

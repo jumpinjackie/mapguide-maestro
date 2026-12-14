@@ -121,6 +121,10 @@ The IronPython console also supports loading pre-defined scripts. Click **Run Fi
 
 All classes and functions defined in that python script will be loaded into the console's global namespace.
 
+While typing a name in the console, the console offers autocomplete suggestions for the names defined in its
+global namespace (including the functions and classes a script defined), and for the members of an object after
+typing a dot.
+
 ## Loading compiled .NET assemblies
 
 A compiled .NET library can be loaded from the console with the `clr` module, which lets a script call into your own code.
