@@ -40,8 +40,8 @@
   <ItemGroup Label="Tools and addins">
     <PackageVersion Include="CommandLineParser" Version="2.9.1" />
     <PackageVersion Include="GeoAPI" Version="1.7.5" />
-    <PackageVersion Include="IronPython" Version="2.7.11" />
-    <PackageVersion Include="IronPython.StdLib" Version="2.7.11" />
+    <PackageVersion Include="IronPython" Version="3.4.2" />
+    <PackageVersion Include="IronPython.StdLib" Version="3.4.2" />
     <PackageVersion Include="Irony.Core" Version="1.0.7" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.ObjectPool" Version="10.0.15" />

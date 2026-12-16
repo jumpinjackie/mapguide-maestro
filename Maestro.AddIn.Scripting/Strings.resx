@@ -123,6 +123,15 @@
   <data name="Error_NoPreviewer" xml:space="preserve">
     <value>No Previewer found for connection provider: {0}</value>
   </data>
+  <data name="Error_ScriptSyntax" xml:space="preserve">
+    <value>Syntax error in {0} (line {1}, column {2}): {3}</value>
+  </data>
+  <data name="Error_ScriptExecution" xml:space="preserve">
+    <value>Error running {0}: {1}</value>
+  </data>
+  <data name="Script_RunSuccess" xml:space="preserve">
+    <value>Ran {0} successfully</value>
+  </data>
   <data name="Title_IronPython_Console" xml:space="preserve">
     <value>IronPython Console</value>
   </data>

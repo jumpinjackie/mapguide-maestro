@@ -79,6 +79,33 @@ namespace Maestro.AddIn.Scripting {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Syntax error in {0} (line {1}, column {2}): {3}.
+        /// </summary>
+        internal static string Error_ScriptSyntax {
+            get {
+                return ResourceManager.GetString("Error_ScriptSyntax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error running {0}: {1}.
+        /// </summary>
+        internal static string Error_ScriptExecution {
+            get {
+                return ResourceManager.GetString("Error_ScriptExecution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ran {0} successfully.
+        /// </summary>
+        internal static string Script_RunSuccess {
+            get {
+                return ResourceManager.GetString("Script_RunSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IronPython Console.
         /// </summary>
         internal static string Title_IronPython_Console {

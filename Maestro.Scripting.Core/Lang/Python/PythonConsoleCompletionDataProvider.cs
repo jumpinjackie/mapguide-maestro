@@ -57,8 +57,61 @@ namespace Maestro.Scripting.Core.Lang.Python
 
         public ICompletionData[] GenerateCompletionData(string fileName, TextArea textArea, char charTyped)
         {
-            return GenerateCompletionData(GetLineText(textArea));
+            if (charTyped == '.')
+                return GenerateCompletionData(GetLineText(textArea));
+
+            return GenerateIdentifierCompletionData(GetTextBeforeCaret(textArea), charTyped);
         }
+
+        /// <summary>
+        /// Generates completion data for a name being typed in the console, using the names defined
+        /// in the console namespace (e.g. functions and classes loaded with Run File).
+        /// </summary>
+        /// <param name="textBeforeCaret">The line text up to the caret (including any prompt).</param>
+        /// <param name="charTyped">The character that triggered the completion, which has not been inserted yet.</param>
+        internal ICompletionData[] GenerateIdentifierCompletionData(string textBeforeCaret, char charTyped)
+        {
+            List<DefaultCompletionData> items = new List<DefaultCompletionData>();
+            if (!TryGetTypedIdentifierPrefix(textBeforeCaret, out string prefix))
+                return items.ToArray();
+
+            string typed = prefix + charTyped;
+            if (typed.Length == 0 || !IsIdentifierStart(typed[0]))
+                return items.ToArray();
+
+            try
+            {
+                foreach (string global in memberProvider.GetConsoleGlobals(typed))
+                {
+                    string doc = memberProvider.GetGlobalDoc(global);
+                    items.Add(new DefaultCompletionData(global, doc, 0));
+                }
+            }
+            catch
+            {
+                // Do nothing.
+            }
+            return items.ToArray();
+        }
+
+        private static bool TryGetTypedIdentifierPrefix(string textBeforeCaret, out string prefix)
+        {
+            prefix = string.Empty;
+            int start = textBeforeCaret.Length;
+            while (start > 0 && IsIdentifierPart(textBeforeCaret[start - 1]))
+                start--;
+
+            // Attribute access (e.g. "obj.") is handled by the member completion path
+            if (start > 0 && textBeforeCaret[start - 1] == '.')
+                return false;
+
+            prefix = textBeforeCaret.Substring(start);
+            return true;
+        }
+
+        private static bool IsIdentifierStart(char ch) => char.IsLetter(ch) || ch == '_';
+
+        private static bool IsIdentifierPart(char ch) => char.IsLetterOrDigit(ch) || ch == '_';
 
         /// <summary>
         /// Generates completion data for the specified text. The text should be everything before
@@ -107,9 +160,23 @@ namespace Maestro.Scripting.Core.Lang.Python
             return textArea.Document.GetText(lineSegment);
         }
 
+        /// <summary>
+        /// Gets the line text up to (but not including) the cursor position.
+        /// </summary>
+        private static string GetTextBeforeCaret(TextArea textArea)
+        {
+            LineSegment lineSegment = textArea.Document.GetLineSegmentForOffset(textArea.Caret.Offset);
+            int offsetInLine = textArea.Caret.Offset - lineSegment.Offset;
+            if (offsetInLine <= 0)
+                return string.Empty;
+            if (offsetInLine > lineSegment.Length)
+                offsetInLine = lineSegment.Length;
+            return textArea.Document.GetText(lineSegment.Offset, offsetInLine);
+        }
+
         public System.Windows.Forms.ImageList ImageList { get; private set; }
 
-        public string PreSelection { get; }
+        public string? PreSelection { get; set; }
 
         public int DefaultIndex { get; }
 

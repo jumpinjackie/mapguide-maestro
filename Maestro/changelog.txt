@@ -2,6 +2,8 @@
 =========
 
  - Local connection mode now uses the OSGeo.MapGuide.Portable 4.0 packages (previously mg-desktop 3.1.2)
+ - IronPython scripting engine upgraded from IronPython 2.7 to IronPython 3.4 (Python 3), with the matching Python 3 standard library
+ - IronPython console: an assembly loaded from a path now resolves the dependencies that sit next to it (or are named by its own `.deps.json`), so compiled plugins with dependencies can be loaded and called
 
 6.0m13
 ======

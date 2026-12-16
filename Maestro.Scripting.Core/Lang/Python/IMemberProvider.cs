@@ -45,6 +45,20 @@ namespace Maestro.Scripting.Core.Lang.Python
         IList<string> GetGlobals(string name);
 
         /// <summary>
+        /// Gets the names defined in the console namespace (e.g. functions and classes loaded by
+        /// Run File, or names created by earlier console input) that start with the specified prefix.
+        /// </summary>
+        /// <param name="prefix">The prefix to match.</param>
+        IList<string> GetConsoleGlobals(string prefix);
+
+        /// <summary>
+        /// Gets documentation for a name defined in the console namespace, including call signatures if available.
+        /// </summary>
+        /// <param name="name">The name of the global to inspect.</param>
+        /// <returns>A string containing the call signatures and/or docstring, or an empty string if unavailable.</returns>
+        string GetGlobalDoc(string name);
+
+        /// <summary>
         /// Gets documentation for a specific member of a named object, including call signatures if available.
         /// </summary>
         /// <param name="name">The name of the object to inspect.</param>

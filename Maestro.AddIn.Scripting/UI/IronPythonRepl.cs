@@ -4,8 +4,10 @@ using Maestro.Base;
 using Maestro.Editors.Common;
 using Maestro.Scripting.Core.Lang.Python;
 using Maestro.Shared.UI;
+using Microsoft.Scripting;
 using Microsoft.Scripting.Hosting.Shell;
 using System;
+using System.IO;
 using System.Windows.Forms;
 
 namespace Maestro.AddIn.Scripting.UI
@@ -93,7 +95,20 @@ namespace Maestro.AddIn.Scripting.UI
                     var con = host.Console;
                     var cmdline = con.CommandLine;
                     con.WriteLine();
-                    cmdline.ScriptScope.Engine.ExecuteFile(picker.FileName, cmdline.ScriptScope);
+                    var fileName = Path.GetFileName(picker.FileName);
+                    try
+                    {
+                        cmdline.ScriptScope.Engine.ExecuteFile(picker.FileName, cmdline.ScriptScope);
+                        con.WriteLine(string.Format(Strings.Script_RunSuccess, fileName), Style.Out);
+                    }
+                    catch (SyntaxErrorException ex)
+                    {
+                        con.WriteLine(string.Format(Strings.Error_ScriptSyntax, fileName, ex.Line, ex.Column, ex.Message), Style.Error);
+                    }
+                    catch (Exception ex)
+                    {
+                        con.WriteLine(string.Format(Strings.Error_ScriptExecution, fileName, ex.Message), Style.Error);
+                    }
                     NewPrompt(con);
                 }
             }

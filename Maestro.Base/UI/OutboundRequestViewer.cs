@@ -68,11 +68,14 @@ namespace Maestro.Base.UI
             {
                 if (txtMessages.InvokeRequired)
                 {
-                    txtMessages.Invoke(new MethodInvoker(() =>
+                    txtMessages.Invoke(() =>
                     {
-                        txtMessages.AppendText(msg + Environment.NewLine);
-                        txtMessages.ScrollToCaret();
-                    }));
+                        if (!txtMessages.IsDisposed)
+                        {
+                            txtMessages.AppendText(msg + Environment.NewLine);
+                            txtMessages.ScrollToCaret();
+                        }
+                    });
                 }
                 else
                 {
