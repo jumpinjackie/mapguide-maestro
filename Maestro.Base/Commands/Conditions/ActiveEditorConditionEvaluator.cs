@@ -46,7 +46,7 @@ namespace Maestro.Base.Commands.Conditions
                 string prop = condition.Properties["property"]; //NOXLATE
                 if (!string.IsNullOrEmpty(prop))
                 {
-                    prop = prop.ToUpper();
+                    prop = prop.ToUpperInvariant();
                     switch (prop)
                     {
                         case ConditionProperties.CANPREVIEW:
