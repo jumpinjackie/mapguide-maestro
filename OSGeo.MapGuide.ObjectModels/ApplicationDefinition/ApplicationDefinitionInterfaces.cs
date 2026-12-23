@@ -28,7 +28,9 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Xml;
+using OSGeo.MapGuide.ObjectModels.ApplicationDefinition.v1_0_0;
 
 namespace OSGeo.MapGuide.ObjectModels.ApplicationDefinition
 {
@@ -840,6 +842,93 @@ namespace OSGeo.MapGuide.ObjectModels.ApplicationDefinition
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// Creates a deep copy of the specified widget
+        /// </summary>
+        /// <param name="widget"></param>
+        /// <returns></returns>
+        public static IWidget CloneWidget(this IWidget widget)
+        {
+            Check.ArgumentNotNull(widget, nameof(widget));
+            return DeserializeWidget(widget.ToXml());
+        }
+
+        /// <summary>
+        /// Deserializes a widget from its XML representation
+        /// </summary>
+        /// <param name="xml"></param>
+        /// <returns></returns>
+        public static IWidget DeserializeWidget(string xml)
+        {
+            Check.ArgumentNotEmpty(xml, nameof(xml));
+
+            var doc = new XmlDocument();
+            doc.LoadXml(xml);
+            switch (doc.DocumentElement?.LocalName)
+            {
+                case "MapWidgetType": //NOXLATE
+                    return MapWidgetType.Deserialize(xml);
+                case "UiWidgetType": //NOXLATE
+                    return UiWidgetType.Deserialize(xml);
+                case "WidgetType": //NOXLATE
+                    return WidgetType.Deserialize(xml);
+                default:
+                    throw new InvalidOperationException($"Unrecognized widget XML root element: {doc.DocumentElement?.LocalName}");
+            }
+        }
+
+        /// <summary>
+        /// Gets a widget name that does not conflict with an existing widget in this application definition,
+        /// appending or incrementing a numeric suffix if necessary
+        /// </summary>
+        /// <param name="appDef"></param>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public static string GetUniqueWidgetName(this IApplicationDefinition appDef, string name)
+        {
+            Check.ArgumentNotNull(appDef, nameof(appDef));
+            Check.ArgumentNotEmpty(name, nameof(name));
+
+            if (!appDef.WidgetNameExists(name))
+                return name;
+
+            string prefix = name;
+            int suffix = 1;
+            var match = Regex.Match(name, @"^(.*?)(\d+)$"); //NOXLATE
+            if (match.Success && int.TryParse(match.Groups[2].Value, out int current))
+            {
+                prefix = match.Groups[1].Value;
+                suffix = current + 1;
+            }
+
+            while (appDef.WidgetNameExists(prefix + suffix))
+                suffix++;
+
+            return prefix + suffix;
+        }
+
+        /// <summary>
+        /// Adds a copy of the specified widget to this application definition's widget set,
+        /// assigning it a unique name if the widget name already exists
+        /// </summary>
+        /// <param name="appDef"></param>
+        /// <param name="widget"></param>
+        /// <returns>The added widget copy</returns>
+        public static IWidget AddWidgetCopy(this IApplicationDefinition appDef, IWidget widget)
+        {
+            Check.ArgumentNotNull(appDef, nameof(appDef));
+            Check.ArgumentNotNull(widget, nameof(widget));
+
+            var set = appDef.GetFirstWidgetSet();
+            if (set == null)
+                throw new InvalidOperationException("Application definition has no widget set");
+
+            var copy = widget.CloneWidget();
+            copy.Name = appDef.GetUniqueWidgetName(copy.Name);
+            set.AddWidget(copy);
+            return copy;
         }
 
         /// <summary>

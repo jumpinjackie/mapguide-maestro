@@ -637,6 +637,15 @@ namespace Maestro.Editors {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy Widget.
+        /// </summary>
+        internal static string CopyWidget {
+            get {
+                return ResourceManager.GetString("CopyWidget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Custom commands exported to {0}.
         /// </summary>
         internal static string CustomCommandsExported {
@@ -2914,6 +2923,15 @@ namespace Maestro.Editors {
         internal static string SelectSymbolLibraryFirst {
             get {
                 return ResourceManager.GetString("SelectSymbolLibraryFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste Widget.
+        /// </summary>
+        internal static string PasteWidget {
+            get {
+                return ResourceManager.GetString("PasteWidget", resourceCulture);
             }
         }
         

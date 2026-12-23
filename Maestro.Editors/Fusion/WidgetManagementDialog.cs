@@ -61,6 +61,8 @@ namespace Maestro.Editors.Fusion
             _context = context;
             _edsvc = edsvc;
             grdWidgets.DataSource = _items;
+            grdWidgets.SelectionChanged += (s, e) => UpdateWidgetToolbarState();
+            InitWidgetToolbar();
             txtMapWidgetXml.SetHighlighting("XML"); //NOXLATE
             var wset = appDef.GetFirstWidgetSet();
             SetupMapWidget(wset.MapWidget);
@@ -70,6 +72,54 @@ namespace Maestro.Editors.Fusion
             }
 
             this.Disposed += new EventHandler(OnDisposed);
+        }
+
+        private void InitWidgetToolbar()
+        {
+            btnCopy.Text = btnCopy.ToolTipText = Strings.CopyWidget;
+            btnPaste.Text = btnPaste.ToolTipText = Strings.PasteWidget;
+            UpdateWidgetToolbarState();
+        }
+
+        private void UpdateWidgetToolbarState()
+        {
+            btnCopy.Enabled = grdWidgets.SelectedRows.Count == 1;
+            btnPaste.Enabled = _appDef.GetFirstWidgetSet() != null && WidgetClipboard.HasWidget();
+        }
+
+        private void btnCopy_Click(object sender, EventArgs e)
+        {
+            CopySelectedWidget();
+        }
+
+        private void btnPaste_Click(object sender, EventArgs e)
+        {
+            PasteWidget();
+        }
+
+        private void CopySelectedWidget()
+        {
+            if (grdWidgets.SelectedRows.Count == 1)
+            {
+                var item = (WidgetItem)grdWidgets.SelectedRows[0].DataBoundItem;
+                if (WidgetClipboard.SetWidget(item.Widget))
+                    UpdateWidgetToolbarState();
+            }
+        }
+
+        private void PasteWidget()
+        {
+            if (_appDef.GetFirstWidgetSet() == null)
+                return;
+
+            var source = WidgetClipboard.GetWidget();
+            if (source == null)
+                return;
+
+            var widget = _appDef.AddWidgetCopy(source);
+            AddWidgetItem(widget);
+            UpdateWidgetToolbarState();
+            OnResourceChanged();
         }
 
         private IMapWidget _mapWidget;
@@ -153,6 +203,7 @@ namespace Maestro.Editors.Fusion
             {
                 grdWidgets.Rows[e.RowIndex].Selected = true;
                 btnDelete.Enabled = true;
+                UpdateWidgetToolbarState();
                 LoadWidgetEditor((WidgetItem)grdWidgets.Rows[e.RowIndex].DataBoundItem);
             }
         }

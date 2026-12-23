@@ -37,6 +37,8 @@
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.btnAdd = new System.Windows.Forms.ToolStripButton();
             this.btnDelete = new System.Windows.Forms.ToolStripButton();
+            this.btnCopy = new System.Windows.Forms.ToolStripButton();
+            this.btnPaste = new System.Windows.Forms.ToolStripButton();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.btnClose = new System.Windows.Forms.Button();
             this.lblNonDockableNote = new System.Windows.Forms.Label();
@@ -106,7 +108,9 @@
             // 
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnAdd,
-            this.btnDelete});
+            this.btnDelete,
+            this.btnCopy,
+            this.btnPaste});
             resources.ApplyResources(this.toolStrip1, "toolStrip1");
             this.toolStrip1.Name = "toolStrip1";
             // 
@@ -123,6 +127,20 @@
             this.btnDelete.Image = global::Maestro.Editors.Properties.Resources.gear__minus;
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
+            // btnCopy
+            // 
+            this.btnCopy.Image = global::Maestro.Editors.Properties.Resources.document_copy;
+            resources.ApplyResources(this.btnCopy, "btnCopy");
+            this.btnCopy.Name = "btnCopy";
+            this.btnCopy.Click += new System.EventHandler(this.btnCopy_Click);
+            // 
+            // btnPaste
+            // 
+            this.btnPaste.Image = global::Maestro.Editors.Properties.Resources.clipboard_paste;
+            resources.ApplyResources(this.btnPaste, "btnPaste");
+            this.btnPaste.Name = "btnPaste";
+            this.btnPaste.Click += new System.EventHandler(this.btnPaste_Click);
             // 
             // groupBox2
             // 
@@ -222,6 +240,8 @@
         private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.ToolStripButton btnAdd;
         private System.Windows.Forms.ToolStripButton btnDelete;
+        private System.Windows.Forms.ToolStripButton btnCopy;
+        private System.Windows.Forms.ToolStripButton btnPaste;
         private System.Windows.Forms.DataGridView grdWidgets;
         private System.Windows.Forms.DataGridViewCheckBoxColumn COL_DOCKABLE;
         private System.Windows.Forms.DataGridViewTextBoxColumn COL_NAME;

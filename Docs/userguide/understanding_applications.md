@@ -122,6 +122,8 @@ The **Widget Management** dialog allows you to configure the main map widget and
 
 Widgets in the widget set can then be referenced in the **Widgets** section of the editor.
 
+Widgets in the **All Registered Widgets** list can also be copied and pasted between Application Definitions using the **Copy Widget** and **Paste Widget** toolbar buttons. As with copying from the **Widgets** section, a numeric suffix is added to the copied widget's name if it conflicts with an existing widget.
+
 ![](../images/fl_widget_config_map.png)
 
  *Widget Management Dialog (map widget)*

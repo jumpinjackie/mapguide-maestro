@@ -170,6 +170,43 @@ namespace OSGeo.MapGuide.ObjectModels.Tests
             }
         }
 
+        [Fact]
+        public void ApplicationDefinition_AddWidgetCopy_ReassignsDuplicateName()
+        {
+            var source = ObjectFactory.DeserializeEmbeddedFlexLayout(new Version(2, 4, 0));
+            var target = ObjectFactory.DeserializeEmbeddedFlexLayout(new Version(2, 4, 0));
+
+            var srcWidget = source.FindWidget("About");
+            Assert.NotNull(srcWidget);
+            var srcUi = Assert.IsAssignableFrom<IUIWidget>(srcWidget);
+
+            var copy1 = target.AddWidgetCopy(srcWidget);
+            Assert.Equal("About1", copy1.Name);
+            Assert.NotSame(srcWidget, copy1);
+            Assert.Equal(srcUi.Label, Assert.IsAssignableFrom<IUIWidget>(copy1).Label);
+            Assert.Equal(srcWidget.GetValue("AboutURL"), copy1.GetValue("AboutURL"));
+            Assert.NotNull(target.FindWidget("About1"));
+            Assert.NotNull(source.FindWidget("About"));
+
+            var copy2 = target.AddWidgetCopy(copy1);
+            Assert.Equal("About2", copy2.Name);
+            Assert.NotNull(target.FindWidget("About2"));
+        }
+
+        [Fact]
+        public void ApplicationDefinition_AddWidgetCopy_PreservesNameAndExtension()
+        {
+            var target = ObjectFactory.DeserializeEmbeddedFlexLayout(new Version(2, 4, 0));
+            var widget = OSGeo.MapGuide.ObjectModels.ApplicationDefinition.ExtensionMethods.DeserializeWidget("<WidgetType><Name>Custom</Name><Type>CustomWidget</Type><Location /><Extension><Foo>Bar</Foo></Extension></WidgetType>");
+
+            var copy = target.AddWidgetCopy(widget);
+
+            Assert.Equal("Custom", copy.Name);
+            Assert.Equal("CustomWidget", copy.Type);
+            Assert.Equal("Bar", copy.GetValue("Foo"));
+            Assert.NotNull(target.FindWidget("Custom"));
+        }
+
         static IApplicationDefinition CreateFlexLayout()
         {
             var res = ObjectFactory.DeserializeEmbeddedFlexLayout(new Version(2, 4, 0));

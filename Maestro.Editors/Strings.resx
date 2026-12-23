@@ -622,6 +622,9 @@
   <data name="CoordinateTransformationFailed" xml:space="preserve">
     <value>Failed to transform coordinates: {0}</value>
   </data>
+  <data name="CopyWidget" xml:space="preserve">
+    <value>Copy Widget</value>
+  </data>
   <data name="CustomCommandsExported" xml:space="preserve">
     <value>Custom commands exported to {0}</value>
   </data>
@@ -1526,6 +1529,9 @@ Are you absolutely sure that is what you want?</value>
   </data>
   <data name="SelectSourceResource" xml:space="preserve">
     <value>Choose a resource for "Selected Resource" first</value>
+  </data>
+  <data name="PasteWidget" xml:space="preserve">
+    <value>Paste Widget</value>
   </data>
   <data name="SelectSpatialContext" xml:space="preserve">
     <value>Select Spatial Context</value>
