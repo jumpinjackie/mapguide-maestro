@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    Use the Win32 NLS globalization APIs instead of ICU so the published
+    executables can run under Wine, whose bundled ICU does not export
+    u_charsToUChars (fails with "Cannot get symbol u_charsToUChars from
+    libicuuc"). Only executable projects generate a runtimeconfig.json, so
+    only they need the switch.
+  -->
+  <ItemGroup Condition="'$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe'">
+    <RuntimeHostConfigurationOption Include="System.Globalization.UseNls" Value="true" />
+  </ItemGroup>
+
+</Project>
