@@ -242,9 +242,59 @@ namespace Maestro.Editors.MapDefinition
 
         private void RefreshModels()
         {
+            // TreeViewAdv keys its automatic expansion preservation on node tags, which are
+            // recreated on every model refresh, so preserve expanded groups explicitly
+            var expandedGroups = CaptureExpandedGroups(trvLayersGroup, (tag) => (tag as GroupItem)?.Tag);
+            var expandedBaseGroups = CaptureExpandedGroups(trvBaseLayers, (tag) => (tag as BaseLayerGroupItem)?.Tag);
+
             _doLayerModel?.Invalidate();
             _grpLayerModel?.Invalidate();
             _tiledLayerModel?.Invalidate();
+
+            RestoreExpandedGroups(trvLayersGroup, expandedGroups, (tag) => (tag as GroupItem)?.Tag);
+            RestoreExpandedGroups(trvBaseLayers, expandedBaseGroups, (tag) => (tag as BaseLayerGroupItem)?.Tag);
+        }
+
+        private static HashSet<T> CaptureExpandedGroups<T>(TreeViewAdv tree, Func<object, T> keySelector) where T : class
+        {
+            var expanded = new HashSet<T>();
+            if (tree == null)
+                return expanded;
+
+            foreach (var node in tree.AllNodes)
+            {
+                if (node.IsExpanded && node.Tag != null)
+                {
+                    var key = keySelector(node.Tag);
+                    if (key != null)
+                        expanded.Add(key);
+                }
+            }
+            return expanded;
+        }
+
+        private static void RestoreExpandedGroups<T>(TreeViewAdv tree, HashSet<T> expanded, Func<object, T> keySelector) where T : class
+        {
+            if (tree == null || expanded == null || expanded.Count == 0)
+                return;
+
+            bool changed;
+            do
+            {
+                changed = false;
+                foreach (var node in tree.AllNodes.ToList())
+                {
+                    if (!node.IsExpanded && node.Tag != null)
+                    {
+                        var key = keySelector(node.Tag);
+                        if (key != null && expanded.Contains(key))
+                        {
+                            node.Expand();
+                            changed = true;
+                        }
+                    }
+                }
+            } while (changed);
         }
 
         public event OpenLayerEventHandler RequestLayerOpen;
@@ -1478,7 +1528,18 @@ namespace Maestro.Editors.MapDefinition
         private void trvLayersGroup_ItemDrag(object sender, ItemDragEventArgs e)
             => trvLayersGroup.DoDragDrop(e.Item, DragDropEffects.All);
 
-        private void trvLayersGroup_DragEnter(object sender, DragEventArgs e) => HandleDragEnter(e);
+        private void trvLayersGroup_DragEnter(object sender, DragEventArgs e)
+        {
+            var data = e.Data.GetData(typeof(TreeNodeAdv[])) as TreeNodeAdv[];
+            if (data != null)
+            {
+                e.Effect = DragDropEffects.Move;
+            }
+            else
+            {
+                HandleDragEnter(e);
+            }
+        }
 
         private static void HandleDragEnter(DragEventArgs e)
         {
@@ -1511,133 +1572,291 @@ namespace Maestro.Editors.MapDefinition
         private void trvLayersGroup_DragDrop(object sender, DragEventArgs e)
         {
             var rids = e.Data.GetData(typeof(RepositoryHandle[])) as RepositoryHandle[];
-            var nodes = e.Data.GetData(typeof(TreeNodeAdv[])) as TreeNodeAdv[];
             if (rids != null && rids.Length > 0)
             {
-                IMapLayerGroup parent = null;
-                var clientPt = trvLayersGroup.PointToClient(new Point(e.X, e.Y));
-                var node = trvLayersGroup.GetNodeAt(clientPt);
-                if (node != null)
+                AddLayersFromRepository(e, rids);
+                return;
+            }
+
+            var nodes = e.Data.GetData(typeof(TreeNodeAdv[])) as TreeNodeAdv[];
+            if (nodes == null || nodes.Length == 0)
+                return;
+
+            var dropNode = trvLayersGroup.DropPosition.Node ?? trvLayersGroup.GetNodeAt(trvLayersGroup.PointToClient(new Point(e.X, e.Y)));
+            var position = trvLayersGroup.DropPosition.Node != null ? trvLayersGroup.DropPosition.Position : NodePosition.Inside;
+
+            bool moved = false;
+            IMapLayer lastLayer = null;
+            IMapLayerGroup lastGroup = null;
+            foreach (var n in nodes)
+            {
+                if (n.Tag is GroupItem gi)
                 {
-                    var gi = node.Tag as GroupItem;
-                    if (gi != null)
+                    if (MoveGroupDrop(gi.Tag, dropNode, position))
                     {
-                        parent = gi.Tag;
-                    }
-                    else
-                    {
-                        if (node.Parent != null)
-                        {
-                            gi = node.Parent.Tag as GroupItem;
-                            if (gi != null)
-                                parent = gi.Tag;
-                        }
+                        moved = true;
+                        lastGroup = gi.Tag;
                     }
                 }
-
-                int added = 0;
-                foreach (var rid in rids)
+                else if (n.Tag is LayerItem li)
                 {
-                    if (rid.ResourceId.ResourceType == ResourceTypes.LayerDefinition.ToString())
+                    if (MoveLayerDrop(li.Tag, dropNode, position))
                     {
-                        var name = GenerateLayerName(rid.ResourceId.ToString(), _map);
-                        var layer = _map.AddLayer(parent == null ? null : parent.Name, name, rid.ResourceId.ToString());
-                        added++;
+                        moved = true;
+                        lastLayer = li.Tag;
                     }
-                }
-
-                if (added > 0)
-                {
-                    //TODO: Fine-grain invalidation
-                    RefreshModels();
-                    if (parent != null)
-                        ExpandNode<GroupItem>(trvLayersGroup, (tag) => { return tag.Tag == parent; });
                 }
             }
-            else if (nodes != null && nodes.Length > 0)
+
+            if (moved)
             {
-                IMapLayerGroup parent = null;
-                var clientPt = trvLayersGroup.PointToClient(new Point(e.X, e.Y));
-                var node = trvLayersGroup.GetNodeAt(clientPt);
-                if (node != null)
-                {
-                    var gi = node.Tag as GroupItem;
-                    var li = node.Tag as LayerItem;
-                    if (gi != null)
-                    {
-                        if (TargetIsAmongSource(nodes, gi) || TargetIsDescendant(nodes, gi))
-                            return;
+                RefreshModels();
+                if (lastLayer != null)
+                    RestoreLayerSelection(lastLayer);
+                else if (lastGroup != null)
+                    RestoreGroupSelection(lastGroup);
 
-                        parent = gi.Tag;
-                    }
-                    else if (li != null)
-                    {
-                        return;
-                        //parent = _map.GetGroupByName(li.Tag.Group);
-                    }
-                }
-
-                int moved = 0;
-                //Add to this group
-                foreach (var n in nodes)
-                {
-                    var gi = n.Tag as GroupItem;
-                    var li = n.Tag as LayerItem;
-
-                    //Re-assign parent
-                    if (gi != null)
-                    {
-                        gi.Tag.Group = parent == null ? string.Empty : parent.Name;
-                        moved++;
-                    }
-                    else if (li != null)
-                    {
-                        li.Tag.Group = parent == null ? string.Empty : parent.Name;
-                        moved++;
-                    }
-                }
-
-                if (moved > 0)
-                {
-                    //TODO: Fine-grain invalidation
-                    RefreshModels();
-                    if (parent != null)
-                        ExpandNode<GroupItem>(trvLayersGroup, (tag) => { return tag.Tag == parent; });
-                    OnResourceChanged();
-                }
+                var dropGroup = dropNode?.Tag as GroupItem ?? dropNode?.Parent?.Tag as GroupItem;
+                if (dropGroup != null)
+                    ExpandNode<GroupItem>(trvLayersGroup, (tag) => { return tag.Tag == dropGroup.Tag; });
+                OnResourceChanged();
             }
         }
 
-        private static bool TargetIsAmongSource(TreeNodeAdv[] nodes, GroupItem target)
+        private void AddLayersFromRepository(DragEventArgs e, RepositoryHandle[] rids)
         {
-            foreach (var n in nodes)
+            IMapLayerGroup parent = null;
+            var dropNode = trvLayersGroup.DropPosition.Node ?? trvLayersGroup.GetNodeAt(trvLayersGroup.PointToClient(new Point(e.X, e.Y)));
+            if (dropNode != null)
             {
-                var gi = n.Tag as GroupItem;
-                if (gi != null && gi == target)
-                    return true;
-            }
-            return false;
-        }
-
-        private bool TargetIsDescendant(TreeNodeAdv[] nodes, GroupItem target)
-        {
-            foreach (var n in nodes)
-            {
-                var gi = n.Tag as GroupItem;
+                var gi = dropNode.Tag as GroupItem;
                 if (gi != null)
                 {
-                    var grp = target.Tag;
-                    while (!string.IsNullOrEmpty(grp.Group))
-                    {
-                        var parent = _map.GetGroupByName(grp.Group);
-                        if (parent == gi.Tag)
-                            return true;
-
-                        grp = parent;
-                    }
+                    parent = gi.Tag;
+                }
+                else if (dropNode.Parent != null)
+                {
+                    gi = dropNode.Parent.Tag as GroupItem;
+                    if (gi != null)
+                        parent = gi.Tag;
                 }
             }
+
+            int added = 0;
+            foreach (var rid in rids)
+            {
+                if (rid.ResourceId.ResourceType == ResourceTypes.LayerDefinition.ToString())
+                {
+                    var name = GenerateLayerName(rid.ResourceId.ToString(), _map);
+                    _map.AddLayer(parent == null ? null : parent.Name, name, rid.ResourceId.ToString());
+                    added++;
+                }
+            }
+
+            if (added > 0)
+            {
+                RefreshModels();
+                if (parent != null)
+                    ExpandNode<GroupItem>(trvLayersGroup, (tag) => { return tag.Tag == parent; });
+            }
+        }
+
+        private bool MoveLayerDrop(IMapLayer source, TreeNodeAdv dropNode, NodePosition position)
+        {
+            if (source == null)
+                return false;
+
+            if (dropNode == null)
+                return MoveLayerToGroupEnd(source, string.Empty);
+
+            if (dropNode.Tag is LayerItem targetLayer)
+            {
+                var target = targetLayer.Tag;
+                if (target == source)
+                    return false;
+
+                // Dropping inside a leaf layer has no child meaning; treat it as dropping after the layer
+                bool before = position == NodePosition.Before;
+                return MoveLayerBeforeOrAfter(source, target.Group, target, before);
+            }
+            else if (dropNode.Tag is GroupItem targetGroup)
+            {
+                var group = targetGroup.Tag;
+                if (position == NodePosition.Inside || (position == NodePosition.After && dropNode.IsExpanded && dropNode.Children.Count > 0))
+                {
+                    return MoveLayerIntoGroup(source, group);
+                }
+                else
+                {
+                    // Layers are always displayed before child groups, so dropping before/after
+                    // a group moves the layer out to the group's parent group
+                    return MoveLayerToGroupEnd(source, group.Group ?? string.Empty);
+                }
+            }
+
             return false;
+        }
+
+        private bool MoveLayerIntoGroup(IMapLayer source, IMapLayerGroup group)
+        {
+            // Changing group membership alone must not alter the draw order
+            if (string.Equals(source.Group ?? string.Empty, group.Name ?? string.Empty, StringComparison.Ordinal))
+                return false;
+
+            source.Group = group.Name;
+            return true;
+        }
+
+        private bool MoveLayerToGroupEnd(IMapLayer source, string groupName)
+        {
+            // Changing group membership alone must not alter the draw order
+            if (string.Equals(source.Group ?? string.Empty, groupName ?? string.Empty, StringComparison.Ordinal))
+                return false;
+
+            source.Group = groupName ?? string.Empty;
+            return true;
+        }
+
+        private bool MoveLayerBeforeOrAfter(IMapLayer source, string newGroup, IMapLayer target, bool before)
+        {
+            if (source == null || target == null || source == target)
+                return false;
+
+            source.Group = newGroup ?? string.Empty;
+            _map.RemoveLayer(source);
+            int targetIndex = _map.GetIndex(target);
+            if (targetIndex < 0)
+            {
+                _map.InsertLayer(_map.GetDynamicLayerCount(), source);
+                return true;
+            }
+
+            _map.InsertLayer(before ? targetIndex : targetIndex + 1, source);
+            return true;
+        }
+
+        private bool MoveGroupDrop(IMapLayerGroup source, TreeNodeAdv dropNode, NodePosition position)
+        {
+            if (source == null || dropNode == null)
+                return false;
+
+            if (dropNode.Tag is GroupItem targetGroup)
+            {
+                var target = targetGroup.Tag;
+                if (target == source)
+                    return false;
+                if (IsGroupDescendantOrSelf(target, source))
+                    return false;
+
+                if (position == NodePosition.Inside)
+                {
+                    source.Group = target.Name ?? string.Empty;
+                    MoveGroupToEndOfSiblings(source);
+                    return true;
+                }
+                else if (position == NodePosition.After && dropNode.IsExpanded && dropNode.Children.Count > 0)
+                {
+                    // The drop mark after an expanded group header is at the top of its children
+                    source.Group = target.Name ?? string.Empty;
+                    MoveGroupToStartOfSiblings(source);
+                    return true;
+                }
+                else
+                {
+                    source.Group = target.Group ?? string.Empty;
+                    MoveGroupRelativeToSibling(source, target, position == NodePosition.Before);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsGroupDescendantOrSelf(IMapLayerGroup candidate, IMapLayerGroup ancestor)
+        {
+            var grp = candidate;
+            int guard = _map.GetGroupCount() + 1;
+            while (grp != null && guard-- > 0)
+            {
+                if (grp == ancestor)
+                    return true;
+                if (string.IsNullOrEmpty(grp.Group))
+                    break;
+                grp = _map.GetGroupByName(grp.Group);
+            }
+            return false;
+        }
+
+        private void MoveGroupToEndOfSiblings(IMapLayerGroup group)
+        {
+            int guard = _map.GetGroupCount() + 1;
+            while (guard-- > 0 && GetNextSiblingGroup(group) != null)
+                _map.MoveDownGroup(group);
+        }
+
+        private void MoveGroupToStartOfSiblings(IMapLayerGroup group)
+        {
+            int guard = _map.GetGroupCount() + 1;
+            while (guard-- > 0 && GetPreviousSiblingGroup(group) != null)
+                _map.MoveUpGroup(group);
+        }
+
+        private IMapLayerGroup GetPreviousSiblingGroup(IMapLayerGroup group)
+        {
+            var list = new List<IMapLayerGroup>(_map.MapLayerGroup);
+            int idx = list.IndexOf(group);
+            if (idx < 0)
+                return null;
+
+            for (int i = idx - 1; i >= 0; i--)
+            {
+                if (string.Equals(list[i].Group ?? string.Empty, group.Group ?? string.Empty, StringComparison.Ordinal))
+                    return list[i];
+            }
+            return null;
+        }
+
+        private IMapLayerGroup GetNextSiblingGroup(IMapLayerGroup group)
+        {
+            var list = new List<IMapLayerGroup>(_map.MapLayerGroup);
+            int idx = list.IndexOf(group);
+            if (idx < 0)
+                return null;
+
+            for (int i = idx + 1; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].Group ?? string.Empty, group.Group ?? string.Empty, StringComparison.Ordinal))
+                    return list[i];
+            }
+            return null;
+        }
+
+        private void MoveGroupRelativeToSibling(IMapLayerGroup group, IMapLayerGroup target, bool before)
+        {
+            int guard = _map.GetGroupCount() * 2 + 4;
+            while (guard-- > 0)
+            {
+                var siblings = _map.MapLayerGroup
+                    .Where(g => string.Equals(g.Group ?? string.Empty, group.Group ?? string.Empty, StringComparison.Ordinal))
+                    .ToList();
+                int srcIdx = siblings.IndexOf(group);
+                int tgtIdx = siblings.IndexOf(target);
+                if (srcIdx < 0 || tgtIdx < 0 || srcIdx == tgtIdx)
+                    break;
+
+                if (before)
+                {
+                    if (srcIdx < tgtIdx)
+                        break;
+                    _map.MoveUpGroup(group);
+                }
+                else
+                {
+                    if (srcIdx > tgtIdx)
+                        break;
+                    _map.MoveDownGroup(group);
+                }
+            }
         }
 
         private void trvLayersGroup_DragOver(object sender, DragEventArgs e)
@@ -1656,10 +1875,30 @@ namespace Maestro.Editors.MapDefinition
                     e.Effect = DragDropEffects.None;
                     return;
                 }
-                else
+
+                var dropNode = trvLayersGroup.DropPosition.Node;
+                if (dropNode != null && gi != null)
                 {
-                    e.Effect = DragDropEffects.Move;
+                    if (dropNode.Tag is GroupItem targetGroup)
+                    {
+                        foreach (var n in data)
+                        {
+                            if (n.Tag is GroupItem sourceGroup && IsGroupDescendantOrSelf(targetGroup.Tag, sourceGroup.Tag))
+                            {
+                                e.Effect = DragDropEffects.None;
+                                return;
+                            }
+                        }
+                    }
+                    else if (dropNode.Tag is LayerItem)
+                    {
+                        // A group cannot be dropped onto a layer
+                        e.Effect = DragDropEffects.None;
+                        return;
+                    }
                 }
+
+                e.Effect = DragDropEffects.Move;
             }
         }
 

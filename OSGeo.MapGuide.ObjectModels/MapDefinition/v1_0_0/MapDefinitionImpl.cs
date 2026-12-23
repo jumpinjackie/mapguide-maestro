@@ -568,23 +568,21 @@ namespace OSGeo.MapGuide.ObjectModels.MapDefinition.v1_0_0
             if (grp != null)
             {
                 var idx = this.MapLayerGroup.IndexOf(grp);
-                if (idx > 0)
+                if (idx >= 0)
                 {
-                    int idst = idx - 1;
-
-                    var src = this.MapLayerGroup[idx];
-                    var dst = this.MapLayerGroup[idst];
-
-                    this.MapLayerGroup[idx] = dst;
-                    this.MapLayerGroup[idst] = src;
-
-                    OnPropertyChanged(nameof(MapLayerGroup));
-
-                    return idst;
-                }
-                else if (idx == 0)
-                {
-                    return idx; //Unchanged
+                    for (var i = idx - 1; i >= 0; i--)
+                    {
+                        if (this.MapLayerGroup[i].Group == grp.Group)
+                        {
+                            var src = this.MapLayerGroup[idx];
+                            var dst = this.MapLayerGroup[i];
+                            this.MapLayerGroup[idx] = dst;
+                            this.MapLayerGroup[i] = src;
+                            OnPropertyChanged(nameof(MapLayerGroup));
+                            return i;
+                        }
+                    }
+                    return idx; //No previous sibling group
                 }
             }
 
@@ -598,23 +596,21 @@ namespace OSGeo.MapGuide.ObjectModels.MapDefinition.v1_0_0
             if (grp != null)
             {
                 var idx = this.MapLayerGroup.IndexOf(grp);
-                if (idx < this.MapLayerGroup.Count - 1)
+                if (idx >= 0)
                 {
-                    int idst = idx + 1;
-
-                    var src = this.MapLayerGroup[idx];
-                    var dst = this.MapLayerGroup[idst];
-
-                    this.MapLayerGroup[idx] = dst;
-                    this.MapLayerGroup[idst] = src;
-
-                    OnPropertyChanged(nameof(MapLayerGroup));
-
-                    return idst;
-                }
-                else if (idx == this.MapLayerGroup.Count - 1)
-                {
-                    return this.MapLayerGroup.Count - 1; //Unchanged
+                    for (var i = idx + 1; i < this.MapLayerGroup.Count; i++)
+                    {
+                        if (this.MapLayerGroup[i].Group == grp.Group)
+                        {
+                            var src = this.MapLayerGroup[idx];
+                            var dst = this.MapLayerGroup[i];
+                            this.MapLayerGroup[idx] = dst;
+                            this.MapLayerGroup[i] = src;
+                            OnPropertyChanged(nameof(MapLayerGroup));
+                            return i;
+                        }
+                    }
+                    return idx; //No next sibling group
                 }
             }
 

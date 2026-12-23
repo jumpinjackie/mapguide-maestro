@@ -474,6 +474,32 @@ namespace OSGeo.MapGuide.MaestroAPI.Tests
             Assert.Equal(groupCount, value);
         }
 
+        [Theory]
+        [InlineData("1.0.0")]
+        [InlineData("2.3.0")]
+        [InlineData("2.4.0")]
+        [InlineData("3.0.0")]
+        public void TestMapDefinitionGroupReorderingWithNestedGroups(string version)
+        {
+            var mdf = ObjectFactory.CreateMapDefinition(Version.Parse(version), "TestMapDefinitionGroupReorderingWithNestedGroups");
+            var groupA = mdf.AddGroup("A");
+            var groupB = mdf.AddGroup("B");
+            var childA = mdf.AddGroup("A1");
+            childA.Group = groupA.Name;
+
+            Assert.Equal(new[] { "A", "B" }, mdf.MapLayerGroup.Where(g => string.IsNullOrEmpty(g.Group)).Select(g => g.Name).ToArray());
+
+            mdf.MoveUpGroup(groupB);
+
+            Assert.Equal(new[] { "B", "A" }, mdf.MapLayerGroup.Where(g => string.IsNullOrEmpty(g.Group)).Select(g => g.Name).ToArray());
+            Assert.Equal(groupA.Name, childA.Group);
+
+            mdf.MoveDownGroup(groupB);
+
+            Assert.Equal(new[] { "A", "B" }, mdf.MapLayerGroup.Where(g => string.IsNullOrEmpty(g.Group)).Select(g => g.Name).ToArray());
+            Assert.Equal(groupA.Name, childA.Group);
+        }
+
         [Fact]
         public void TestMapDefinitionConversions()
         {
